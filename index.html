@@ -294,7 +294,7 @@
   .kpi-sub { font-size: 11px; color: var(--text-muted); }
 
   /* Grid & Cards */
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 14px; align-items: stretch; }
   .card {
     position: relative; background: var(--bg-elevated);
     border: 1px solid var(--border); border-radius: 3px;
@@ -739,6 +739,21 @@
   @media (max-width: 768px) {
     .epoch-eras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* v18.0 IMMORTAL FINAL: Satoshi Stack & Milestone Matrix */
+  .sats-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .sats-box { border: 1px solid var(--border); background: var(--surface-2); padding: 10px; font-family: var(--mono); }
+  .sats-box .k { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .sats-box .v { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 3px; }
+  .sats-box .v.accent { color: var(--accent); }
+  .sats-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .sats-ms { border: 1px solid var(--border); background: var(--surface-2); padding: 8px 6px; text-align: center; font-family: var(--mono); }
+  .sats-ms .mk { font-size: 10px; color: var(--accent); font-weight: 700; }
+  .sats-ms .mv { font-size: 11px; color: var(--text); margin-top: 3px; font-weight: 600; }
+  @media (max-width: 640px) {
+    .sats-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -1583,7 +1598,7 @@
     </div>
 
     <!-- 11O. SOVEREIGN CRYPTO: Live SHA-256 & Double SHA-256d Tool (NEW v14.0) -->
-    <div class="card span-6" data-group="genesis" id="hashToolCard">
+    <div class="card span-12" data-group="genesis" id="hashToolCard">
       <div class="card-head">
         <div>
           <div class="card-title">Verifikasi Kriptografi SHA-256 &amp; SHA-256d</div>
@@ -1682,6 +1697,37 @@
       </div>
       <div class="note">
         <strong>Privasi:</strong> Seluruh catatan hanya disimpan di browser perangkat Anda (<code>localStorage</code>) dan tidak dikirim ke server eksternal. Klik <strong>Sinkron ke Portofolio</strong> untuk menyalin hasil saldo &amp; rata-rata ke panel Portofolio.
+      </div>
+    </div>
+
+    <!-- 11T. IMMORTAL FINAL: Kalkulator Satoshi Stack & Target Kekayaan BTC -->
+    <div class="card span-6" data-group="portfolio" id="satsCard">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Kalkulator Satoshi Stack &amp; Target Kekayaan</div>
+          <div class="card-sub">Konversi BTC ke satuan terkecil (1 BTC = 100.000.000 sats) &amp; simulasi nilai jangka panjang</div>
+        </div>
+        <span class="badge-immortal">21M CLUB</span>
+      </div>
+      <div class="sats-presets">
+        <button type="button" class="btn sats-pre" data-btc="0.01">0.01 BTC</button>
+        <button type="button" class="btn sats-pre" data-btc="0.1">0.1 BTC</button>
+        <button type="button" class="btn sats-pre" data-btc="0.5">0.5 BTC</button>
+        <button type="button" class="btn sats-pre" data-btc="1">1.0 BTC</button>
+        <button type="button" class="btn" id="satsSyncPf">⇄ Pakai Portofolio</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="number" step="any" min="0" id="satsBtcInput" class="cli-input" style="width:100%;" value="0.1" placeholder="Masukkan jumlah BTC (mis. 0.1)" aria-label="Jumlah BTC">
+      </div>
+      <div class="sats-grid">
+        <div class="sats-box"><div class="k">Total Satoshis</div><div class="v accent" id="satsTotal">10.000.000 sats</div></div>
+        <div class="sats-box"><div class="k">Porsi dari 21 Juta BTC</div><div class="v" id="satsPct">0.00000048%</div></div>
+        <div class="sats-box"><div class="k">Nilai Live (USD)</div><div class="v" id="satsValUsd">—</div></div>
+        <div class="sats-box"><div class="k">Nilai Live (IDR)</div><div class="v" id="satsValIdr">—</div></div>
+      </div>
+      <div class="sats-milestones" id="satsMilestones"></div>
+      <div class="note">
+        <strong>Perspektif Abadi:</strong> Hanya ada <strong>2,1 kuadriliun</strong> satoshi di seluruh dunia. Simpan target satoshi jangka panjang tanpa terganggu fluktuasi harian.
       </div>
     </div>
 
@@ -2466,6 +2512,7 @@
     renderGoldParity();
     if (typeof renderEpochClock === 'function') renderEpochClock();
     if (typeof renderVaultStatus === 'function') renderVaultStatus();
+    if (typeof renderSatsCalc === 'function') renderSatsCalc();
     if (typeof renderJournal === 'function') renderJournal();
     document.getElementById('netHash').textContent = state.hashrateEh.toFixed(1) + ' EH/s';
     document.getElementById('lnCap').textContent = Math.round(state.lnCapBtc).toLocaleString('id-ID') + ' BTC';
@@ -3310,7 +3357,7 @@
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'masferdbtc_marketcap_v17_snapshot.json';
+    a.download = 'masferdbtc_marketcap_v18_immortal_snapshot.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     showToast('Ekspor JSON Berhasil', 'Snapshot MasFerdBTC market cap v18.0 IMMORTAL telah diunduh.');
@@ -3768,6 +3815,16 @@
         cliPrint(`Genesis Block #0: 03 Jan 2009 18:15:05 UTC // Umur Jaringan: ${yrs} Tahun, ${d} Hari (${diffDays.toLocaleString('id-ID')} hari)`, 'sys');
         break;
       }
+      case 'sats': {
+        const arg = parseFloat((parts[1] || '0.1').replace(',', '.'));
+        const btc = isFinite(arg) && arg >= 0 ? arg : 0.1;
+        const sats = Math.round(btc * 100000000);
+        const pct = (btc / 21000000) * 100;
+        const usd = btc * (state.priceUsd || 0);
+        cliPrint(`${btc} BTC = ${sats.toLocaleString('id-ID')} sats (${pct.toFixed(8)}% dari 21M)`, 'cmd');
+        cliPrint(`Nilai Live: $${Math.round(usd).toLocaleString('en-US')}`, 'sys');
+        break;
+      }
       case 'vault': {
         const info = getVaultStats();
         cliPrint(`VAULT // Jurnal: ${info.journalCount} | Alarm: ${info.alertCount} | Ukuran: ${info.bytes} B`, 'sys');
@@ -4064,41 +4121,64 @@
 
   // v15.0 ACOUSTIC: Priority Panel Ordering (most essential & frequently used first!)
   const PRIORITY_RULES = [
+    // Row 1 (8+4 = 12)
     ['Analisis Harga Bitcoin', 1],
     ['Dominansi Pasar Kripto', 2],
+    // Row 2 (8+4 = 12)
     ['Watchlist Pasar Kripto', 3],
     ['Tekanan Order Book', 4],
-    ['Ringkasan Sinyal Teknikal', 5],
-    ['Radar Sinyal Multi-Indikator', 6],
-    ['Histogram Momentum MACD', 7],
-    ['Skor Sentimen Fear & Greed', 8],
-    ['Tren Sentimen 7 Hari', 9],
-    ['Konverter Instan', 10],
-    ['Pelacak Portofolio BTC', 11],
-    ['Jurnal Transaksi & Buku Besar DCA', 12],
-    ['Perencana Risiko & Imbalan', 13],
-    ['Perencana Take-Profit', 14],
+    // Row 3 (12)
+    ['Radar Sinyal Multi-Indikator', 5],
+    // Row 4 (12)
+    ['Histogram Momentum MACD', 6],
+    // Row 5 (6+6 = 12)
+    ['Ringkasan Sinyal Teknikal', 7],
+    ['Tren Sentimen 7 Hari', 8],
+    // Row 6 (4+4+4 = 12)
+    ['Skor Sentimen Fear', 9],
+    ['Biaya Transaksi Mempool', 10],
+    ['Distribusi Suplai 21 Juta', 11],
+    // Row 7 (6+6 = 12)
+    ['Konverter Instan', 12],
+    ['Pelacak Portofolio BTC', 13],
+    // Row 8 (12)
+    ['Jurnal Transaksi & Buku Besar DCA', 14],
+    // Row 9 (6+6 = 12)
     ['Simulator Nabung Rutin', 15],
     ['Alarm Target Harga', 16],
-    ['Distribusi Suplai 21 Juta', 17],
-    ['Biaya Transaksi Mempool', 18],
-    ['Jam Epoch Halving & Umur Jaringan', 19],
-    ['Kekuatan Jaringan & Lightning', 20],
-    ['Skor Kesehatan Jaringan', 21],
-    ['Progres Mining & Siklus Halving', 22],
-    ['Blok Bitcoin Terbaru', 23],
-    ['Pemeriksa Saldo Alamat Wallet', 24],
-    ['Kalkulator Profitabilitas Mining', 25],
-    ['Brankas Cadangan & Pemulihan Data', 26],
-    ['Paritas Emas & Simulasi Makro', 27],
-    ['Kurva Emisi Suplai Bitcoin', 28],
-    ['Manifesto Satoshi Nakamoto', 29],
-    ['Live SHA-256 Proof-of-Work Miner', 30],
-    ['Arsip Genesis Block', 31],
-    ['Verifikasi Kriptografi SHA-256', 32],
-    ['Satoshi Audio Deck', 33],
-    ['Hologram Terminal CLI', 34],
-    ['Log Sinkronisasi API', 35]
+    // Row 10 (6+6 = 12)
+    ['Perencana Take-Profit', 17],
+    ['Kalkulator Satoshi Stack', 18],
+    // Row 11 (12)
+    ['Perencana Risiko & Imbalan', 19],
+    // Row 12 (12)
+    ['Jam Epoch Halving & Umur Jaringan', 20],
+    // Row 13 (6+6 = 12)
+    ['Kekuatan Jaringan & Lightning', 21],
+    ['Skor Kesehatan Jaringan', 22],
+    // Row 14 (6+6 = 12)
+    ['Progres Mining & Siklus Halving', 23],
+    ['Kalkulator Profitabilitas Mining', 24],
+    // Row 15 (8+4 = 12)
+    ['Blok Bitcoin Terbaru', 25],
+    ['Log Sinkronisasi API', 26],
+    // Row 16 (6+6 = 12)
+    ['Pemeriksa Saldo Alamat Wallet', 27],
+    ['Paritas Emas & Simulasi Makro', 28],
+    // Row 17 (12)
+    ['Brankas Cadangan & Pemulihan Data', 29],
+    // Row 18 (6+6 = 12)
+    ['Kurva Emisi Suplai Bitcoin', 30],
+    ['Manifesto Satoshi Nakamoto', 31],
+    // Row 19 (6+6 = 12)
+    ['Live SHA-256 Proof-of-Work Miner', 32],
+    ['Arsip Genesis Block', 33],
+    // Row 20 (12)
+    ['Verifikasi Kriptografi SHA-256', 34],
+    // Row 21 (12)
+    ['Satoshi Audio Deck', 35],
+    // Row 22 (12)
+    ['Hologram Terminal CLI', 36]
   ];
   document.querySelectorAll('.grid .card').forEach(card => {
     const t = (card.querySelector('.card-title') || {}).textContent || '';
@@ -4273,6 +4353,50 @@
 
   window.addEventListener('error', (ev) => {
     try { logTerm(`[GUARD] Error tertangkap: ${ev.message || 'Unknown'}`, 'err'); } catch (_) {}
+  });
+
+
+  // =========================================================
+  // v18.0 IMMORTAL FINAL: Satoshi Stack & Milestone Calculator
+  // =========================================================
+  function renderSatsCalc() {
+    const inp = document.getElementById('satsBtcInput');
+    if (!inp) return;
+    const btc = Math.max(0, parseFloat(String(inp.value || '0').replace(',', '.')) || 0);
+    const sats = Math.round(btc * 100000000);
+    const pct = (btc / 21000000) * 100;
+    const usdLive = btc * (Number(state.priceUsd) || 0);
+    const idrLive = btc * (Number(state.priceIdr) || 0);
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('satsTotal', `${sats.toLocaleString('id-ID')} sats`);
+    setTxt('satsPct', `${pct.toFixed(pct >= 0.001 ? 5 : 8)}%`);
+    setTxt('satsValUsd', state.priceUsd ? fmtMoney(usdLive, 'usd') : '—');
+    setTxt('satsValIdr', state.priceIdr ? fmtMoney(idrLive, 'idr') : '—');
+    const msEl = document.getElementById('satsMilestones');
+    if (msEl) {
+      const targets = [
+        { lbl: '@ $100K', p: 100000 },
+        { lbl: '@ $250K', p: 250000 },
+        { lbl: '@ $500K', p: 500000 },
+        { lbl: '@ $1M',   p: 1000000 }
+      ];
+      msEl.innerHTML = targets.map(t =>
+        `<div class="sats-ms"><div class="mk">${t.lbl}</div><div class="mv">${fmtMoney(btc * t.p, 'usd')}</div></div>`
+      ).join('');
+    }
+  }
+  const satsInp = document.getElementById('satsBtcInput');
+  if (satsInp) satsInp.addEventListener('input', renderSatsCalc);
+  document.querySelectorAll('.sats-pre').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById('satsBtcInput');
+      if (inp) { inp.value = btn.dataset.btc; renderSatsCalc(); }
+    });
+  });
+  const satsSync = document.getElementById('satsSyncPf');
+  if (satsSync) satsSync.addEventListener('click', () => {
+    const inp = document.getElementById('satsBtcInput');
+    if (inp) { inp.value = prefs.pfQty || 0.1; renderSatsCalc(); showToast('Tersinkron', 'Menggunakan saldo BTC dari panel Portofolio.'); }
   });
 
   // Boot UI from prefs
