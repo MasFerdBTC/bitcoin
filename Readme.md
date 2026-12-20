@@ -1,125 +1,62 @@
-# MasFerdBTC market cap — v18.0 IMMORTAL
+# MasferdBTC MarketCap — Rumah Bitcoin Live (`v1.0 ETERNAL`)
 
-**MasFerdBTC market cap v18.0 IMMORTAL** adalah aplikasi web analitik dan intelijen Bitcoin satu-file (*single-file HTML*) bertema **Satoshi Nakamoto Cypherpunk Terminal** (Carbon `#070707`, Bitcoin Orange `#f7931a`, monokrom bersih, serta mode terang *Whitepaper Parchment* `#f6f3ed`). Aplikasi ini dirancang berjalan langsung di browser desktop maupun HP tanpa instalasi server, lengkap dengan cadangan data lokal (*Vault*) agar dapat digunakan dalam jangka panjang.
+Dashboard satu halaman (*single-file HTML*) khusus **Bitcoin** yang dirancang ringan, cepat, tanpa *build step*, tanpa API key, dan **tanpa data buatan**. Semua metrik dimuat langsung dari sumber publik gratis dan disimpan sementara hanya dari respons asli (`localStorage`).
 
-## Fitur Utama (36 Panel Zero-Gap 12-Kolom)
+## Prinsip Utama
 
-Seluruh panel diurutkan berdasarkan prioritas penggunaan harian (`1–36`) dalam tata letak **Zero-Gap 12-Column Desktop Grid** (`22 baris`, `0` ruang kosong) dan dapat diringkas per kartu maupun sekaligus melalui tombol **▾ Ringkas / ▸ Buka Semua**.
+- **100% Bitcoin Only** — Tanpa *watchlist* altcoin, Audio Deck, terminal CLI, miner/SHA-256d, kalkulator mining, atau planner R:R/TP.
+- **Zero Fake Data** — Tidak ada `Math.random()`, nilai kurs statis, atau riwayat simulasi. Jika data belum tiba atau gagal dimuat, antarmuka hanya menampilkan `Memuat...`, `Tidak tersedia`, atau `Cache` (dari respons asli sebelumnya).
+- **Salin Cepat untuk Posting X** — Tombol 1-klik **Salin Judul** dan **Salin Ringkasan** langsung dengan notifikasi *toast*, tanpa kotak tweet *inline*.
+- **Tema Asli & Dua Mode** — Mode gelap `#070707` beraksen `#f7931a` (CRT/grid halus, *corner brackets*, **Satoshi Orbital Core**) dan mode terang *2009 Bitcoin Whitepaper Parchment* (`#f6f3ed`).
 
-### Pasar & Analisis Teknikal
+## Fitur (14 Panel • 4 Tab Navigasi)
 
-* **Analisis Harga Bitcoin & Rata-Rata Bergerak** — grafik harga spot (`24J`, `7H`, `30H`, `90H`) dengan indikator `SMA-7`, `EMA-12`, dan `BB-20`.
-* **Dominansi Pasar Kripto** — distribusi kapitalisasi BTC terhadap aset kripto utama.
-* **Watchlist Pasar Kripto Live** — pantauan langsung BTC, ETH, SOL, dan BNB.
-* **Tekanan Order Book (BTC/USDT)** — rasio tekanan beli/jual dari kedalaman pasar Binance.
-* **Ringkasan Sinyal Teknikal** & **Radar Sinyal Multi-Indikator & Konsensus Pasar**.
-* **Histogram Momentum MACD (12, 26, 9)** — visualisasi momentum dan persilangan sinyal.
-* **Skor Sentimen Fear & Greed** & **Tren Sentimen 7 Hari Terakhir**.
+- **Semua** — Ringkasan penuh seluruh modul dalam satu halaman.
+- **Pasar & Grafik** — Harga spot USD/IDR, Market Cap, FDV, Volume 24J, Dominansi BTC global, grafik historis interaktif (`Chart.js`, skala Linear/Log, SMA/EMA), sentimen *Fear & Greed*, serta **Order Book / Depth**.
+- **On-Chain** — Usia jaringan sejak Blok Genesis (`03 Jan 2009`), progres & *epoch* Halving berbasis matematika protokol (`blockHeight % 210000`), daftar blok terbaru, estimasi biaya transaksi (`sat/vB`), mempool, *hashrate*, dan Lightning Network.
+- **Portofolio & Alat** — Jurnal DCA lokal (mulai kosong, disimpan di browser), alarm harga lokal, konverter BTC/Sats/USD/IDR, serta cek saldo alamat BTC *on-chain*.
 
-### On-Chain, Mining & Halving
+## Sumber Data Multi-API (Gratis & Tanpa API Key)
 
-* **Jam Epoch Halving & Umur Jaringan Bitcoin** *(baru di v18.0)* — hitung mundur berbasis tinggi blok *live* menuju Halving berikutnya (210.000 blok/epoch), *progress bar* epoch aktif, linimasa 6 era subsidi (2009–2028), dan penghitung umur jaringan sejak **03 Jan 2009**.
-* **Distribusi Suplai 21 Juta BTC** & **Progres Mining & Siklus Halving**.
-* **Biaya Transaksi Mempool** — estimasi biaya transaksi (`sat/vB`) dan kondisi antrean mempool.
-* **Kekuatan Jaringan & Lightning Network** — *hashrate* jaringan dan statistik kapasitas Lightning.
-* **Skor Kesehatan Jaringan & Risiko** — ringkasan indeks kondisi jaringan.
-* **Blok Bitcoin Terbaru**, **Pemeriksa Saldo Alamat Wallet**, dan **Kalkulator Profitabilitas Mining BTC**.
+Setiap *feed* berjalan secara independen (*streaming fetch*) sehingga panel yang lebih cepat langsung tampil tanpa menunggu panel lain.
 
-### Portofolio, DCA & Brankas Data
+| Data | Jalur Utama & Cadangan Otomatis |
+| :--- | :--- |
+| **Spot & Market Cap** | CoinGecko → CoinPaprika → Coinbase → CoinLore |
+| **Dominansi BTC** | CoinGecko → CoinPaprika → CoinLore (cache 5 menit) |
+| **Grafik Historis** | CoinGecko → CryptoCompare (`histohour` / `histoday`, cache 5 menit) |
+| **On-Chain & Mempool** | Mempool.space (`Promise.allSettled`) → Blockstream Esplora |
+| **Sentimen Pasar** | Alternative.me Fear & Greed Index |
+| **Order Book** | Balapan paralel `Promise.any`: Hyperliquid DEX (REST & WS), Bitstamp (WS v2 & REST), Gemini, Indodax (`BTC/IDR` dengan kurs *live*), Coinbase Exchange, Kraken, OKX, dan Binance |
 
-* **Pelacak Portofolio BTC Pribadi** — perhitungan nilai aset dan *unrealized PnL* (USD/IDR).
-* **Jurnal Transaksi & Buku Besar DCA (Lokal)** — pencatatan riwayat BUY/SELL, harga rata-rata berbobot, dan sinkronisasi satu klik ke panel Portofolio.
-* **Konverter Instan & Estimasi Ongkos Kirim**.
-* **Perencana Risiko & Imbalan (Risk / Reward Calculator)** & **Perencana Take-Profit Bertahap**.
-* **Simulator Nabung Rutin (DCA)** & **Alarm Target Harga**.
-* **Kalkulator Satoshi Stack & Target Kekayaan** — konversi BTC ↔ sats, `%` dari 21 juta suplai, dan proyeksi `$100K` / `$250K` / `$500K` / `$1M`.
-* **Brankas Cadangan & Pemulihan Data (Vault)** *(baru di v18.0)* — ekspor seluruh data `localStorage` ke file `.json`, impor/pulihkan di perangkat mana pun, pemantauan kapasitas penyimpanan serta status API browser (`Crypto` & `Audio`), dan tombol reset dua klik yang aman.
+## Peningkatan `v1.0 ETERNAL`
 
-### Manifesto, Genesis Lab, Audio & Utilitas
-
-* **Manifesto Satoshi Nakamoto (31 Okt 2008)**, **Kurva Emisi Suplai Bitcoin (2009–2140)**, & **Paritas Emas & Simulasi Makro Bitcoin**.
-* **Live SHA-256 Proof-of-Work Miner**, **Arsip Genesis Block #0 (03 Jan 2009)**, & **Verifikasi Kriptografi SHA-256 & SHA-256d** (menggunakan *Web Crypto API*).
-* **Satoshi Audio Deck — 10 Trek Web Audio API** — musik prosedural lokal tanpa file MP3/streaming eksternal.
-* **Hologram Terminal CLI** & **Log Sinkronisasi API** (dilengkapi pemantauan *error* otomatis `[GUARD]`).
-
-## Satoshi Audio Deck (10 Trek Prosedural)
-
-| No | Judul Trek | Karakter / Tempo |
-| ----- | ----- | ----- |
-| 01 | Satoshi Midnight | 62 BPM • Dark Ambient Drone |
-| 02 | Genesis Rain | Soft Rain • Warm Pad Chords |
-| 03 | Mempool Pulse | 116 BPM • Synthwave Bass |
-| 04 | Hashrate Phonk | 130 BPM • 808 Cowbell Groove |
-| 05 | Cypherpunk Lo-Fi | 78 BPM • Jazzy Keys & Crackle |
-| 06 | Orbital Drift | 54 BPM • Space Lydian Pad |
-| 07 | Halving Chiptune | 138 BPM • 8-Bit Arcade Lead |
-| 08 | Lightning Funk | 108 BPM • Syncopated Saw Funk |
-| 09 | Whitepaper Zen | 70 BPM • Hirajoshi Plucked Koto |
-| 10 | Sovereign Anthem | 84 BPM • Cinematic Brass Swell |
-
-## Perintah Terminal CLI
-
-Buka tab **⌨ Terminal CLI** lalu ketik perintah berikut:
-
-| Kategori | Perintah |
-| ----- | ----- |
-| Sistem & Info | `help`, `ver`, `uptime`, `whoami`, `palette`, `clear` |
-| Pasar & Harga | `price`, `dom`, `fng`, `radar`, `gold`, `usd`, `idr`, `refresh` |
-| On-Chain & Halving | `fees`, `hash`, `ln`, `health`, `blocks`, `epoch`, `age`, `emission` |
-| Genesis & Manifesto | `genesis`, `whitepaper`, `manifesto`, `quote`, `mine` |
-| Data & Tampilan | `journal`, `vault`, `sats`, `layout`, `stage`, `theme` |
+- **Hemat Kuota & Tahan 24/7** — `visibilitychange` otomatis menjeda *auto-refresh* saat tab tidak aktif dan menyegarkan data saat kembali.
+- **Deteksi Offline / Online** — Indikator langsung berubah menjadi `Offline` saat koneksi terputus dan menyambung ulang otomatis ketika jaringan pulih.
+- **Sanitasi & Guard** — Helper `esc()` mengamankan output HTML dinamis (log, error, jurnal DCA), ditambah *global handler* `unhandledrejection`.
+- **Aksesibilitas & Metadata** — `aria-live="polite"` pada *toast*, `meta description`, `color-scheme`, sinkronisasi dinamis `theme-color`, serta favicon SVG `₿` internal tanpa aset eksternal.
+- **Pemulihan Cepat Order Book** — Tombol **↻ Coba Muat Ulang Order Book** muncul langsung di panel jika semua jalur WS/REST terblokir jaringan atau CORS.
 
 ## Pintasan Keyboard
 
-* **Ctrl+K** / **⌘K** — Buka *Command Palette* (akses cepat ke Vault, Jam Epoch Halving, panel, dan ekspor data).
-* **L** — Ganti tata letak adaptif (`Bento` / `Focus` / `Compact`).
-* **R** — Segarkan data API secara manual.
-* **T** — Ganti tema (*Carbon Dark* / *Whitepaper Light*).
+| Tombol | Fungsi |
+| :--- | :--- |
+| `R` | Segarkan semua data *live* |
+| `T` | Ganti tema Gelap / *2009 Whitepaper Parchment* |
+| `Esc` | Tutup modal yang sedang terbuka |
 
-## Sumber Data API Publik & Failover
+*(Pintasan nonaktif otomatis saat kursor berada di kolom input, textarea, atau select.)*
 
-Aplikasi menarik data langsung di sisi klien tanpa *backend*:
+## Cara Menjalankan & Deploy
 
-* **Harga & Pasar (Failover 4 Lapis)**: CoinGecko → Binance + Coinbase IDR → Coinbase → Kraken
-  * `https://api.coingecko.com/api/v3/coins/bitcoin`
-  * `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart`
-  * `https://api.coingecko.com/api/v3/coins/markets`
-  * `https://api.coingecko.com/api/v3/global`
-  * `https://api.binance.com/api/v3/ticker/24hr` & `https://api.binance.com/api/v3/depth`
-  * `https://api.coinbase.com/v2/prices/BTC-USD/spot` & `https://api.coinbase.com/v2/prices/BTC-IDR/spot`
-  * `https://api.kraken.com/0/public/Ticker`
-* **On-Chain, Mempool, Mining & Lightning**: Mempool.space
-  * `https://mempool.space/api/v1/fees/recommended`
-  * `https://mempool.space/api/mempool`
-  * `https://mempool.space/api/v1/difficulty-adjustment`
-  * `https://mempool.space/api/v1/blocks`
-  * `https://mempool.space/api/v1/mining/hashrate/1m`
-  * `https://mempool.space/api/v1/lightning/statistics/latest`
-  * `https://mempool.space/api/address/{alamat}`
-* **Sentimen**: Alternative.me (`https://api.alternative.me/fng/`)
+1. **Lokal:** Simpan file sebagai `index.html` lalu buka langsung di browser modern (Chrome, Firefox, Edge, Safari).
+2. **GitHub Pages / Cloudflare Pages:** Unggah `index.html` dan `README.md` ke repositori atau proyek statis—tidak memerlukan Node.js, *bundler*, atau variabel lingkungan (*environment variables*).
 
-Interval *Auto-Refresh* dapat diatur langsung di *header* (`15s`, `30s`, `60s`, atau `Pause`).
+## Catatan Jaringan & Order Book
 
-## Penyimpanan Lokal & Privasi
+- Sebagian bursa tersentralisasi (*centralized exchange*) dapat diblokir oleh ISP atau kebijakan CORS browser. Aplikasi ini sudah menggabungkan **Hyperliquid DEX** serta **WebSocket (`wss://`)** untuk meminimalkan blokir.
+- Jika dibuka di dalam *iframe* pratinjau yang membatasi koneksi keluar, jalankan `index.html` langsung di tab browser biasa atau dari domain statis Anda sendiri.
 
-Tidak ada data pribadi yang dikirim ke server mana pun. Seluruh konfigurasi dan catatan disimpan di `localStorage` browser perangkat Anda:
+## Privasi & Penyimpanan
 
-* `masferdbitcoin_maps_v3` — preferensi tema, mata uang, indikator, portofolio, dan alarm harga.
-* `masferdbtc_journal_v17` — buku besar transaksi DCA (BUY/SELL).
-* `masferdbtc_layout_v12` — mode tata letak terakhir (`bento` / `focus` / `compact`).
-* `masferdbtc_last_live` — *cache* harga live terverifikasi terakhir untuk mencegah *flash* harga usang saat dimuat.
-
-Gunakan panel **Brankas Cadangan & Pemulihan Data (Vault)** secara berkala untuk menyimpan salinan `.json` di tempat aman.
-
-## Cara Penggunaan
-
-1. Buka file `index.html` (atau `masferdbitcoin_maps.html`) langsung di browser modern (Chrome, Edge, Safari, atau Firefox).
-2. Tunggu sinkronisasi API awal selesai (status **Data Live** muncul di bawah harga utama).
-3. Gunakan tab navigasi, tombol **◉ Stage**, **▾ Ringkas**, atau **Ctrl+K** untuk berpindah antar modul dengan cepat.
-4. Untuk mencadangkan data lintas perangkat, buka **Brankas Cadangan & Pemulihan Data (Vault)** dan klik **↓ Ekspor Cadangan Lengkap (JSON)**.
-
-## Catatan
-
-* Seluruh grafik menggunakan Chart.js `4.4.1` melalui CDN.
-* Fitur kriptografi (`SHA-256` / `PoW Miner`) membutuhkan dukungan *Web Crypto API*, dan *Satoshi Audio Deck* membutuhkan *Web Audio API* (keduanya tersedia standar di browser modern).
-* Informasi harga, sinyal teknikal, kalkulasi mining, dan simulasi makro bersifat edukatif/informatif dan bukan nasihat keuangan.
+Semua catatan jurnal DCA, alarm harga, preferensi tampilan, dan *cache* sementara tersimpan **100% di browser pengguna (`localStorage`)**. Tidak ada server *backend*, pelacakan, atau pengiriman data pribadi ke pihak ketiga.
