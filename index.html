@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MasferdBTC MarketCap — Bitcoin</title>
-<meta name="description" content="Rumah Bitcoin single-page real-time tanpa data buatan: harga BTC USD/IDR, Market Cap, Dominance, Order Book, Mempool, Halving, dan alat DCA.">
+<title>MasferdBTC MarketCap — Rumah Bitcoin</title>
+<meta name="description" content="Rumah Bitcoin single-page real-time tanpa data buatan: harga BTC USD/IDR, Moscow Time, Market Cap, Dominance, Order Book, Mempool, Halving, Kartu X 16:9, dan Jurnal DCA.">
 <meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707' stroke='%23f7931a' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' font-weight='bold' text-anchor='middle' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
@@ -14,46 +14,51 @@
     --bg: #070707;
     --bg-elevated: #0e0e0e;
     --bg-subtle: #151515;
-    --bg-card-hover: #121212;
-    --border: rgba(247, 147, 26, 0.22);
-    --border-strong: rgba(247, 147, 26, 0.62);
-    --text: #eae6df;
-    --text-secondary: #a8a298;
-    --text-muted: #706b63;
+    --bg-card-hover: #131313;
+    --border: rgba(247, 147, 26, 0.24);
+    --border-strong: rgba(247, 147, 26, 0.68);
+    --text: #ece8e1;
+    --text-secondary: #b0a99e;
+    --text-muted: #7a746c;
     --accent: #f7931a;
     --accent-2: #d97706;
-    --accent-soft: rgba(247, 147, 26, 0.11);
+    --accent-soft: rgba(247, 147, 26, 0.12);
     --green: #7bc47f;
-    --green-soft: rgba(123, 196, 127, 0.12);
-    --red: #e07a7a;
-    --red-soft: rgba(224, 122, 122, 0.12);
-    --amber: #f7931a;
-    --shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    --green-soft: rgba(123, 196, 127, 0.13);
+    --red: #e57a7a;
+    --red-soft: rgba(229, 122, 122, 0.13);
+    --warn: #eab308;
+    --warn-soft: rgba(234, 179, 8, 0.14);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --focus-ring: 0 0 0 2px rgba(247, 147, 26, 0.48);
   }
 
   /* Light Mode: 2009 Bitcoin Whitepaper Parchment */
   html[data-theme="light"] {
-    --bg: #f6f3ed;
-    --bg-elevated: #fdfbf7;
-    --bg-subtle: #eeeae1;
+    --bg: #f5f1e8;
+    --bg-elevated: #fefcf8;
+    --bg-subtle: #ece7dc;
     --bg-card-hover: #ffffff;
-    --border: rgba(20, 20, 20, 0.16);
-    --border-strong: rgba(217, 119, 6, 0.62);
-    --text: #161614;
-    --text-secondary: #4e4a44;
-    --text-muted: #787268;
-    --accent: #d97706;
-    --accent-2: #b45309;
-    --accent-soft: rgba(217, 119, 6, 0.10);
-    --green: #2e6b3f;
-    --green-soft: rgba(46, 107, 63, 0.10);
-    --red: #9f2c2c;
-    --red-soft: rgba(159, 44, 44, 0.10);
-    --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
+    --border: rgba(20, 20, 20, 0.17);
+    --border-strong: rgba(202, 108, 4, 0.65);
+    --text: #161513;
+    --text-secondary: #4c4740;
+    --text-muted: #6f695f;
+    --accent: #c96f04;
+    --accent-2: #a35703;
+    --accent-soft: rgba(201, 111, 4, 0.10);
+    --green: #236837;
+    --green-soft: rgba(35, 104, 55, 0.11);
+    --red: #a22727;
+    --red-soft: rgba(162, 39, 39, 0.10);
+    --warn: #9a6700;
+    --warn-soft: rgba(154, 103, 0, 0.11);
+    --shadow: 0 6px 20px rgba(20, 20, 20, 0.07);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
   html, body {
     min-height: 100%;
@@ -73,16 +78,18 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 99;
+    z-index: 40;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.008) 0px,
-      rgba(255, 255, 255, 0.008) 1px,
+      rgba(255, 255, 255, 0.007) 0px,
+      rgba(255, 255, 255, 0.007) 1px,
       transparent 1px,
       transparent 4px
     );
   }
-  html[data-theme="light"] body::after { opacity: 0.12; }
+  html[data-theme="light"] body::after { opacity: 0.1; }
+
+  :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 1px; }
@@ -92,7 +99,7 @@
   .ticker-bar {
     background: #040404;
     border-bottom: 1px solid var(--border);
-    padding: 7px 16px;
+    padding: 7px 14px;
     font-size: 11px;
     font-weight: 700;
     color: var(--text-secondary);
@@ -101,26 +108,27 @@
     scrollbar-width: none;
   }
   .ticker-bar::-webkit-scrollbar { display: none; }
-  html[data-theme="light"] .ticker-bar { background: #eae5da; }
-  .ticker-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; gap: 22px; }
+  html[data-theme="light"] .ticker-bar { background: #e8e2d5; }
+  .ticker-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
   .tk-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-  .tk-item strong { color: var(--accent); letter-spacing: 0.05em; font-size: 10px; }
+  .tk-item strong { color: var(--accent); letter-spacing: 0.04em; font-size: 10px; }
   .tk-up { color: var(--green); }
   .tk-dn { color: var(--red); }
 
   /* Header */
   .header-wrap {
-    position: sticky; top: 0; z-index: 35;
+    position: sticky; top: 0; z-index: 50;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
   }
   .header {
     max-width: 1440px; margin: 0 auto;
-    padding: 12px 16px;
+    padding: 11px 16px;
     display: flex; flex-wrap: wrap;
     justify-content: space-between; align-items: center; gap: 10px;
   }
-  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .logo-mark {
     width: 40px; height: 40px; border-radius: 3px;
     border: 1px solid var(--accent);
@@ -129,10 +137,10 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 22px; font-weight: 900; flex-shrink: 0;
   }
-  html[data-theme="light"] .logo-mark { color: #fdfbf7; }
+  html[data-theme="light"] .logo-mark { color: #fefcf8; }
   .brand-title {
-    font-size: 16.5px; font-weight: 800; letter-spacing: 0.02em;
-    color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: clamp(14.5px, 2vw, 16.5px); font-weight: 800; letter-spacing: 0.02em;
+    color: var(--text); display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
   }
   .pro-badge {
     font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em;
@@ -141,17 +149,20 @@
   }
   .brand-sub {
     font-size: 10.5px; color: var(--text-muted); margin-top: 3px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
   }
   .status-pill {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: 700;
     background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
+    white-space: nowrap;
   }
-  .status-pill.ok { border-color: var(--green); color: var(--green); }
-  .status-pill.err { border-color: var(--red); color: var(--red); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blinkSlow 2s ease-in-out infinite; }
+  .status-pill.ok { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+  .status-pill.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+  .status-pill.err { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blinkSlow 2s ease-in-out infinite; flex-shrink: 0; }
   .status-pill.ok .dot { background: var(--green); }
+  .status-pill.warn .dot { background: var(--warn); }
   .status-pill.err .dot { background: var(--red); animation: none; }
   @keyframes blinkSlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
@@ -163,15 +174,16 @@
     color: var(--text);
     font-family: var(--mono); font-size: 11px; font-weight: 700;
     cursor: pointer; transition: all 0.13s ease;
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     text-decoration: none; white-space: nowrap;
   }
   .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .btn.active { background: var(--accent); border-color: var(--accent); color: #070707; }
-  html[data-theme="light"] .btn.active { color: #fdfbf7; }
+  html[data-theme="light"] .btn.active { color: #fefcf8; }
   .btn.gold { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .btn:active { transform: scale(0.97); }
-  .btn.sm { padding: 4px 9px; font-size: 10.5px; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn.sm { padding: 5px 9px; font-size: 10.5px; }
 
   /* Nav Bar */
   .nav-bar {
@@ -189,16 +201,35 @@
   }
   .nav-tab:hover { border-color: var(--accent); color: var(--accent); }
   .nav-tab.active { background: var(--accent); border-color: var(--accent); color: #070707; }
-  html[data-theme="light"] .nav-tab.active { color: #fdfbf7; }
+  html[data-theme="light"] .nav-tab.active { color: #fefcf8; }
+
+  /* Stale Data Banner */
+  .stale-banner {
+    display: none;
+    max-width: 1440px;
+    margin: 12px auto 0;
+    padding: 9px 14px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-left: 4px solid var(--warn);
+    border-radius: 2px;
+    font-size: 11.5px;
+    color: var(--text);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stale-banner.show { display: flex; }
 
   /* Container */
-  .container { max-width: 1440px; margin: 0 auto; padding: 18px 16px 46px; }
+  .container { max-width: 1440px; margin: 0 auto; padding: 16px 16px 56px; }
 
-  /* Hero Stage (Signature Theme!) */
+  /* Hero Stage */
   .hero-stage {
     position: relative;
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.25fr 0.75fr;
     margin-bottom: 16px;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
@@ -214,34 +245,43 @@
     content: ""; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px;
     border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); pointer-events: none; z-index: 3;
   }
-  .hero-copy { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .hero-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
-  .hero-price { font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 4px; }
-  .hero-subline { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 4px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .hero-copy { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
+  .hero-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.13em; color: var(--accent); text-transform: uppercase; }
+  .hero-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .hero-price { font-size: clamp(27px, 4vw, 44px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .hero-chg-badge { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary); }
+  .hero-chg-badge.up { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+  .hero-chg-badge.dn { color: var(--red); border-color: var(--red); background: var(--red-soft); }
+  .hero-subline { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 5px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .hero-meta-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-    padding-top: 12px; border-top: 1px dashed var(--border);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px;
+    padding-top: 13px; border-top: 1px dashed var(--border);
   }
   .hm-item .k { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .hm-item .v { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .hm-item .s { font-size: 10px; color: var(--accent); margin-top: 2px; }
   .hero-canvas-wrap {
-    position: relative; min-height: 195px;
+    position: relative; min-height: 210px;
     background: #040404; border-left: 1px solid var(--border);
   }
-  html[data-theme="light"] .hero-canvas-wrap { background: #ebe6dc; }
-  #orbitalCanvas { display: block; width: 100%; height: 100%; min-height: 195px; }
-  .orbital-tag { position: absolute; bottom: 8px; right: 11px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); opacity: 0.85; pointer-events: none; }
+  html[data-theme="light"] .hero-canvas-wrap { background: #ebe5d9; }
+  #orbitalCanvas { display: block; width: 100%; height: 100%; min-height: 210px; }
+  .orbital-tag { position: absolute; bottom: 8px; right: 11px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); opacity: 0.9; pointer-events: none; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .hero-stage { grid-template-columns: 1fr; }
     .hero-canvas-wrap { border-left: none; border-top: 1px solid var(--border); min-height: 155px; }
     #orbitalCanvas { min-height: 155px; }
+  }
+  @media (max-width: 600px) {
+    .hero-copy { padding: 16px; }
     .hero-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .btn, .nav-tab { min-height: 36px; }
   }
 
   /* KPI Strip */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi {
     position: relative; background: var(--bg-elevated);
     border: 1px solid var(--border); border-radius: 3px;
@@ -250,12 +290,12 @@
   }
   .kpi::before { content: ""; position: absolute; top: -1px; left: -1px; width: 9px; height: 9px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
   .kpi::after { content: ""; position: absolute; bottom: -1px; right: -1px; width: 9px; height: 9px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
-  .kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .kpi-tag { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
-  .kpi-tag.up { color: var(--green); border-color: var(--green); }
-  .kpi-tag.dn { color: var(--red); border-color: var(--red); }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-tag { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); white-space: nowrap; }
+  .kpi-tag.up { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+  .kpi-tag.dn { color: var(--red); border-color: var(--red); background: var(--red-soft); }
   .kpi-val { font-size: clamp(19px, 2vw, 23px); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
-  .kpi-sub { font-size: 10.5px; color: var(--text-muted); }
+  .kpi-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
 
   /* Grid & Cards */
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
@@ -272,13 +312,15 @@
   .span-6 { grid-column: span 6; }
   .span-4 { grid-column: span 4; }
   @media (max-width: 1080px) { .span-8, .span-4, .span-6 { grid-column: span 12; } }
+  @media (max-width: 520px) { .card { padding: 14px; } }
 
-  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--border); }
   .card-title { font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--text); }
   .card-title::before { content: "$ "; color: var(--accent); }
-  .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
   .pill-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 2px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
   .pill-badge.ok { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+  .pill-badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
   .pill-badge.err { background: var(--red-soft); color: var(--red); border-color: var(--red); }
 
   .chart-box { position: relative; height: 295px; width: 100%; }
@@ -301,24 +343,24 @@
 
   /* Metrics Row */
   .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; }
-  .m-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 2px; padding: 11px 12px; }
+  .m-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 2px; padding: 11px 12px; min-width: 0; }
   .m-box .k { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .m-box .v { font-size: 15.5px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .m-box .v { font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .m-box .s { font-size: 10px; font-weight: 700; margin-top: 2px; color: var(--text-muted); }
 
   /* Progress Bars */
   .prog-item { display: flex; flex-direction: column; gap: 6px; padding: 11px 12px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); }
-  .prog-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; gap: 8px; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
   .prog-track { height: 8px; border-radius: 1px; background: var(--border); overflow: hidden; }
   .prog-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
 
   /* Halving Eras */
   .epoch-eras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   @media (max-width: 720px) { .epoch-eras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .epoch-era { border: 1px solid var(--border); background: var(--bg-subtle); padding: 8px 6px; text-align: center; font-size: 11px; }
+  .epoch-era { border: 1px solid var(--border); background: var(--bg-subtle); padding: 8px 6px; text-align: center; font-size: 11px; border-radius: 2px; }
   .epoch-era .er-yr { color: var(--text-muted); font-size: 10px; }
   .epoch-era .er-rw { color: var(--text); font-weight: 700; margin-top: 2px; }
-  .epoch-era.is-past { opacity: 0.65; }
+  .epoch-era.is-past { opacity: 0.62; }
   .epoch-era.is-active { border-color: var(--accent); background: var(--accent-soft); }
   .epoch-era.is-active .er-rw { color: var(--accent); }
 
@@ -326,26 +368,26 @@
   .depth-bar { display: flex; height: 13px; border-radius: 2px; overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); }
   .depth-bid { background: var(--accent); transition: width 0.35s ease; }
   .depth-ask { background: #4a4640; transition: width 0.35s ease; }
-  .depth-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
+  .depth-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
   .ob-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 520px) { .ob-cols { grid-template-columns: 1fr; } }
   .ob-list { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
-  .ob-row { position: relative; display: flex; justify-content: space-between; padding: 3px 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.03); }
+  .ob-row { position: relative; display: flex; justify-content: space-between; padding: 3.5px 7px; overflow: hidden; border: 1px solid rgba(255,255,255,0.03); border-radius: 1px; font-variant-numeric: tabular-nums; }
   .ob-row span { position: relative; z-index: 1; }
   .ob-fill { position: absolute; top: 0; bottom: 0; z-index: 0; }
   .ob-row.bid .ob-fill { right: 0; background: rgba(123, 196, 127, 0.14); }
-  .ob-row.ask .ob-fill { left: 0; background: rgba(224, 122, 122, 0.14); }
+  .ob-row.ask .ob-fill { left: 0; background: rgba(229, 122, 122, 0.14); }
 
   /* Forms */
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; }
   .field { display: flex; flex-direction: column; gap: 4px; }
   .field label { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
-  .field input, .field select {
+  .field input, .field select, .text-input {
     background: #040404; border: 1px solid var(--border); border-radius: 2px;
     padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 12.5px; font-weight: 700; outline: none; width: 100%;
   }
-  html[data-theme="light"] .field input, html[data-theme="light"] .field select { background: #fff; }
-  .field input:focus, .field select:focus { border-color: var(--accent); }
+  html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .text-input { background: #fff; }
+  .field input:focus, .field select:focus, .text-input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
   .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .preset-chip {
     background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
@@ -354,13 +396,13 @@
   .preset-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
   /* Tables */
-  .tbl-wrap { overflow-x: auto; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
   th { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
   tr:hover td { background: var(--accent-soft); }
 
-  /* API Health Chips (clean, non-wrapping!) */
+  /* API Health Chips */
   .api-health { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   @media (max-width: 480px) { .api-health { grid-template-columns: 1fr; } }
   .api-chip {
@@ -368,10 +410,11 @@
     padding: 8px 10px; border-radius: 2px; background: var(--bg-subtle);
     border: 1px solid var(--border); font-size: 11px; font-weight: 700; white-space: nowrap;
   }
-  .api-chip .st { font-size: 10px; color: var(--text-muted); }
+  .api-chip .st { font-size: 10px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
   .api-chip.ok { border-color: var(--accent); }
   .api-chip.ok .st { color: var(--green); }
-  .api-chip.warn .st { color: var(--accent); }
+  .api-chip.warn { border-color: var(--warn); }
+  .api-chip.warn .st { color: var(--warn); }
   .api-chip.err { border-color: var(--red); }
   .api-chip.err .st { color: var(--red); }
 
@@ -383,49 +426,114 @@
   .wp-quote-text { font-size: 12.5px; line-height: 1.6; color: var(--text); font-style: italic; }
   .wp-quote-meta { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
 
-  .list-stack { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
-  .list-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 11.5px; }
+  .list-stack { display: flex; flex-direction: column; gap: 6px; max-height: 185px; overflow-y: auto; }
+  .list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 11.5px; }
 
-  .log-box { background: #040404; border: 1px solid var(--border); border-radius: 2px; padding: 10px 11px; font-size: 10.5px; line-height: 1.65; max-height: 155px; overflow-y: auto; color: var(--text-secondary); }
-  html[data-theme="light"] .log-box { background: #ede9df; }
+  .log-box { background: #040404; border: 1px solid var(--border); border-radius: 2px; padding: 10px 11px; font-size: 10.5px; line-height: 1.65; max-height: 165px; overflow-y: auto; color: var(--text-secondary); }
+  html[data-theme="light"] .log-box { background: #ede8dc; }
   .log-ok { color: var(--green); font-weight: 700; }
-  .log-warn { color: var(--accent); font-weight: 700; }
+  .log-warn { color: var(--warn); font-weight: 700; }
   .log-err { color: var(--red); font-weight: 700; }
 
   /* Modal */
-  .modal-bg { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-bg.open { display: flex; }
-  .modal { width: min(540px, 100%); background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 3px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow-y: auto; }
+  .modal { width: min(560px, 100%); background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 3px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow); }
   .preview-box { background: #040404; border: 1px solid var(--border); border-radius: 2px; padding: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; color: var(--text); }
   html[data-theme="light"] .preview-box { background: #fff; }
+  .card-preview-img { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; border: 1px solid var(--border); background: var(--bg-subtle); object-fit: cover; display: block; }
 
-  /* Toast */
-  .toasts { position: fixed; bottom: 18px; right: 18px; z-index: 95; display: flex; flex-direction: column; gap: 8px; max-width: min(330px, 86vw); }
-  .toast { background: #0b0b0b; border: 1px solid var(--accent); border-left: 4px solid var(--accent); border-radius: 2px; padding: 10px 13px; box-shadow: var(--shadow); }
+  /* Toast (positioned above Back-to-Top) */
+  .toasts { position: fixed; bottom: 72px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: min(330px, 86vw); pointer-events: none; }
+  .toast { background: #0b0b0b; border: 1px solid var(--accent); border-left: 4px solid var(--accent); border-radius: 2px; padding: 10px 13px; box-shadow: var(--shadow); pointer-events: auto; }
   html[data-theme="light"] .toast { background: #fff; }
   .toast-t { font-size: 11.5px; font-weight: 800; color: var(--accent); }
   .toast-d { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
+  /* Back to Top Floating Button */
+  .back-top {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 85;
+    width: 42px;
+    height: 42px;
+    border-radius: 3px;
+    border: 1px solid var(--accent);
+    background: var(--bg-elevated);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.15s ease;
+  }
+  .back-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .back-top:hover {
+    background: var(--accent);
+    color: #070707;
+  }
+  html[data-theme="light"] .back-top:hover { color: #fefcf8; }
+
   .footer {
-    max-width: 1440px; margin: 26px auto 0; padding-top: 14px;
+    max-width: 1440px; margin: 26px auto 0; padding-top: 16px;
     border-top: 1px dashed var(--border);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-    font-size: 11px; color: var(--text-muted);
+    display: flex; flex-direction: column; gap: 10px;
+    font-size: 11px; color: var(--text-muted); line-height: 1.55;
+  }
+  .footer-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+  }
+  .footer-links {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  }
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border);
+    transition: color 0.13s ease, border-color 0.13s ease;
+  }
+  .footer-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .footer-disclaimer {
+    padding: 9px 12px;
+    border-radius: 2px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
   }
 </style>
 </head>
 <body>
 
-<!-- Executive Live Ticker Strip -->
-<div class="ticker-bar">
+<!-- Live Ticker Strip -->
+<div class="ticker-bar" aria-label="Ringkasan harga berjalan">
   <div class="ticker-inner">
     <span class="tk-item"><strong>BTC/USD</strong> <span id="tkUsd">Memuat...</span> <span id="tkChg"></span></span>
     <span class="tk-item"><strong>BTC/IDR</strong> <span id="tkIdr">Memuat...</span></span>
+    <span class="tk-item"><strong>Moscow Time ($1)</strong> <span id="tkMtwUsd">—</span></span>
+    <span class="tk-item"><strong>Moscow Time (Rp10rb)</strong> <span id="tkMtwIdr">—</span></span>
     <span class="tk-item"><strong>Market Cap</strong> <span id="tkMcap">—</span></span>
-    <span class="tk-item"><strong>Dominansi BTC</strong> <span id="tkDom">—</span></span>
+    <span class="tk-item"><strong>Dominansi</strong> <span id="tkDom">—</span></span>
     <span class="tk-item"><strong>Fee Cepat</strong> <span id="tkFee">—</span></span>
     <span class="tk-item"><strong>Fear &amp; Greed</strong> <span id="tkFng">—</span></span>
-    <span class="tk-item"><strong>Blok Terakhir</strong> <span id="tkBlock">—</span></span>
+    <span class="tk-item"><strong>Blok</strong> <span id="tkBlock">—</span></span>
   </div>
 </div>
 
@@ -433,19 +541,20 @@
 <div class="header-wrap">
   <header class="header">
     <div class="brand">
-      <div class="logo-mark">₿</div>
+      <div class="logo-mark" aria-hidden="true">₿</div>
       <div>
-        <div class="brand-title">MasferdBTC MarketCap <span class="pro-badge">RUMAH BITCOIN</span></div>
+        <div class="brand-title">MasferdBTC MarketCap <span class="pro-badge">BITCOIN</span></div>
         <div class="brand-sub">
           <span class="status-pill" id="connPill"><span class="dot"></span><span id="connText">Menghubungkan...</span></span>
+          <span class="status-pill" id="freshPill">Data: Menunggu</span>
           <span id="lastUpdate">Update: —</span>
         </div>
       </div>
     </div>
 
     <div class="hdr-actions">
-      <button type="button" class="btn active" id="btnUsd">USD</button>
-      <button type="button" class="btn" id="btnIdr">IDR</button>
+      <button type="button" class="btn active" id="btnUsd" aria-pressed="true">USD</button>
+      <button type="button" class="btn" id="btnIdr" aria-pressed="false">IDR</button>
       <button type="button" class="btn" id="btnCopyTitle">Salin Judul</button>
       <button type="button" class="btn gold" id="btnCopySum">Salin Ringkasan</button>
       <button type="button" class="btn" id="btnTheme">☀ Terang</button>
@@ -459,7 +568,7 @@
     </div>
   </header>
 
-  <nav class="nav-bar" id="navBar">
+  <nav class="nav-bar" id="navBar" aria-label="Navigasi tampilan">
     <button type="button" class="nav-tab active" data-view="all">Semua</button>
     <button type="button" class="nav-tab" data-view="market">Pasar &amp; Grafik</button>
     <button type="button" class="nav-tab" data-view="onchain">On-Chain</button>
@@ -467,21 +576,30 @@
   </nav>
 </div>
 
+<!-- Stale Data Indicator Banner -->
+<div class="container" style="padding-bottom:0;padding-top:0;">
+  <div class="stale-banner" id="staleBanner" role="status">
+    <span id="staleText">Menampilkan data cache lokal sementara API pulih dari batas kuota.</span>
+    <button type="button" class="btn sm active" id="btnStaleRetry">↻ Segarkan Sekarang</button>
+  </div>
+</div>
+
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
-<!-- Summary Preview Modal (optional via button in hero) -->
+<!-- Summary Preview Modal -->
 <div class="modal-bg" id="sumModal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-label="Pratinjau Ringkasan">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Ringkasan">
     <div class="card-head">
       <div>
         <div class="card-title">Pratinjau Ringkasan — MasferdBTC MarketCap</div>
-        <div class="card-sub">Hanya menyertakan data valid yang berhasil dimuat</div>
+        <div class="card-sub">Hanya menyertakan data valid yang berhasil dimuat (nol data buatan)</div>
       </div>
-      <button type="button" class="btn sm" id="btnCloseModal">✕</button>
+      <button type="button" class="btn sm" id="btnCloseModal" aria-label="Tutup modal">✕</button>
     </div>
-    <div style="display:flex;gap:6px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button type="button" class="btn sm active" id="mdShort">Ringkas (≤280)</button>
       <button type="button" class="btn sm" id="mdFull">Lengkap</button>
+      <button type="button" class="btn sm gold" id="mdDlPng">↓ Kartu X (PNG)</button>
     </div>
     <div class="preview-box" id="mdTitleBox" style="padding:9px 11px;font-weight:700;">—</div>
     <div class="preview-box" id="mdBodyBox">Memuat...</div>
@@ -490,25 +608,50 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn sm" id="mdCopyTitle">Salin Judul</button>
         <button type="button" class="btn sm active" id="mdCopyBody">Salin Ringkasan</button>
-        <a class="btn sm" id="mdShareX" href="#" target="_blank" rel="noopener noreferrer">Kirim ke X ↗</a>
+        <a class="btn sm" id="mdShareX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Kirim ke X ↗</a>
       </div>
     </div>
   </div>
 </div>
 
-<main class="container">
+<!-- X Card Snapshot Preview Modal -->
+<div class="modal-bg" id="cardModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Kartu X 16:9" style="width:min(760px,100%);">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Kartu Snapshot Share ke X (1200×675)</div>
+        <div class="card-sub">Dirender sesuai tema aktif — berisi Harga, 24J, MCap, Dominansi, F&amp;G, Blok &amp; Moscow Time</div>
+      </div>
+      <button type="button" class="btn sm" id="btnCloseCardModal" aria-label="Tutup pratinjau kartu">✕</button>
+    </div>
+    <img id="xCardPreviewImg" class="card-preview-img" alt="Pratinjau kartu snapshot Bitcoin 16:9">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <span style="font-size:11px;color:var(--text-muted);" id="xCardMeta">Resolusi: 1200×675 px (16:9 PNG)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn sm" id="btnRegenCard">↻ Render Ulang</button>
+        <button type="button" class="btn sm active" id="btnDownloadCardPng">↓ Unduh PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container" id="top">
 
   <!-- Signature Orbital Hero Stage -->
   <section class="hero-stage">
     <div class="hero-copy">
       <div>
-        <div class="hero-eyebrow">// BITCOIN ONLY • 21,000,000 MAX SUPPLY • ZERO DATA BUATAN</div>
-        <div class="hero-price" id="heroPrice">Memuat...</div>
+        <div class="hero-eyebrow">// BITCOIN ONLY • 21,000,000 MAX SUPPLY</div>
+        <div class="hero-price-row">
+          <div class="hero-price" id="heroPrice">Memuat...</div>
+          <span class="hero-chg-badge" id="heroChgBadge">—</span>
+        </div>
         <div class="hero-subline" id="heroSub">Menghubungkan ke sumber publik gratis...</div>
         <div class="hero-actions">
           <button type="button" class="btn sm" id="heroCopyTitle">Salin Judul</button>
           <button type="button" class="btn sm active" id="heroCopySum">Salin Ringkasan</button>
           <button type="button" class="btn sm" id="heroPreview">Pratinjau Format X</button>
+          <button type="button" class="btn sm gold" id="btnShareCardX">↓ Kartu X (PNG)</button>
           <button type="button" class="btn sm" id="btnExportJson">↓ JSON</button>
         </div>
       </div>
@@ -517,6 +660,8 @@
         <div class="hm-item"><div class="k">FDV (21M)</div><div class="v" id="heroFdv">—</div></div>
         <div class="hm-item"><div class="k">Blok Terakhir</div><div class="v" id="heroBlock">—</div></div>
         <div class="hm-item"><div class="k">Hashrate (30h)</div><div class="v" id="heroHash">—</div></div>
+        <div class="hm-item"><div class="k">Moscow Time ($1 USD)</div><div class="v" id="heroMtwUsd">—</div><div class="s">sats per $1</div></div>
+        <div class="hm-item"><div class="k">Moscow Time (Rp10.000)</div><div class="v" id="heroMtwIdr">—</div><div class="s">sats per Rp10.000</div></div>
       </div>
     </div>
     <div class="hero-canvas-wrap">
@@ -533,7 +678,7 @@
       <div class="kpi-sub" id="kpiPriceAlt">Setara: —</div>
     </div>
     <div class="kpi">
-      <div class="kpi-top"><span>Kapitalisasi Pasar</span><span class="kpi-tag">Global</span></div>
+      <div class="kpi-top"><span>Kapitalisasi Pasar</span><span class="kpi-tag" id="kpiMcapSrc">Global</span></div>
       <div class="kpi-val" id="kpiMcap">—</div>
       <div class="kpi-sub" id="kpiDomSub">Dominansi BTC: —</div>
     </div>
@@ -557,12 +702,12 @@
   <!-- MAIN GRID -->
   <section class="grid">
 
-    <!-- 1. Main Chart (Price / Market Cap, Linear / Log, 24J-1TH) -->
+    <!-- 1. Main Chart -->
     <div class="card span-8" data-group="market">
       <div class="card-head">
         <div>
           <div class="card-title" id="chartTitle">Grafik Harga Bitcoin</div>
-          <div class="card-sub">Data asli CoinGecko / CryptoCompare (cache lokal 5 menit)</div>
+          <div class="card-sub" id="chartSub">Multi-cadangan: CoinGecko / CryptoCompare / Coinbase / Kraken (cache 5 mnt)</div>
         </div>
         <div class="hdr-actions">
           <button type="button" class="btn sm active" id="btnModePrice">Harga</button>
@@ -595,12 +740,12 @@
       </div>
     </div>
 
-    <!-- 2. Fear & Greed (Combined Score + 7D Trend) -->
+    <!-- 2. Fear & Greed -->
     <div class="card span-4" data-group="market">
       <div class="card-head">
         <div>
           <div class="card-title">Fear &amp; Greed Index</div>
-          <div class="card-sub">Sentimen pasar harian (Alternative.me)</div>
+          <div class="card-sub">Sentimen pasar harian (Alternative.me + cache cadangan)</div>
         </div>
         <span class="pill-badge" id="fngBadge">Memuat...</span>
       </div>
@@ -616,12 +761,12 @@
       <div class="note">Skor 0–24 = <strong>Ketakutan Ekstrem</strong>, 45–55 = <strong>Netral</strong>, 75–100 = <strong>Euforia</strong>.</div>
     </div>
 
-    <!-- 3. Dominance & Supply 21M -->
+    <!-- 3. Dominance -->
     <div class="card span-6" data-group="market">
       <div class="card-head">
         <div>
           <div class="card-title">Dominansi Pasar Bitcoin</div>
-          <div class="card-sub">Porsi kapitalisasi BTC terhadap total pasar kripto global</div>
+          <div class="card-sub" id="domSub">Porsi kapitalisasi BTC terhadap total pasar kripto global</div>
         </div>
         <span class="pill-badge" id="domBadge">—%</span>
       </div>
@@ -631,12 +776,12 @@
       </div>
     </div>
 
-    <!-- 4. Order Book Multi-Exchange Race -->
+    <!-- 4. Order Book Multi-Exchange Race (HTTPS REST, sandbox-safe) -->
     <div class="card span-6" data-group="market">
       <div class="card-head">
         <div>
           <div class="card-title">Order Book Live (Multi-Bursa)</div>
-          <div class="card-sub" id="obSub">Otomatis: Gemini / Indodax / Coinbase / Kraken / OKX / Bybit / Binance</div>
+          <div class="card-sub" id="obSub">Otomatis (berurutan, ramah CORS): Coinbase / Hyperliquid / OKX / Bybit / Binance / Kraken</div>
         </div>
         <span class="pill-badge" id="obBadge">Memuat...</span>
       </div>
@@ -659,7 +804,7 @@
       <div class="card-head">
         <div>
           <div class="card-title">Suplai 21 Juta, Epoch Halving &amp; Umur Jaringan</div>
-          <div class="card-sub">Dihitung langsung dari tinggi blok jaringan utama (Mempool.space / Blockstream)</div>
+          <div class="card-sub">Dihitung langsung dari tinggi blok jaringan utama (Mempool.space / Blockstream.info)</div>
         </div>
         <span class="pill-badge" id="btcAgeBadge">Genesis 03 Jan 2009</span>
       </div>
@@ -698,7 +843,7 @@
       </div>
     </div>
 
-    <!-- 7. Emission Schedule 2009-2140 (Deterministic Bitcoin Protocol Math) -->
+    <!-- 7. Emission Schedule (Deterministic Bitcoin Protocol Math) -->
     <div class="card span-6" data-group="onchain">
       <div class="card-head">
         <div>
@@ -736,13 +881,14 @@
       </div>
     </div>
 
-    <!-- 9. API Status & Log (clean, non-wrapping!) -->
+    <!-- 9. API Status, Cooldown & Transparency Log -->
     <div class="card span-4" data-group="onchain">
       <div class="card-head">
         <div>
-          <div class="card-title">Status &amp; Log Sumber API</div>
-          <div class="card-sub">Multi-provider gratis tanpa API key</div>
+          <div class="card-title">Transparansi &amp; Status API</div>
+          <div class="card-sub">Multi-provider gratis tanpa API key + auto-cooldown 429</div>
         </div>
+        <span class="pill-badge" id="apiCooldownBadge">Normal</span>
       </div>
       <div class="api-health">
         <div class="api-chip" id="ahSpot"><span>Spot &amp; MCap</span><span class="st">Memuat</span></div>
@@ -760,11 +906,11 @@
       <div class="card-head">
         <div>
           <div class="card-title">Pemeriksa Saldo Alamat Wallet</div>
-          <div class="card-sub">Cek saldo publik &amp; jumlah transaksi on-chain (Mempool.space)</div>
+          <div class="card-sub">Cek saldo publik on-chain (Mempool.space / Blockstream.info)</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="inAddr" placeholder="Tempel alamat BTC (bc1... / 1... / 3...)" style="flex:1;min-width:170px;background:#040404;border:1px solid var(--border);border-radius:2px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:12px;">
+        <input type="text" class="text-input" id="inAddr" placeholder="Tempel alamat BTC (bc1... / 1... / 3...)" style="flex:1;min-width:170px;" autocomplete="off" spellcheck="false">
         <button type="button" class="btn active" id="btnCheckAddr">Cek Saldo</button>
         <button type="button" class="btn" id="btnSampleAddr">Genesis</button>
       </div>
@@ -775,11 +921,11 @@
       <div class="note" id="addrNote">Klik <strong>Genesis</strong> untuk melihat saldo publik blok pertama 2009 secara live.</div>
     </div>
 
-    <!-- 11. Converter BTC ↔ Sats ↔ USD ↔ IDR -->
+    <!-- 11. Converter BTC ↔ Sats ↔ USD ↔ IDR + Moscow Time -->
     <div class="card span-6" data-group="portfolio">
       <div class="card-head">
         <div>
-          <div class="card-title">Konverter Instan &amp; Satoshi</div>
+          <div class="card-title">Konverter Instan &amp; Moscow Time</div>
           <div class="card-sub">Konversi real-time BTC ↔ Sats ↔ USD ↔ IDR + estimasi ongkos kirim</div>
         </div>
         <span class="pill-badge" id="convBadge">Menunggu kurs</span>
@@ -790,6 +936,10 @@
         <div class="field"><label for="inUsd">Dolar AS (USD)</label><input type="number" id="inUsd" step="10" min="0" placeholder="Menunggu kurs..."></div>
         <div class="field"><label for="inIdr">Rupiah (IDR)</label><input type="number" id="inIdr" step="100000" min="0" placeholder="Menunggu kurs..."></div>
       </div>
+      <div class="metrics-row">
+        <div class="m-box"><div class="k">Moscow Time ($1 USD)</div><div class="v" id="convMtwUsd">—</div><div class="s">sats per $1</div></div>
+        <div class="m-box"><div class="k">Moscow Time (Rp10.000)</div><div class="v" id="convMtwIdr">—</div><div class="s">sats per Rp10.000</div></div>
+      </div>
       <div class="note" id="feeEstNote">Estimasi biaya 1 transaksi standar (~140 vByte): menunggu tarif mempool...</div>
     </div>
 
@@ -798,12 +948,12 @@
       <div class="card-head">
         <div>
           <div class="card-title">Paritas Emas &amp; Skala Bitcoin</div>
-          <div class="card-sub">Simulasi harga BTC jika mencapai persentase kapitalisasi emas dunia</div>
+          <div class="card-sub">Simulasi harga BTC berdasarkan input asumsi kapitalisasi emas dunia</div>
         </div>
         <span class="pill-badge" id="goldShareBadge">—</span>
       </div>
       <div class="form-grid" style="grid-template-columns:1fr 1fr;">
-        <div class="field"><label for="goldCapT">Kapitalisasi Emas (Triliun $)</label><input type="number" id="goldCapT" value="18" step="0.5" min="1"></div>
+        <div class="field"><label for="goldCapT">Asumsi Emas (Triliun $)</label><input type="number" id="goldCapT" value="18" step="0.5" min="1"></div>
         <div class="field"><label for="goldPct">Target Porsi vs Emas (%)</label><input type="number" id="goldPct" value="50" step="5" min="1" max="500"></div>
       </div>
       <div class="preset-row">
@@ -824,14 +974,14 @@
       <div class="card-head">
         <div>
           <div class="card-title">Alarm Target Harga &amp; Cadangan Data</div>
-          <div class="card-sub">Tersimpan 100% lokal di browser (tanpa server)</div>
+          <div class="card-sub">Tersimpan 100% lokal di browser (tanpa server, tervalidasi)</div>
         </div>
         <span class="pill-badge" id="alertBadge">0 Aktif</span>
       </div>
       <div class="form-grid">
         <div class="field"><label for="alDir">Kondisi</label><select id="alDir"><option value="above">Naik ≥ (USD)</option><option value="below">Turun ≤ (USD)</option></select></div>
         <div class="field"><label for="alPrice">Target ($)</label><input type="number" id="alPrice" placeholder="mis. 100000" min="1" step="100"></div>
-        <div class="field" style="justify-content:flex-end;"><button type="button" class="btn active" id="btnAddAlert" style="height:35px;justify-content:center;">+ Alarm</button></div>
+        <div class="field" style="justify-content:flex-end;"><button type="button" class="btn active" id="btnAddAlert" style="height:36px;">+ Alarm</button></div>
       </div>
       <div class="list-stack" id="alertList"><div class="note" style="text-align:center;">Belum ada alarm aktif.</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--border);">
@@ -841,28 +991,32 @@
       </div>
     </div>
 
-    <!-- 14. Persistent DCA Ledger (starts empty — zero fake holdings!) -->
+    <!-- 14. Persistent DCA Ledger (chronologically accurate Average Cost + Realized/Unrealized PnL) -->
     <div class="card span-12" data-group="portfolio">
       <div class="card-head">
         <div>
           <div class="card-title">Buku Besar Portofolio &amp; Jurnal DCA (Lokal)</div>
-          <div class="card-sub">Catat riwayat beli/jual BTC pribadi untuk menghitung rata-rata masuk &amp; PnL live</div>
+          <div class="card-sub">Kalkulasi kronologis (oldest-first) untuk Average Entry, Realized PnL &amp; Unrealized PnL live</div>
         </div>
-        <span class="pill-badge" id="journalBadge">0 Transaksi</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="pill-badge" id="journalBadge">0 Transaksi</span>
+          <button type="button" class="btn sm" id="btnExportJournalCsv">↓ CSV Jurnal</button>
+        </div>
       </div>
       <div class="form-grid">
         <div class="field"><label for="jnDate">Tanggal</label><input type="date" id="jnDate"></div>
         <div class="field"><label for="jnType">Tipe</label><select id="jnType"><option value="BUY">BELI (BUY)</option><option value="SELL">JUAL (SELL)</option></select></div>
-        <div class="field"><label for="jnQty">Jumlah (BTC)</label><input type="number" id="jnQty" step="0.0001" min="0.00001" placeholder="0.05"></div>
-        <div class="field"><label for="jnPrice">Harga (USD)</label><input type="number" id="jnPrice" step="100" min="1" placeholder="Harga beli"></div>
-        <div class="field" style="justify-content:flex-end;"><button type="button" class="btn active" id="btnAddJournal" style="height:35px;justify-content:center;">+ Catat</button></div>
+        <div class="field"><label for="jnQty">Jumlah (BTC)</label><input type="number" id="jnQty" step="0.0001" min="0.00000001" placeholder="0.05"></div>
+        <div class="field"><label for="jnPrice">Harga (USD)</label><input type="number" id="jnPrice" step="100" min="1" placeholder="Harga eksekusi"></div>
+        <div class="field" style="justify-content:flex-end;"><button type="button" class="btn active" id="btnAddJournal" style="height:36px;">+ Catat</button></div>
       </div>
       <div class="metrics-row">
         <div class="m-box"><div class="k">Total BTC</div><div class="v" id="jnTotBtc">0.000000</div><div class="s" id="jnSats">0 sats</div></div>
         <div class="m-box"><div class="k">Avg Entry</div><div class="v" id="jnAvg">—</div></div>
-        <div class="m-box"><div class="k">Total Modal</div><div class="v" id="jnCost">—</div></div>
+        <div class="m-box"><div class="k">Modal Tersisa</div><div class="v" id="jnCost">—</div></div>
         <div class="m-box"><div class="k">Nilai Live</div><div class="v" id="jnVal">—</div></div>
         <div class="m-box"><div class="k">Unrealized PnL</div><div class="v" id="jnPnl">—</div><div class="s" id="jnPnlPct">—</div></div>
+        <div class="m-box"><div class="k">Realized PnL</div><div class="v" id="jnRealPnl">—</div><div class="s" id="jnRealSub">Hasil jual tertutup</div></div>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -875,10 +1029,36 @@
   </section>
 
   <footer class="footer">
-    <div><strong>MasferdBTC MarketCap</strong> — Rumah Bitcoin (khusus BTC, tanpa data buatan) • Pintasan: <b>R</b> Refresh • <b>T</b> Tema • <b>C</b> USD/IDR</div>
-    <div>Sumber Gratis: CoinGecko • Coinbase • CoinPaprika • CoinLore • CryptoCompare • Mempool.space • Blockstream • Alternative.me</div>
+    <div class="footer-top">
+      <div><strong>MasferdBTC MarketCap</strong> — Bitcoin (khusus BTC, nol data buatan)</div>
+      <div>Pintasan: <b>R</b> Refresh • <b>T</b> Tema • <b>C</b> USD/IDR • <b>Esc</b> Tutup Modal</div>
+    </div>
+    <div class="footer-links" aria-label="Atribusi sumber data resmi">
+      <strong style="color:var(--accent);">Sumber Data Publik:</strong>
+      <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko</a>
+      <a href="https://api.coinpaprika.com/" target="_blank" rel="noopener noreferrer">CoinPaprika</a>
+      <a href="https://docs.cdp.coinbase.com/" target="_blank" rel="noopener noreferrer">Coinbase</a>
+      <a href="https://www.coinlore.com/cryptocurrency-data-api" target="_blank" rel="noopener noreferrer">CoinLore</a>
+      <a href="https://min-api.cryptocompare.com/" target="_blank" rel="noopener noreferrer">CryptoCompare</a>
+      <a href="https://docs.kraken.com/api/" target="_blank" rel="noopener noreferrer">Kraken</a>
+      <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
+      <a href="https://www.bitstamp.net/api/" target="_blank" rel="noopener noreferrer">Bitstamp</a>
+      <a href="https://docs.gemini.com/rest-api/" target="_blank" rel="noopener noreferrer">Gemini</a>
+      <a href="https://www.okx.com/docs-v5/en/" target="_blank" rel="noopener noreferrer">OKX</a>
+      <a href="https://bybit-exchange.github.io/docs/v5/intro" target="_blank" rel="noopener noreferrer">Bybit</a>
+      <a href="https://developers.binance.com/" target="_blank" rel="noopener noreferrer">Binance</a>
+      <a href="https://mempool.space/docs/api" target="_blank" rel="noopener noreferrer">Mempool.space</a>
+      <a href="https://github.com/Blockstream/esplora/blob/master/API.md" target="_blank" rel="noopener noreferrer">Blockstream</a>
+      <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Alternative.me</a>
+    </div>
+    <div class="footer-disclaimer">
+      <strong>Disclaimer &amp; Kepatuhan Data:</strong> Halaman ini menyajikan informasi pasar dan on-chain Bitcoin dari endpoint publik gratis (<em>read-only</em>, tanpa API key) untuk tujuan edukasi dan referensi pribadi — <strong>bukan nasihat keuangan atau investasi</strong>. Data dapat mengalami jeda atau batas kuota sementara dari penyedia terkait. Seluruh catatan jurnal DCA, alarm, dan preferensi disimpan 100% lokal di browser Anda. Untuk penggunaan komersial atau trafik publik tinggi, patuhi <em>Terms of Service</em> serta skema lisensi masing-masing penyedia data di atas.
+    </div>
   </footer>
 </main>
+
+<!-- Floating Back to Top Button -->
+<button type="button" class="back-top" id="btnBackTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 
 <script>
 (() => {
@@ -887,21 +1067,78 @@
   /* =========================================================
      1. CONSTANTS, PREFS & CLEAN STATE (ZERO FAKE DATA)
   ========================================================= */
-  const K_PREFS = 'masferdbtc_home_prefs_v1';
+  const K_PREFS = 'masferdbtc_home_prefs_v2';
   const K_JOURNAL = 'masferdbtc_home_journal_v1';
   const K_ALERTS = 'masferdbtc_home_alerts_v1';
-  const K_CACHE = 'masferdbtc_home_cache_v1';
+  const K_CACHE = 'masferdbtc_home_cache_v2';
   const MAX_SUPPLY = 21000000;
   const GENESIS_MS = Date.UTC(2009, 0, 3, 18, 15, 5);
   const HIST_TTL = 5 * 60 * 1000;
   const GLOB_TTL = 5 * 60 * 1000;
+  const STALE_WARN_MS = 2.5 * 60 * 1000;
+  const STALE_OLD_MS = 6 * 60 * 1000;
 
   let prefs = { theme: 'dark', currency: 'usd', chartMode: 'price', scale: 'linear', days: 7, showSma: true, showEma: true, pollSec: 60 };
   let journal = [];
   let alerts = [];
-  try { const r = localStorage.getItem(K_PREFS); if (r) prefs = { ...prefs, ...JSON.parse(r) }; } catch (_) {}
-  try { const r = localStorage.getItem(K_JOURNAL); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) journal = a; } } catch (_) {}
-  try { const r = localStorage.getItem(K_ALERTS); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) alerts = a; } } catch (_) {}
+  let lastCardDataUrl = null;
+  let lastCardFilename = '';
+
+  const genId = () => `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
+  function sanitizeJournalEntry(x) {
+    if (!x || typeof x !== 'object') return null;
+    const type = x.type === 'SELL' ? 'SELL' : (x.type === 'BUY' ? 'BUY' : null);
+    const qty = Number(x.qty);
+    const price = Number(x.price);
+    const rawDate = typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : null;
+    if (!type || !rawDate || !isFinite(qty) || qty <= 0 || !isFinite(price) || price <= 0) return null;
+    return {
+      id: typeof x.id === 'string' && x.id.length <= 40 ? x.id : genId(),
+      createdAt: Number.isFinite(Number(x.createdAt)) ? Number(x.createdAt) : Date.now(),
+      date: rawDate,
+      type,
+      qty,
+      price
+    };
+  }
+
+  function sanitizeAlertEntry(x) {
+    if (!x || typeof x !== 'object') return null;
+    const dir = x.dir === 'below' ? 'below' : (x.dir === 'above' ? 'above' : null);
+    const price = Number(x.price);
+    if (!dir || !isFinite(price) || price <= 0) return null;
+    return {
+      id: typeof x.id === 'string' && x.id.length <= 40 ? x.id : genId(),
+      dir,
+      price,
+      triggered: Boolean(x.triggered)
+    };
+  }
+
+  function sanitizePrefs(raw) {
+    const out = { ...prefs };
+    if (!raw || typeof raw !== 'object') return out;
+    if (raw.theme === 'dark' || raw.theme === 'light') out.theme = raw.theme;
+    if (raw.currency === 'usd' || raw.currency === 'idr') out.currency = raw.currency;
+    if (raw.chartMode === 'price' || raw.chartMode === 'mcap') out.chartMode = raw.chartMode;
+    if (raw.scale === 'linear' || raw.scale === 'logarithmic') out.scale = raw.scale;
+    if ([1, 7, 30, 90, 365].includes(Number(raw.days))) out.days = Number(raw.days);
+    if (typeof raw.showSma === 'boolean') out.showSma = raw.showSma;
+    if (typeof raw.showEma === 'boolean') out.showEma = raw.showEma;
+    if ([0, 60, 120, 300].includes(Number(raw.pollSec))) out.pollSec = Number(raw.pollSec);
+    return out;
+  }
+
+  try { const r = localStorage.getItem(K_PREFS); if (r) prefs = sanitizePrefs(JSON.parse(r)); } catch (_) {}
+  try {
+    const r = localStorage.getItem(K_JOURNAL);
+    if (r) { const a = JSON.parse(r); if (Array.isArray(a)) journal = a.map(sanitizeJournalEntry).filter(Boolean); }
+  } catch (_) {}
+  try {
+    const r = localStorage.getItem(K_ALERTS);
+    if (r) { const a = JSON.parse(r); if (Array.isArray(a)) alerts = a.map(sanitizeAlertEntry).filter(Boolean); }
+  } catch (_) {}
 
   const savePrefs = () => { try { localStorage.setItem(K_PREFS, JSON.stringify(prefs)); } catch (_) {} };
   const saveJournal = () => { try { localStorage.setItem(K_JOURNAL, JSON.stringify(journal)); } catch (_) {} };
@@ -912,24 +1149,29 @@
     mcapUsd: null, mcapIdr: null, volUsd: null, volIdr: null,
     high24Usd: null, low24Usd: null, high24Idr: null, low24Idr: null,
     change24h: null, athUsd: null, athIdr: null, athChangePct: null,
-    circulating: null, spotSource: null, isCachedSpot: false, cachedAt: null,
-    domBtc: null, domEth: null, domFetchedAt: 0,
+    circulating: null,
+    spotSource: null, spotUpdatedAt: null, isCachedSpot: false,
+    domBtc: null, domEth: null, domSource: null, domFetchedAt: 0,
     histCache: {}, histLoading: false, histError: null,
-    fngValue: null, fngClass: null, fngTrend: [],
+    fngValue: null, fngClass: null, fngTrend: [], fngUpdatedAt: null,
     fees: null, mempoolCount: null, mempoolVsizeMb: null, diff: null,
-    blocks: [], blockHeight: null, hashrateEh: null,
+    blocks: [], blockHeight: null, hashrateEh: null, memSource: null, memUpdatedAt: null,
     lnCapBtc: null, lnNodes: null, lnChannels: null,
-    orderBook: null, lastAddrBtc: null
+    orderBook: null, obUpdatedAt: null
   };
 
   let health = { spot: 'load', global: 'load', hist: 'load', mem: 'load', fng: 'load', depth: 'load' };
+  const hostCooldown = {}; // host -> { until: ms, hits: number, lastStatus: number }
   let mdMode = 'short';
   let countdown = prefs.pollSec;
   let pollTimer = null;
+  let freshnessTimer = null;
   let lastBlockSeen = null;
+  let lastSyncAt = 0;
+  let isRefreshing = false;
 
   /* =========================================================
-     2. HELPERS
+     2. HELPERS, SECURITY & RATE-LIMIT AWARE FETCH
   ========================================================= */
   const $ = (id) => document.getElementById(id);
 
@@ -955,6 +1197,27 @@
     return `${plus && v >= 0 ? '+' : ''}${v.toFixed(2)}%`;
   }
 
+  function fmtAge(ts) {
+    if (!ts || !isFinite(ts)) return '—';
+    const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (sec < 10) return 'baru saja';
+    if (sec < 60) return `${sec} dtk lalu`;
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `${min} mnt lalu`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr} jam lalu`;
+    return `${Math.floor(hr / 24)} hari lalu`;
+  }
+
+  function getMoscowTimeUsd() {
+    if (state.priceUsd === null || !isFinite(state.priceUsd) || state.priceUsd <= 0) return null;
+    return Math.round(1e8 / state.priceUsd);
+  }
+  function getMoscowTimeIdr10k() {
+    if (state.priceIdr === null || !isFinite(state.priceIdr) || state.priceIdr <= 0) return null;
+    return Math.round((10000 / state.priceIdr) * 1e8);
+  }
+
   function fngIdLabel(v) {
     if (v === null || !isFinite(v)) return '—';
     if (v <= 24) return 'Ketakutan Ekstrem';
@@ -970,6 +1233,12 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  function isValidBtcAddress(addr) {
+    if (!addr || typeof addr !== 'string') return false;
+    // Legacy (1...), P2SH (3...), SegWit/Taproot Bech32/Bech32m (bc1...)
+    return /^(bc1[a-z0-9]{25,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/i.test(addr);
+  }
+
   function logTerm(msg, lvl = 'ok') {
     const el = $('termLog');
     if (!el) return;
@@ -978,37 +1247,97 @@
     const cls = lvl === 'ok' ? 'log-ok' : lvl === 'warn' ? 'log-warn' : 'log-err';
     row.innerHTML = `<span style="opacity:.6">[${esc(ts)}]</span> <span class="${esc(cls)}">${esc(lvl.toUpperCase())}</span> ${esc(msg)}`;
     el.prepend(row);
-    while (el.children.length > 24) el.removeChild(el.lastChild);
+    while (el.children.length > 30) el.removeChild(el.lastChild);
   }
 
   function showToast(title, desc) {
+    const box = $('toasts');
+    if (!box) return;
     const el = document.createElement('div');
     el.className = 'toast';
-    el.innerHTML = `<div class="toast-t"></div><div class="toast-d"></div>`;
-    el.querySelector('.toast-t').textContent = title;
-    el.querySelector('.toast-d').textContent = desc;
-    $('toasts').appendChild(el);
+    const t = document.createElement('div'); t.className = 'toast-t'; t.textContent = String(title || '');
+    const d = document.createElement('div'); d.className = 'toast-d'; d.textContent = String(desc || '');
+    el.appendChild(t); el.appendChild(d);
+    box.appendChild(el);
     setTimeout(() => el.remove(), 3600);
   }
 
   async function copyText(text, label) {
     if (!text) return;
-    try { await navigator.clipboard.writeText(text); } catch (_) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error('no-clipboard');
+      }
+    } catch (_) {
       const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try { document.execCommand('copy'); } catch (__) {}
       ta.remove();
     }
     showToast('Disalin', label);
   }
 
-  async function fetchJson(url, ms = 7500) {
+  function getHost(url) {
+    try { return new URL(url).host; } catch (_) { return url; }
+  }
+
+  function updateCooldownBadge() {
+    const now = Date.now();
+    const active = Object.entries(hostCooldown).filter(([, v]) => v && v.until > now);
+    const el = $('apiCooldownBadge');
+    if (!el) return;
+    if (!active.length) {
+      el.textContent = 'Normal';
+      el.className = 'pill-badge ok';
+    } else {
+      const maxS = Math.ceil(Math.max(...active.map(([, v]) => v.until - now)) / 1000);
+      el.textContent = `Cooldown ${active.length} host (${maxS}s)`;
+      el.className = 'pill-badge warn';
+    }
+  }
+
+  async function fetchJson(url, optsOrMs = 7500) {
+    const opts = typeof optsOrMs === 'number' ? { timeout: optsOrMs } : (optsOrMs || {});
+    const ms = opts.timeout || 7500;
+    const host = getHost(url);
+    const cd = hostCooldown[host];
+    if (cd && cd.until > Date.now() && !opts.ignoreCooldown) {
+      const err = new Error(`COOLDOWN_${host}`);
+      err.code = 'COOLDOWN';
+      throw err;
+    }
+
     const ctrl = new AbortController();
     const tid = setTimeout(() => ctrl.abort(), ms);
     try {
-      const res = await fetch(url, { signal: ctrl.signal });
+      const fetchOpts = { signal: ctrl.signal };
+      if (opts.method) fetchOpts.method = opts.method;
+      if (opts.headers) fetchOpts.headers = opts.headers;
+      if (opts.body) fetchOpts.body = opts.body;
+      const res = await fetch(url, fetchOpts);
+      if (res.status === 429 || res.status === 503) {
+        const raHeader = res.headers ? res.headers.get('Retry-After') : null;
+        const raSec = raHeader && isFinite(Number(raHeader)) ? Math.min(300, Math.max(15, Number(raHeader))) : 0;
+        const prevHits = cd ? Math.min(5, cd.hits + 1) : 1;
+        const waitMs = raSec ? raSec * 1000 : Math.min(5 * 60 * 1000, 20000 * Math.pow(2, prevHits - 1));
+        hostCooldown[host] = { until: Date.now() + waitMs, hits: prevHits, lastStatus: res.status };
+        updateCooldownBadge();
+        logTerm(`Batas kuota HTTP ${res.status} di ${host}, jeda ${Math.round(waitMs / 1000)}s.`, 'warn');
+        const err = new Error('HTTP ' + res.status);
+        err.status = res.status;
+        throw err;
+      }
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (hostCooldown[host]) {
+        delete hostCooldown[host];
+        updateCooldownBadge();
+      }
       return await res.json();
     } finally {
       clearTimeout(tid);
@@ -1025,18 +1354,60 @@
     }
     const vals = Object.values(health);
     const ok = vals.filter(v => v === 'ok').length;
+    const warn = vals.filter(v => v === 'warn').length;
     const load = vals.filter(v => v === 'load').length;
     const pill = $('connPill');
-    if (load > 0 && ok === 0) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      pill.className = 'status-pill err'; $('connText').textContent = 'Offline';
+    } else if (load > 0 && ok === 0 && warn === 0) {
       pill.className = 'status-pill'; $('connText').textContent = 'Menghubungkan...';
     } else if (ok > 0) {
       pill.className = 'status-pill ok'; $('connText').textContent = `Live (${ok}/${vals.length})`;
+    } else if (warn > 0) {
+      pill.className = 'status-pill warn'; $('connText').textContent = `Cache (${warn}/${vals.length})`;
     } else {
-      pill.className = 'status-pill err'; $('connText').textContent = 'Offline / Gagal';
+      pill.className = 'status-pill err'; $('connText').textContent = 'Gagal Koneksi';
+    }
+    updateFreshnessUI();
+  }
+
+  function updateFreshnessUI() {
+    updateCooldownBadge();
+    const fp = $('freshPill');
+    const banner = $('staleBanner');
+    const stText = $('staleText');
+    const ts = state.spotUpdatedAt;
+
+    if (!ts) {
+      fp.className = 'status-pill';
+      fp.textContent = health.spot === 'err' ? 'Data: Belum Ada' : 'Data: Memuat';
+      banner.classList.remove('show');
+      return;
+    }
+
+    const age = Date.now() - ts;
+    const ageLabel = fmtAge(ts);
+
+    if (state.isCachedSpot || age >= STALE_OLD_MS) {
+      fp.className = 'status-pill err';
+      fp.textContent = `Basi • ${ageLabel}`;
+      banner.classList.add('show');
+      stText.textContent = `Data harga berasal dari cache (${ageLabel}${state.spotSource ? ` • ${state.spotSource}` : ''}) karena batas kuota API sementara atau koneksi terganggu.`;
+    } else if (age >= STALE_WARN_MS) {
+      fp.className = 'status-pill warn';
+      fp.textContent = `Menua • ${ageLabel}`;
+      banner.classList.add('show');
+      stText.textContent = `Data terakhir diperbarui ${ageLabel}. Tekan Segarkan untuk mengambil kurs terbaru.`;
+    } else {
+      fp.className = 'status-pill ok';
+      fp.textContent = `Segar • ${ageLabel}`;
+      banner.classList.remove('show');
     }
   }
 
-  function calcSMA(arr, p = 7) { return arr.map((_, i) => i < p - 1 ? null : arr.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p); }
+  function calcSMA(arr, p = 7) {
+    return arr.map((_, i) => i < p - 1 ? null : arr.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p);
+  }
   function calcEMA(arr, p = 12) {
     if (!arr.length) return [];
     const k = 2 / (p + 1), out = [arr[0]];
@@ -1050,23 +1421,64 @@
       const d = arr[i] - arr[i - 1];
       if (d >= 0) g += d; else l -= d;
     }
+    if (l === 0 && g === 0) return 50;
     return l === 0 ? 100 : 100 - 100 / (1 + (g / p) / (l / p));
   }
   function computeIssuance(h) {
     let total = 0, rem = h + 1, rw = 50;
-    while (rem > 0 && rw > 0) { const n = Math.min(rem, 210000); total += n * rw; rem -= n; rw /= 2; }
+    while (rem > 0 && rw > 0) {
+      const n = Math.min(rem, 210000);
+      total += n * rw;
+      rem -= n;
+      rw /= 2;
+    }
     return Math.min(MAX_SUPPLY, total);
   }
+  function computeEmissionSchedule() {
+    const years = [2009, 2012, 2016, 2020, 2024, 2028, 2032, 2036, 2040, 2060, 2100, 2140];
+    const data = years.map(yr => {
+      if (yr === 2009) return 0;
+      const epochsElapsed = Math.floor((yr - 2009) / 4);
+      const height = Math.min(33 * 210000 - 1, epochsElapsed * 210000 - 1);
+      if (yr === 2012) return computeIssuance(210000 - 1) / 1e6;
+      if (yr === 2016) return computeIssuance(2 * 210000 - 1) / 1e6;
+      if (yr === 2020) return computeIssuance(3 * 210000 - 1) / 1e6;
+      if (yr === 2024) return computeIssuance(4 * 210000 - 1) / 1e6;
+      if (yr === 2028) return computeIssuance(5 * 210000 - 1) / 1e6;
+      if (yr === 2032) return computeIssuance(6 * 210000 - 1) / 1e6;
+      if (yr === 2036) return computeIssuance(7 * 210000 - 1) / 1e6;
+      if (yr === 2040) return computeIssuance(8 * 210000 - 1) / 1e6;
+      return computeIssuance(height) / 1e6;
+    });
+    return { labels: years.map(String), data };
+  }
+
   function persistCache() {
     try {
-      if (state.priceUsd !== null) {
-        localStorage.setItem(K_CACHE, JSON.stringify({
-          priceUsd: state.priceUsd, priceIdr: state.priceIdr, fxIdr: state.fxIdr,
-          mcapUsd: state.mcapUsd, mcapIdr: state.mcapIdr, volUsd: state.volUsd, volIdr: state.volIdr,
-          change24h: state.change24h, circulating: state.circulating, domBtc: state.domBtc,
-          spotSource: state.spotSource, cachedAt: Date.now()
-        }));
-      }
+      const compactHist = {};
+      Object.keys(state.histCache).slice(-3).forEach(k => {
+        const entry = state.histCache[k];
+        if (entry && Array.isArray(entry.prices) && entry.prices.length) {
+          compactHist[k] = {
+            prices: entry.prices.slice(-180),
+            marketCaps: Array.isArray(entry.marketCaps) ? entry.marketCaps.slice(-180) : [],
+            source: entry.source || 'Cache',
+            fetchedAt: entry.fetchedAt || Date.now()
+          };
+        }
+      });
+      localStorage.setItem(K_CACHE, JSON.stringify({
+        priceUsd: state.priceUsd, priceIdr: state.priceIdr, fxIdr: state.fxIdr,
+        mcapUsd: state.mcapUsd, mcapIdr: state.mcapIdr, volUsd: state.volUsd, volIdr: state.volIdr,
+        high24Usd: state.high24Usd, low24Usd: state.low24Usd, high24Idr: state.high24Idr, low24Idr: state.low24Idr,
+        change24h: state.change24h, athUsd: state.athUsd, athIdr: state.athIdr, athChangePct: state.athChangePct,
+        circulating: state.circulating, spotSource: state.spotSource, spotUpdatedAt: state.spotUpdatedAt,
+        domBtc: state.domBtc, domEth: state.domEth, domSource: state.domSource, domFetchedAt: state.domFetchedAt,
+        fngValue: state.fngValue, fngClass: state.fngClass, fngTrend: state.fngTrend, fngUpdatedAt: state.fngUpdatedAt,
+        fees: state.fees, blockHeight: state.blockHeight, hashrateEh: state.hashrateEh,
+        lnCapBtc: state.lnCapBtc, lnNodes: state.lnNodes, memSource: state.memSource, memUpdatedAt: state.memUpdatedAt,
+        histCache: compactHist
+      }));
     } catch (_) {}
   }
 
@@ -1080,7 +1492,7 @@
     if (!hasChart) {
       ['priceChartState', 'domChartState', 'fngChartState', 'feeChartState'].forEach(id => {
         $(id).classList.remove('hidden');
-        $(id).innerHTML = '<div>Chart.js tidak termuat. Cek koneksi internet.</div>';
+        $(id).textContent = 'Chart.js tidak termuat. Periksa koneksi internet.';
       });
       return;
     }
@@ -1099,203 +1511,347 @@
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { boxWidth: 10, font: { size: 10.5 } } }, tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtMoney(ctx.parsed.y, prefs.currency)}` } } },
-        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 10 } } }, y: { type: prefs.scale, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { maxTicksLimit: 6, font: { size: 10 }, callback: (v) => fmtMoney(v, prefs.currency) } } }
+        plugins: {
+          legend: { labels: { boxWidth: 10, font: { size: 10.5 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtMoney(ctx.parsed.y, prefs.currency)}` } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { size: 10 } } },
+          y: { type: prefs.scale, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { maxTicksLimit: 6, font: { size: 10 }, callback: (v) => fmtMoney(v, prefs.currency) } }
+        }
       }
     });
 
     domChart = new Chart($('domChart'), {
       type: 'doughnut',
       data: { labels: ['Bitcoin (BTC)', 'Ethereum (ETH)', 'Lainnya'], datasets: [{ data: [0, 0, 0], backgroundColor: ['#f7931a', '#9c968b', '#33312e'], borderWidth: 0 }] },
-      options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10.5 } } } } }
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '65%',
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10.5 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${Number(ctx.parsed || 0).toFixed(2)}%` } }
+        }
+      }
     });
 
     fngTrendChart = new Chart($('fngTrendChart'), {
       type: 'line',
       data: { labels: [], datasets: [{ label: 'Skor', data: [], borderColor: '#f7931a', backgroundColor: 'rgba(247,147,26,0.12)', borderWidth: 2, fill: true, tension: 0.32, pointRadius: 3 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { min: 0, max: 100, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 } } } } }
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { min: 0, max: 100, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 } } }
+        }
+      }
     });
 
     feeChart = new Chart($('feeChart'), {
       type: 'bar',
       data: { labels: ['Min', 'Ekonomi', '1 Jam', '30 Mnt', 'Tercepat'], datasets: [{ label: 'sat/vB', data: [0, 0, 0, 0, 0], backgroundColor: ['#3d3a36', '#615b52', '#8f6b3e', '#c97b1e', '#f7931a'], borderRadius: 3 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { beginAtZero: true, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 } } } } }
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { beginAtZero: true, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 } } }
+        }
+      }
     });
 
+    const em = computeEmissionSchedule();
     emissionChart = new Chart($('emissionChart'), {
       type: 'line',
       data: {
-        labels: ['2009', '2012', '2016', '2020', '2024', '2028', '2032', '2036', '2040', '2060', '2100', '2140'],
-        datasets: [{ label: 'Suplai (Juta BTC)', data: [0, 10.5, 15.75, 18.375, 19.6875, 20.34375, 20.6718, 20.8359, 20.9179, 20.997, 20.9999, 21.0], borderColor: '#f7931a', backgroundColor: 'rgba(247,147,26,0.12)', borderWidth: 2, pointRadius: 2.5, fill: true, tension: 0.2 }]
+        labels: em.labels,
+        datasets: [{ label: 'Suplai (Juta BTC)', data: em.data, borderColor: '#f7931a', backgroundColor: 'rgba(247,147,26,0.12)', borderWidth: 2, pointRadius: 2.5, fill: true, tension: 0.2 }]
       },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { min: 0, max: 22, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 }, callback: (v) => v + 'M' } } } }
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: { min: 0, max: 22, grid: { color: 'rgba(247,147,26,0.08)' }, ticks: { font: { size: 10 }, callback: (v) => v + 'M' } }
+        }
+      }
     });
   }
 
   function applyChartTheme() {
     if (!hasChart) return;
     const isLight = prefs.theme === 'light';
-    const txt = isLight ? '#4e4a44' : '#a8a298';
+    const txt = isLight ? '#4c4740' : '#b0a99e';
     const grid = isLight ? 'rgba(20,20,20,0.08)' : 'rgba(247,147,26,0.08)';
-    if (priceChart) priceChart.data.datasets[1].borderColor = isLight ? '#161614' : '#eae6df';
+    const accent = isLight ? '#c96f04' : '#f7931a';
+    if (priceChart) {
+      priceChart.data.datasets[0].borderColor = accent;
+      priceChart.data.datasets[1].borderColor = isLight ? '#161513' : '#ece8e1';
+    }
     [priceChart, domChart, fngTrendChart, feeChart, emissionChart].forEach(c => {
       if (!c) return;
       if (c.options.scales && c.options.scales.x && c.options.scales.x.ticks) c.options.scales.x.ticks.color = txt;
-      if (c.options.scales && c.options.scales.y) { c.options.scales.y.grid.color = grid; if (c.options.scales.y.ticks) c.options.scales.y.ticks.color = txt; }
+      if (c.options.scales && c.options.scales.y) {
+        c.options.scales.y.grid.color = grid;
+        if (c.options.scales.y.ticks) c.options.scales.y.ticks.color = txt;
+      }
       if (c.options.plugins.legend && c.options.plugins.legend.labels) c.options.plugins.legend.labels.color = txt;
       c.update('none');
     });
   }
 
   /* =========================================================
-     4. LIVE MULTI-PROVIDER API FETCHERS (NON-BLOCKING)
+     4. MULTI-PROVIDER LIVE FETCHERS WITH QUOTA BACKUPS
   ========================================================= */
   async function fetchSpot() {
     setHealth('spot', 'load', 'Memuat');
-    try {
-      const d = await fetchJson('https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false', 7500);
-      const md = d && d.market_data;
-      if (!md || !md.current_price || !md.current_price.usd) throw new Error('bad');
-      state.priceUsd = md.current_price.usd;
-      state.priceIdr = md.current_price.idr || null;
-      state.fxIdr = state.priceIdr ? state.priceIdr / state.priceUsd : state.fxIdr;
-      state.mcapUsd = md.market_cap ? md.market_cap.usd : null;
-      state.mcapIdr = md.market_cap ? md.market_cap.idr : null;
-      state.volUsd = md.total_volume ? md.total_volume.usd : null;
-      state.volIdr = md.total_volume ? md.total_volume.idr : null;
-      state.high24Usd = md.high_24h ? md.high_24h.usd : null;
-      state.low24Usd = md.low_24h ? md.low_24h.usd : null;
-      state.high24Idr = md.high_24h ? md.high_24h.idr : null;
-      state.low24Idr = md.low_24h ? md.low_24h.idr : null;
-      state.change24h = md.price_change_percentage_24h;
-      state.athUsd = md.ath ? md.ath.usd : null;
-      state.athIdr = md.ath ? md.ath.idr : null;
-      state.athChangePct = md.ath_change_percentage ? md.ath_change_percentage.usd : null;
-      state.circulating = md.circulating_supply || state.circulating;
-      state.spotSource = 'CoinGecko'; state.isCachedSpot = false; state.cachedAt = Date.now();
-      persistCache(); setHealth('spot', 'ok', 'CoinGecko');
-      logTerm(`CoinGecko OK: ${fmtMoney(state.priceUsd, 'usd')}`, 'ok');
-    } catch (_) {
-      try {
+    const providers = [
+      async () => {
+        const d = await fetchJson('https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false', 7500);
+        const md = d && d.market_data;
+        if (!md || !md.current_price || !isFinite(md.current_price.usd) || md.current_price.usd <= 0) throw new Error('cg-bad');
+        state.priceUsd = md.current_price.usd;
+        if (md.current_price.idr) { state.priceIdr = md.current_price.idr; state.fxIdr = state.priceIdr / state.priceUsd; }
+        state.mcapUsd = md.market_cap && isFinite(md.market_cap.usd) ? md.market_cap.usd : state.mcapUsd;
+        state.mcapIdr = md.market_cap && isFinite(md.market_cap.idr) ? md.market_cap.idr : state.mcapIdr;
+        state.volUsd = md.total_volume && isFinite(md.total_volume.usd) ? md.total_volume.usd : state.volUsd;
+        state.volIdr = md.total_volume && isFinite(md.total_volume.idr) ? md.total_volume.idr : state.volIdr;
+        state.high24Usd = md.high_24h && isFinite(md.high_24h.usd) ? md.high_24h.usd : state.high24Usd;
+        state.low24Usd = md.low_24h && isFinite(md.low_24h.usd) ? md.low_24h.usd : state.low24Usd;
+        state.high24Idr = md.high_24h && isFinite(md.high_24h.idr) ? md.high_24h.idr : state.high24Idr;
+        state.low24Idr = md.low_24h && isFinite(md.low_24h.idr) ? md.low_24h.idr : state.low24Idr;
+        if (typeof md.price_change_percentage_24h === 'number') state.change24h = md.price_change_percentage_24h;
+        state.athUsd = md.ath && isFinite(md.ath.usd) ? md.ath.usd : state.athUsd;
+        state.athIdr = md.ath && isFinite(md.ath.idr) ? md.ath.idr : state.athIdr;
+        if (md.ath_change_percentage && typeof md.ath_change_percentage.usd === 'number') state.athChangePct = md.ath_change_percentage.usd;
+        if (md.circulating_supply && isFinite(md.circulating_supply)) state.circulating = md.circulating_supply;
+        return 'CoinGecko';
+      },
+      async () => {
         const cp = await fetchJson('https://api.coinpaprika.com/v1/tickers/btc-bitcoin', 6500);
         const q = cp && cp.quotes && cp.quotes.USD;
-        if (!q || !q.price) throw new Error('cp');
+        if (!q || !isFinite(q.price) || q.price <= 0) throw new Error('cp-bad');
         state.priceUsd = q.price;
         if (state.fxIdr) state.priceIdr = q.price * state.fxIdr;
-        state.mcapUsd = q.market_cap || null; state.volUsd = q.volume_24h || null;
-        state.change24h = q.percent_change_24h; state.athUsd = q.ath_price || null;
-        state.athChangePct = q.percent_from_price_ath || null;
-        state.circulating = cp.circulating_supply || state.circulating;
-        state.spotSource = 'CoinPaprika'; state.isCachedSpot = false; state.cachedAt = Date.now();
-        persistCache(); setHealth('spot', 'ok', 'CoinPaprika');
-        logTerm(`CoinPaprika OK: ${fmtMoney(state.priceUsd, 'usd')}`, 'ok');
-      } catch (__) {
-        try {
-          const [u, r] = await Promise.all([
-            fetchJson('https://api.coinbase.com/v2/prices/BTC-USD/spot', 5500),
-            fetchJson('https://api.coinbase.com/v2/prices/BTC-IDR/spot', 5500).catch(() => null)
-          ]);
-          state.priceUsd = parseFloat(u.data.amount);
-          if (r && r.data && r.data.amount) { state.priceIdr = parseFloat(r.data.amount); state.fxIdr = state.priceIdr / state.priceUsd; }
-          if (state.circulating) state.mcapUsd = state.priceUsd * state.circulating;
-          state.spotSource = 'Coinbase'; state.isCachedSpot = false; state.cachedAt = Date.now();
-          persistCache(); setHealth('spot', 'ok', 'Coinbase');
-          logTerm(`Coinbase OK: ${fmtMoney(state.priceUsd, 'usd')}`, 'ok');
-        } catch (___) {
-          try {
-            const cl = await fetchJson('https://api.coinlore.net/api/ticker/?id=90', 5500);
-            const b = Array.isArray(cl) ? cl[0] : null;
-            if (!b || !b.price_usd) throw new Error('cl');
-            state.priceUsd = parseFloat(b.price_usd);
-            state.mcapUsd = parseFloat(b.market_cap_usd) || null;
-            state.volUsd = parseFloat(b.volume24) || null;
-            state.change24h = parseFloat(b.percent_change_24h);
-            state.circulating = parseFloat(b.csupply) || state.circulating;
-            state.spotSource = 'CoinLore'; state.isCachedSpot = false; state.cachedAt = Date.now();
-            persistCache(); setHealth('spot', 'ok', 'CoinLore');
-            logTerm(`CoinLore OK: ${fmtMoney(state.priceUsd, 'usd')}`, 'ok');
-          } catch (____) {
-            setHealth('spot', state.priceUsd !== null ? 'warn' : 'err', state.priceUsd !== null ? 'Cache' : 'Gagal');
-            logTerm('Semua API spot gagal dijangkau.', 'err');
-          }
-        }
+        if (isFinite(q.market_cap)) state.mcapUsd = q.market_cap;
+        if (isFinite(q.volume_24h)) state.volUsd = q.volume_24h;
+        if (typeof q.percent_change_24h === 'number') state.change24h = q.percent_change_24h;
+        if (isFinite(q.ath_price)) state.athUsd = q.ath_price;
+        if (typeof q.percent_from_price_ath === 'number') state.athChangePct = q.percent_from_price_ath;
+        if (cp.circulating_supply && isFinite(cp.circulating_supply)) state.circulating = cp.circulating_supply;
+        return 'CoinPaprika';
+      },
+      async () => {
+        const [u, r] = await Promise.all([
+          fetchJson('https://api.coinbase.com/v2/prices/BTC-USD/spot', 5500),
+          fetchJson('https://api.coinbase.com/v2/prices/BTC-IDR/spot', 5500).catch(() => null)
+        ]);
+        const usd = parseFloat(u && u.data && u.data.amount);
+        if (!isFinite(usd) || usd <= 0) throw new Error('cb-bad');
+        state.priceUsd = usd;
+        const idr = parseFloat(r && r.data && r.data.amount);
+        if (isFinite(idr) && idr > 0) { state.priceIdr = idr; state.fxIdr = idr / usd; }
+        if (state.circulating) state.mcapUsd = usd * state.circulating;
+        return 'Coinbase';
+      },
+      async () => {
+        const cc = await fetchJson('https://min-api.cryptocompare.com/data/pricemultifull?fsyms=BTC&tsyms=USD,IDR', 6500);
+        const ru = cc && cc.RAW && cc.RAW.BTC && cc.RAW.BTC.USD;
+        const ri = cc && cc.RAW && cc.RAW.BTC && cc.RAW.BTC.IDR;
+        if (!ru || !isFinite(ru.PRICE) || ru.PRICE <= 0) throw new Error('cc-bad');
+        state.priceUsd = ru.PRICE;
+        if (ri && isFinite(ri.PRICE) && ri.PRICE > 0) { state.priceIdr = ri.PRICE; state.fxIdr = ri.PRICE / ru.PRICE; }
+        if (isFinite(ru.MKTCAP)) state.mcapUsd = ru.MKTCAP;
+        if (isFinite(ru.TOTALVOLUME24HTO)) state.volUsd = ru.TOTALVOLUME24HTO;
+        if (isFinite(ru.HIGH24HOUR)) state.high24Usd = ru.HIGH24HOUR;
+        if (isFinite(ru.LOW24HOUR)) state.low24Usd = ru.LOW24HOUR;
+        if (isFinite(ru.CHANGEPCT24HOUR)) state.change24h = ru.CHANGEPCT24HOUR;
+        if (isFinite(ru.SUPPLY)) state.circulating = ru.SUPPLY;
+        return 'CryptoCompare';
+      },
+      async () => {
+        const cl = await fetchJson('https://api.coinlore.net/api/ticker/?id=90', 5500);
+        const b = Array.isArray(cl) ? cl[0] : null;
+        const usd = parseFloat(b && b.price_usd);
+        if (!isFinite(usd) || usd <= 0) throw new Error('cl-bad');
+        state.priceUsd = usd;
+        if (state.fxIdr) state.priceIdr = usd * state.fxIdr;
+        const mc = parseFloat(b.market_cap_usd); if (isFinite(mc)) state.mcapUsd = mc;
+        const vol = parseFloat(b.volume24); if (isFinite(vol)) state.volUsd = vol;
+        const ch = parseFloat(b.percent_change_24h); if (isFinite(ch)) state.change24h = ch;
+        const cs = parseFloat(b.csupply); if (isFinite(cs) && cs > 0) state.circulating = cs;
+        return 'CoinLore';
+      },
+      async () => {
+        const kr = await fetchJson('https://api.kraken.com/0/public/Ticker?pair=XBTUSD', 5500);
+        const t = kr && kr.result && (kr.result.XXBTZUSD || Object.values(kr.result)[0]);
+        const usd = parseFloat(t && t.c && t.c[0]);
+        if (!isFinite(usd) || usd <= 0) throw new Error('kr-bad');
+        state.priceUsd = usd;
+        if (state.fxIdr) state.priceIdr = usd * state.fxIdr;
+        const hi = parseFloat(t.h && t.h[1]); if (isFinite(hi)) state.high24Usd = hi;
+        const lo = parseFloat(t.l && t.l[1]); if (isFinite(lo)) state.low24Usd = lo;
+        const op = parseFloat(t.o); if (isFinite(op) && op > 0) state.change24h = ((usd - op) / op) * 100;
+        return 'Kraken';
       }
+    ];
+
+    let source = null;
+    for (const fn of providers) {
+      try {
+        source = await fn();
+        break;
+      } catch (_) {}
     }
+
+    if (source) {
+      if (state.fxIdr && state.mcapUsd && !state.mcapIdr) state.mcapIdr = state.mcapUsd * state.fxIdr;
+      if (state.fxIdr && state.volUsd && !state.volIdr) state.volIdr = state.volUsd * state.fxIdr;
+      state.spotSource = source;
+      state.spotUpdatedAt = Date.now();
+      state.isCachedSpot = false;
+      persistCache();
+      setHealth('spot', 'ok', source);
+      logTerm(`Spot OK via ${source}: ${fmtMoney(state.priceUsd, 'usd')}`, 'ok');
+    } else {
+      const hasCache = state.priceUsd !== null;
+      state.isCachedSpot = hasCache;
+      setHealth('spot', hasCache ? 'warn' : 'err', hasCache ? 'Cache' : 'Gagal');
+      logTerm(hasCache ? 'Semua API spot terbatas — memakai cache lokal.' : 'Semua API spot gagal dijangkau.', hasCache ? 'warn' : 'err');
+    }
+
     $('lastUpdate').textContent = 'Update: ' + new Date().toLocaleTimeString('id-ID', { hour12: false });
-    renderHeroAndKpi(); renderConverter(); renderJournal(); renderGoldParity(); checkAlerts();
+    renderHeroAndKpi();
+    renderConverter();
+    renderJournal();
+    renderGoldParity();
+    checkAlerts();
   }
 
-  async function fetchGlobal() {
-    if (state.domBtc !== null && Date.now() - state.domFetchedAt < GLOB_TTL) return;
-    try {
-      const g = await fetchJson('https://api.coingecko.com/api/v3/global', 6500);
-      const pct = g && g.data && g.data.market_cap_percentage;
-      if (pct && typeof pct.btc === 'number') {
-        state.domBtc = pct.btc; state.domEth = pct.eth || 0; state.domFetchedAt = Date.now();
-        persistCache(); setHealth('global', 'ok', 'CoinGecko'); renderHeroAndKpi(); renderDominance();
-        return;
-      }
-      throw new Error('bad');
-    } catch (_) {
-      try {
-        const g = await fetchJson('https://api.coinpaprika.com/v1/global', 5500);
-        if (g && typeof g.bitcoin_dominance_percentage === 'number') {
-          state.domBtc = g.bitcoin_dominance_percentage; state.domEth = null; state.domFetchedAt = Date.now();
-          persistCache(); setHealth('global', 'ok', 'CoinPaprika'); renderHeroAndKpi(); renderDominance();
-          logTerm(`Dominansi CoinPaprika: ${state.domBtc.toFixed(1)}%`, 'ok');
-          return;
-        }
-        throw new Error('bad');
-      } catch (__) {
-        try {
-          const g = await fetchJson('https://api.coinlore.net/api/global/', 5500);
-          const d = Array.isArray(g) && g[0] ? parseFloat(g[0].btc_d) : NaN;
-          if (isFinite(d)) {
-            state.domBtc = d; state.domEth = Array.isArray(g) && g[0] && g[0].eth_d ? parseFloat(g[0].eth_d) : null;
-            state.domFetchedAt = Date.now(); persistCache();
-            setHealth('global', 'ok', 'CoinLore'); renderHeroAndKpi(); renderDominance();
-            return;
-          }
-          throw new Error('bad');
-        } catch (___) {
-          setHealth('global', state.domBtc !== null ? 'warn' : 'err', state.domBtc !== null ? 'Cache' : 'Gagal');
-        }
-      }
+  async function fetchGlobal(force = false) {
+    if (!force && state.domBtc !== null && Date.now() - state.domFetchedAt < GLOB_TTL) {
+      setHealth('global', 'ok', state.domSource ? `${state.domSource}` : 'Cache');
+      return;
     }
+    const providers = [
+      async () => {
+        const g = await fetchJson('https://api.coingecko.com/api/v3/global', 6500);
+        const pct = g && g.data && g.data.market_cap_percentage;
+        if (!pct || typeof pct.btc !== 'number') throw new Error('cg-g');
+        state.domBtc = pct.btc; state.domEth = typeof pct.eth === 'number' ? pct.eth : null;
+        return 'CoinGecko';
+      },
+      async () => {
+        const g = await fetchJson('https://api.coinpaprika.com/v1/global', 5500);
+        if (!g || typeof g.bitcoin_dominance_percentage !== 'number') throw new Error('cp-g');
+        state.domBtc = g.bitcoin_dominance_percentage; state.domEth = null;
+        return 'CoinPaprika';
+      },
+      async () => {
+        const g = await fetchJson('https://api.coinlore.net/api/global/', 5500);
+        const d = Array.isArray(g) && g[0] ? parseFloat(g[0].btc_d) : NaN;
+        if (!isFinite(d)) throw new Error('cl-g');
+        state.domBtc = d;
+        const eth = Array.isArray(g) && g[0] ? parseFloat(g[0].eth_d) : NaN;
+        state.domEth = isFinite(eth) ? eth : null;
+        return 'CoinLore';
+      }
+    ];
+
+    for (const fn of providers) {
+      try {
+        const src = await fn();
+        state.domSource = src;
+        state.domFetchedAt = Date.now();
+        persistCache();
+        setHealth('global', 'ok', src);
+        logTerm(`Dominansi OK via ${src}: ${state.domBtc.toFixed(1)}%`, 'ok');
+        renderHeroAndKpi();
+        renderDominance();
+        return;
+      } catch (_) {}
+    }
+    setHealth('global', state.domBtc !== null ? 'warn' : 'err', state.domBtc !== null ? 'Cache' : 'Gagal');
   }
 
   async function fetchHistory(days = prefs.days, force = false) {
     const k = String(days), cached = state.histCache[k];
     if (!force && cached && Date.now() - cached.fetchedAt < HIST_TTL) {
       state.histError = null; state.histLoading = false;
-      setHealth('hist', 'ok', `${days}H Cache`); renderChart(); return;
+      setHealth('hist', 'ok', `${days}H Cache`);
+      renderChart();
+      return;
     }
-    state.histLoading = true; state.histError = null;
-    setHealth('hist', 'load', 'Memuat'); renderChart();
-    try {
-      const res = await fetchJson(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${days}`, 8500);
-      if (!res || !Array.isArray(res.prices) || res.prices.length < 2) throw new Error('empty');
-      state.histCache[k] = { prices: res.prices, marketCaps: Array.isArray(res.market_caps) ? res.market_caps : [], fetchedAt: Date.now() };
-      state.histLoading = false; state.histError = null;
-      setHealth('hist', 'ok', `${days}H Live`);
-      logTerm(`Grafik historis ${days}H dimuat (CoinGecko).`, 'ok');
-    } catch (_) {
-      try {
+    state.histLoading = !cached;
+    state.histError = null;
+    setHealth('hist', 'load', 'Memuat');
+    renderChart();
+
+    const providers = [
+      async () => {
+        const res = await fetchJson(`https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${days}`, 8500);
+        if (!res || !Array.isArray(res.prices) || res.prices.length < 2) throw new Error('cg-h');
+        return { prices: res.prices, marketCaps: Array.isArray(res.market_caps) ? res.market_caps : [], source: 'CoinGecko' };
+      },
+      async () => {
         const ep = days <= 7 ? 'histohour' : 'histoday';
         const limit = days === 1 ? 24 : days === 7 ? 168 : Math.min(365, days);
         const cc = await fetchJson(`https://min-api.cryptocompare.com/data/v2/${ep}?fsym=BTC&tsym=USD&limit=${limit}`, 7500);
         const rows = cc && cc.Data && cc.Data.Data;
-        if (!Array.isArray(rows) || rows.length < 2) throw new Error('cc');
-        const prices = rows.map(r => [r.time * 1000, r.close]);
+        if (!Array.isArray(rows) || rows.length < 2) throw new Error('cc-h');
+        const prices = rows.filter(r => r.close > 0).map(r => [r.time * 1000, r.close]);
         const marketCaps = state.circulating ? prices.map(([t, p]) => [t, p * state.circulating]) : [];
-        state.histCache[k] = { prices, marketCaps, fetchedAt: Date.now() };
-        state.histLoading = false; state.histError = null;
-        setHealth('hist', 'ok', `${days}H CC`);
-        logTerm(`Grafik historis ${days}H dimuat (CryptoCompare).`, 'ok');
-      } catch (__) {
-        state.histLoading = false;
-        if (cached) { state.histError = null; setHealth('hist', 'warn', 'Cache'); }
-        else { state.histError = 'Gagal memuat grafik historis (batas kuota API sementara).'; setHealth('hist', 'err', 'Gagal'); }
+        return { prices, marketCaps, source: 'CryptoCompare' };
+      },
+      async () => {
+        // Coinbase Exchange Candles (max 300 candles per call)
+        const gran = days === 1 ? 900 : days === 7 ? 3600 : days === 30 ? 21600 : 86400;
+        const candles = await fetchJson(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${gran}`, 7500);
+        if (!Array.isArray(candles) || candles.length < 2) throw new Error('cb-h');
+        const cutoff = Date.now() - days * 86400000;
+        const rows = candles.slice().sort((a, b) => a[0] - b[0]).filter(c => c[0] * 1000 >= cutoff);
+        const useRows = rows.length >= 2 ? rows : candles.slice().sort((a, b) => a[0] - b[0]);
+        const prices = useRows.map(c => [c[0] * 1000, Number(c[4])]).filter(([, p]) => isFinite(p) && p > 0);
+        const marketCaps = state.circulating ? prices.map(([t, p]) => [t, p * state.circulating]) : [];
+        return { prices, marketCaps, source: 'Coinbase' };
+      },
+      async () => {
+        // Kraken OHLC
+        const interval = days === 1 ? 15 : days === 7 ? 60 : days === 30 ? 240 : 1440;
+        const since = Math.floor((Date.now() - days * 86400000) / 1000);
+        const kr = await fetchJson(`https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=${interval}&since=${since}`, 7500);
+        const pair = kr && kr.result && (kr.result.XXBTZUSD || Object.values(kr.result).find(Array.isArray));
+        if (!Array.isArray(pair) || pair.length < 2) throw new Error('kr-h');
+        const prices = pair.map(r => [r[0] * 1000, parseFloat(r[4])]).filter(([, p]) => isFinite(p) && p > 0);
+        const marketCaps = state.circulating ? prices.map(([t, p]) => [t, p * state.circulating]) : [];
+        return { prices, marketCaps, source: 'Kraken' };
+      }
+    ];
+
+    let loaded = null;
+    for (const fn of providers) {
+      try {
+        loaded = await fn();
+        break;
+      } catch (_) {}
+    }
+
+    if (loaded) {
+      state.histCache[k] = { ...loaded, fetchedAt: Date.now() };
+      state.histLoading = false;
+      state.histError = null;
+      persistCache();
+      setHealth('hist', 'ok', `${days}H ${loaded.source}`);
+      logTerm(`Grafik ${days}H OK via ${loaded.source}.`, 'ok');
+    } else {
+      state.histLoading = false;
+      if (cached) {
+        state.histError = null;
+        setHealth('hist', 'warn', `${days}H Cache`);
+        logTerm(`Grafik ${days}H memakai cache lokal (API dibatasi).`, 'warn');
+      } else {
+        state.histError = 'Gagal memuat grafik historis (batas kuota API sementara).';
+        setHealth('hist', 'err', 'Gagal');
       }
     }
     renderChart();
@@ -1329,10 +1885,18 @@
       ok++;
     }
     if (hr && hr.currentHashrate) { state.hashrateEh = hr.currentHashrate / 1e18; ok++; }
-    if (ln && ln.latest) { state.lnCapBtc = (ln.latest.total_capacity || 0) / 1e8; state.lnNodes = ln.latest.node_count || null; state.lnChannels = ln.latest.channel_count || null; ok++; }
+    if (ln && ln.latest) {
+      state.lnCapBtc = (ln.latest.total_capacity || 0) / 1e8;
+      state.lnNodes = ln.latest.node_count || null;
+      state.lnChannels = ln.latest.channel_count || null;
+      ok++;
+    }
 
     if (ok > 0) {
-      setHealth('mem', ok >= 3 ? 'ok' : 'warn', ok >= 3 ? 'Live' : `Parsial ${ok}/6`);
+      state.memSource = 'Mempool.space';
+      state.memUpdatedAt = Date.now();
+      persistCache();
+      setHealth('mem', ok >= 3 ? 'ok' : 'warn', ok >= 3 ? 'Mempool.space' : `Parsial ${ok}/6`);
       logTerm(`Mempool.space OK (${ok}/6 metrik).`, 'ok');
       renderHeroAndKpi(); renderOnChain(); renderConverter();
       return;
@@ -1340,13 +1904,17 @@
 
     // Fallback Esplora gratis: Blockstream.info
     try {
-      const [bsB, bsF] = await Promise.all([
+      const [bsB, bsF, bsM] = await Promise.all([
         fetchJson('https://blockstream.info/api/blocks', 8000),
-        fetchJson('https://blockstream.info/api/fee-estimates', 8000).catch(() => null)
+        fetchJson('https://blockstream.info/api/fee-estimates', 8000).catch(() => null),
+        fetchJson('https://blockstream.info/api/mempool', 8000).catch(() => null)
       ]);
       if (Array.isArray(bsB) && bsB.length) {
         state.blocks = bsB; state.blockHeight = bsB[0].height;
         if (state.circulating === null) state.circulating = computeIssuance(state.blockHeight);
+      }
+      if (bsM && typeof bsM.count === 'number') {
+        state.mempoolCount = bsM.count; state.mempoolVsizeMb = (bsM.vsize || 0) / 1e6;
       }
       if (bsF && typeof bsF['1'] === 'number') {
         state.fees = {
@@ -1358,6 +1926,9 @@
         };
       }
       if (state.blockHeight !== null || state.fees !== null) {
+        state.memSource = 'Blockstream';
+        state.memUpdatedAt = Date.now();
+        persistCache();
         setHealth('mem', 'ok', 'Blockstream');
         logTerm('Blockstream.info fallback OK.', 'ok');
         renderHeroAndKpi(); renderOnChain(); renderConverter();
@@ -1376,62 +1947,18 @@
       if (!d || !Array.isArray(d.data) || !d.data.length) throw new Error('empty');
       state.fngValue = parseInt(d.data[0].value, 10);
       state.fngClass = d.data[0].value_classification || fngIdLabel(state.fngValue);
-      state.fngTrend = d.data.slice().reverse().map((x, idx, arr) => ({ lbl: idx === arr.length - 1 ? 'Kini' : `H-${arr.length - 1 - idx}`, v: parseInt(x.value, 10) }));
-      setHealth('fng', 'ok', 'Live');
+      state.fngTrend = d.data.slice().reverse().map((x, idx, arr) => ({
+        lbl: idx === arr.length - 1 ? 'Kini' : `H-${arr.length - 1 - idx}`,
+        v: parseInt(x.value, 10)
+      }));
+      state.fngUpdatedAt = Date.now();
+      persistCache();
+      setHealth('fng', 'ok', 'Alternative.me');
       logTerm(`Fear & Greed OK: ${state.fngValue}`, 'ok');
       renderHeroAndKpi(); renderFng();
     } catch (_) {
       setHealth('fng', state.fngValue !== null ? 'warn' : 'err', state.fngValue !== null ? 'Cache' : 'Gagal');
-    }
-  }
-
-  function fetchWsSnapshot(url, subMsg, parseFn, ms = 7500) {
-    return new Promise((resolve, reject) => {
-      if (typeof WebSocket === 'undefined') return reject(new Error('no-ws'));
-      let done = false;
-      let ws;
-      const finish = (ok, val) => {
-        if (done) return;
-        done = true;
-        clearTimeout(tid);
-        try { if (ws && ws.readyState <= 1) ws.close(); } catch (_) {}
-        ok ? resolve(val) : reject(val);
-      };
-      const tid = setTimeout(() => finish(false, new Error('ws-timeout')), ms);
-      try {
-        ws = new WebSocket(url);
-      } catch (e) {
-        return finish(false, e);
-      }
-      ws.onopen = () => {
-        try { ws.send(JSON.stringify(subMsg)); } catch (e) { finish(false, e); }
-      };
-      ws.onmessage = (ev) => {
-        try {
-          const msg = JSON.parse(ev.data);
-          const parsed = parseFn(msg);
-          if (parsed) finish(true, parsed);
-        } catch (_) {}
-      };
-      ws.onerror = () => finish(false, new Error('ws-err'));
-      ws.onclose = () => { if (!done) finish(false, new Error('ws-closed')); };
-    });
-  }
-
-  async function fetchPostJson(url, body, ms = 7500) {
-    const ctrl = new AbortController();
-    const tid = setTimeout(() => ctrl.abort(), ms);
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: ctrl.signal
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
-    } finally {
-      clearTimeout(tid);
+      renderFng();
     }
   }
 
@@ -1447,78 +1974,10 @@
 
   async function fetchOrderBook() {
     setHealth('depth', 'load', 'Memuat');
+    // Pure HTTPS REST race (sandbox-safe, no WebSocket errors)
     const providers = [
-      // 1. Hyperliquid DEX (REST + WS) — bebas API key, ramah CORS & jarang diblokir ISP
       async () => {
-        const d = await fetchPostJson('https://api.hyperliquid.xyz/info', { type: 'l2Book', coin: 'BTC' }, 7500);
-        const ob = normHyperliquid(d, 'Hyperliquid');
-        if (!ob) throw new Error('hl-rest');
-        return ob;
-      },
-      () => fetchWsSnapshot(
-        'wss://api.hyperliquid.xyz/ws',
-        { method: 'subscribe', subscription: { type: 'l2Book', coin: 'BTC' } },
-        (msg) => (msg && msg.channel === 'l2Book' && msg.data) ? normHyperliquid(msg.data, 'Hyperliquid WS') : null,
-        8000
-      ),
-      // 2. Bitstamp WebSocket v2 — melewati batasan CORS browser
-      () => fetchWsSnapshot(
-        'wss://ws.bitstamp.net',
-        { event: 'bts:subscribe', data: { channel: 'order_book_btcusd' } },
-        (msg) => {
-          const d = msg && msg.event === 'data' && msg.channel === 'order_book_btcusd' && msg.data;
-          if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) return null;
-          return {
-            source: 'Bitstamp WS',
-            bids: d.bids.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-            asks: d.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-            bidVol: d.bids.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0),
-            askVol: d.asks.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0)
-          };
-        },
-        8500
-      ),
-      // 3. Bitstamp REST (CORS aktif)
-      async () => {
-        const d = await fetchJson('https://www.bitstamp.net/api/v2/order_book/btcusd/', 8000);
-        if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) throw new Error('bs');
-        return {
-          source: 'Bitstamp',
-          bids: d.bids.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-          asks: d.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-          bidVol: d.bids.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0),
-          askVol: d.asks.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0)
-        };
-      },
-      // 4. Gemini REST
-      async () => {
-        const d = await fetchJson('https://api.gemini.com/v1/book/BTCUSD?limit_bids=20&limit_asks=20', 8000);
-        if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) throw new Error('gm');
-        return {
-          source: 'Gemini',
-          bids: d.bids.slice(0, 7).map(x => ({ p: parseFloat(x.price), q: parseFloat(x.amount) })),
-          asks: d.asks.slice(0, 7).map(x => ({ p: parseFloat(x.price), q: parseFloat(x.amount) })),
-          bidVol: d.bids.reduce((s, x) => s + parseFloat(x.amount), 0),
-          askVol: d.asks.reduce((s, x) => s + parseFloat(x.amount), 0)
-        };
-      },
-      // 5. Indodax (hanya jika kurs IDR live tersedia — tanpa angka buatan)
-      async () => {
-        const fx = (state.priceIdr && state.priceUsd) ? (state.priceIdr / state.priceUsd) : state.fxIdr;
-        if (!fx) throw new Error('idx-no-fx');
-        const d = await fetchJson('https://indodax.com/api/depth/btcidr', 8000);
-        if (!d || !Array.isArray(d.buy) || !Array.isArray(d.sell)) throw new Error('idx');
-        return {
-          source: 'Indodax',
-          bids: d.buy.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p) / fx, q: parseFloat(q) })),
-          asks: d.sell.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p) / fx, q: parseFloat(q) })),
-          bidVol: d.buy.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0),
-          askVol: d.sell.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0)
-        };
-      },
-      // 6. Coinbase Exchange, Kraken, OKX, Binance
-      async () => {
-        const d = await fetchJson('https://api.exchange.coinbase.com/products/BTC-USD/book?level=2', 8000);
+        const d = await fetchJson('https://api.exchange.coinbase.com/products/BTC-USD/book?level=2', 7000);
         if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) throw new Error('cb');
         return {
           source: 'Coinbase',
@@ -1529,19 +1988,18 @@
         };
       },
       async () => {
-        const d = await fetchJson('https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=20', 7500);
-        const pair = d && d.result && (d.result.XXBTZUSD || Object.values(d.result)[0]);
-        if (!pair) throw new Error('kr');
-        return {
-          source: 'Kraken',
-          bids: pair.bids.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-          asks: pair.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
-          bidVol: pair.bids.reduce((s, [, q]) => s + parseFloat(q), 0),
-          askVol: pair.asks.reduce((s, [, q]) => s + parseFloat(q), 0)
-        };
+        const d = await fetchJson('https://api.hyperliquid.xyz/info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'l2Book', coin: 'BTC' }),
+          timeout: 7000
+        });
+        const ob = normHyperliquid(d, 'Hyperliquid');
+        if (!ob) throw new Error('hl');
+        return ob;
       },
       async () => {
-        const d = await fetchJson('https://www.okx.com/api/v5/market/books?instId=BTC-USDT&sz=20', 7500);
+        const d = await fetchJson('https://www.okx.com/api/v5/market/books?instId=BTC-USDT&sz=20', 7000);
         const b = d && Array.isArray(d.data) && d.data[0];
         if (!b) throw new Error('okx');
         return {
@@ -1550,6 +2008,18 @@
           asks: b.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
           bidVol: b.bids.reduce((s, [, q]) => s + parseFloat(q), 0),
           askVol: b.asks.reduce((s, [, q]) => s + parseFloat(q), 0)
+        };
+      },
+      async () => {
+        const d = await fetchJson('https://api.bybit.com/v5/market/orderbook?category=spot&symbol=BTCUSDT&limit=20', 7000);
+        const b = d && d.result;
+        if (!b || !Array.isArray(b.b) || !Array.isArray(b.a)) throw new Error('bybit');
+        return {
+          source: 'Bybit',
+          bids: b.b.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          asks: b.a.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          bidVol: b.b.reduce((s, [, q]) => s + parseFloat(q), 0),
+          askVol: b.a.reduce((s, [, q]) => s + parseFloat(q), 0)
         };
       },
       async () => {
@@ -1562,28 +2032,80 @@
           bidVol: d.bids.reduce((s, [, q]) => s + parseFloat(q), 0),
           askVol: d.asks.reduce((s, [, q]) => s + parseFloat(q), 0)
         };
+      },
+      async () => {
+        const d = await fetchJson('https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=20', 7000);
+        const pair = d && d.result && (d.result.XXBTZUSD || Object.values(d.result)[0]);
+        if (!pair) throw new Error('kr');
+        return {
+          source: 'Kraken',
+          bids: pair.bids.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          asks: pair.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          bidVol: pair.bids.reduce((s, [, q]) => s + parseFloat(q), 0),
+          askVol: pair.asks.reduce((s, [, q]) => s + parseFloat(q), 0)
+        };
+      },
+      async () => {
+        const d = await fetchJson('https://www.bitstamp.net/api/v2/order_book/btcusd/', 7000);
+        if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) throw new Error('bs');
+        return {
+          source: 'Bitstamp',
+          bids: d.bids.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          asks: d.asks.slice(0, 7).map(([p, q]) => ({ p: parseFloat(p), q: parseFloat(q) })),
+          bidVol: d.bids.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0),
+          askVol: d.asks.slice(0, 20).reduce((s, [, q]) => s + parseFloat(q), 0)
+        };
+      },
+      async () => {
+        const d = await fetchJson('https://api.gemini.com/v1/book/BTCUSD?limit_bids=20&limit_asks=20', 7000);
+        if (!d || !Array.isArray(d.bids) || !Array.isArray(d.asks)) throw new Error('gm');
+        return {
+          source: 'Gemini',
+          bids: d.bids.slice(0, 7).map(x => ({ p: parseFloat(x.price), q: parseFloat(x.amount) })),
+          asks: d.asks.slice(0, 7).map(x => ({ p: parseFloat(x.price), q: parseFloat(x.amount) })),
+          bidVol: d.bids.reduce((s, x) => s + parseFloat(x.amount), 0),
+          askVol: d.asks.reduce((s, x) => s + parseFloat(x.amount), 0)
+        };
       }
     ];
-    try {
-      const ob = await Promise.any(providers.map(fn => fn()));
+
+    let ob = null;
+    for (const fn of providers) {
+      try {
+        ob = await fn();
+        if (ob && Array.isArray(ob.bids) && ob.bids.length) break;
+      } catch (_) {}
+    }
+    if (ob) {
       state.orderBook = ob;
+      state.obUpdatedAt = Date.now();
       setHealth('depth', 'ok', ob.source);
       logTerm(`Order Book live via ${ob.source}.`, 'ok');
-    } catch (_) {
-      setHealth('depth', state.orderBook ? 'warn' : 'err', state.orderBook ? 'Cache' : 'Blokir/CORS');
-      logTerm('Semua sumber Order Book (WS & REST) diblokir jaringan/CORS.', 'warn');
+    } else {
+      setHealth('depth', state.orderBook ? 'warn' : 'err', state.orderBook ? 'Cache' : 'Gagal');
+      logTerm('Semua sumber Order Book CORS tidak merespons saat ini.', 'warn');
     }
     renderOrderBook();
   }
 
-  function refreshAll(forceHist = false) {
+  async function refreshAll(forceHist = false) {
+    if (isRefreshing) return;
+    isRefreshing = true;
     countdown = prefs.pollSec;
-    fetchSpot();
-    fetchGlobal();
-    fetchHistory(prefs.days, forceHist);
-    fetchMempool();
-    fetchFng();
-    fetchOrderBook();
+    lastSyncAt = Date.now();
+    try {
+      await Promise.allSettled([
+        fetchSpot(),
+        fetchGlobal(forceHist),
+        fetchHistory(prefs.days, forceHist),
+        fetchMempool(),
+        fetchFng(),
+        fetchOrderBook()
+      ]);
+    } finally {
+      isRefreshing = false;
+      updateFreshnessUI();
+    }
   }
 
   /* =========================================================
@@ -1598,26 +2120,48 @@
     const ath = isIdr ? state.athIdr : state.athUsd;
     const fdv = price !== null ? price * MAX_SUPPLY : null;
     const noSpot = health.spot === 'err' ? 'Gagal' : 'Memuat...';
+    const mtwUsd = getMoscowTimeUsd();
+    const mtwIdr = getMoscowTimeIdr10k();
+    const mtwUsdTxt = mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')} sats` : '—';
+    const mtwIdrTxt = mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')} sats` : '—';
 
+    // Ticker
     $('tkUsd').textContent = state.priceUsd !== null ? fmtMoney(state.priceUsd, 'usd') : noSpot;
     $('tkIdr').textContent = state.priceIdr !== null ? fmtMoney(state.priceIdr, 'idr') : noSpot;
     $('tkChg').textContent = state.change24h !== null ? fmtPct(state.change24h) : '';
     $('tkChg').className = state.change24h === null ? '' : state.change24h >= 0 ? 'tk-up' : 'tk-dn';
+    $('tkMtwUsd').textContent = mtwUsdTxt;
+    $('tkMtwIdr').textContent = mtwIdrTxt;
     $('tkMcap').textContent = mcap !== null ? fmtMoney(mcap, prefs.currency) : '—';
     $('tkDom').textContent = state.domBtc !== null ? `${state.domBtc.toFixed(1)}%` : '—';
     $('tkFee').textContent = state.fees ? `${state.fees.fastestFee} sat/vB` : '—';
     $('tkFng').textContent = state.fngValue !== null ? `${state.fngValue} (${fngIdLabel(state.fngValue)})` : '—';
     $('tkBlock').textContent = state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—';
 
+    // Hero
     $('heroPrice').textContent = price !== null ? fmtMoney(price, prefs.currency) : (health.spot === 'err' ? 'Tidak tersedia' : 'Memuat...');
+    const hcb = $('heroChgBadge');
+    if (state.change24h !== null) {
+      hcb.textContent = `24J ${fmtPct(state.change24h)}`;
+      hcb.className = `hero-chg-badge ${state.change24h >= 0 ? 'up' : 'dn'}`;
+    } else {
+      hcb.textContent = '24J —';
+      hcb.className = 'hero-chg-badge';
+    }
+
+    const srcSafe = esc(state.spotSource || 'API');
     $('heroSub').innerHTML = price !== null
-      ? `${state.isCachedSpot ? 'Cache lokal terakhir' : `Live • ${state.spotSource}`} • Setara ${fmtMoney(alt, isIdr ? 'usd' : 'idr')}${state.change24h !== null ? ` • 24j: <strong style="color:${state.change24h >= 0 ? 'var(--green)' : 'var(--red)'};">${fmtPct(state.change24h)}</strong>` : ''}`
-      : (health.spot === 'err' ? 'Tidak dapat terhubung ke API harga.' : 'Menghubungkan ke sumber publik gratis...');
+      ? `${state.isCachedSpot ? `Cache lokal (${srcSafe})` : `Live • ${srcSafe}`} • Setara ${esc(fmtMoney(alt, isIdr ? 'usd' : 'idr'))}`
+      : (health.spot === 'err' ? 'Tidak dapat terhubung ke API harga saat ini.' : 'Menghubungkan ke sumber publik gratis...');
+
     $('heroMcap').textContent = mcap !== null ? fmtMoney(mcap, prefs.currency) : '—';
     $('heroFdv').textContent = fdv !== null ? fmtMoney(fdv, prefs.currency) : '—';
     $('heroBlock').textContent = state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—';
     $('heroHash').textContent = state.hashrateEh !== null ? `${state.hashrateEh.toFixed(1)} EH/s` : '—';
+    $('heroMtwUsd').textContent = mtwUsdTxt;
+    $('heroMtwIdr').textContent = mtwIdrTxt;
 
+    // KPI
     $('kpiPrice').textContent = price !== null ? fmtMoney(price, prefs.currency) : '—';
     $('kpiPriceAlt').textContent = alt !== null ? `Setara ${fmtMoney(alt, isIdr ? 'usd' : 'idr')}` : '—';
     const ct = $('kpiChgTag');
@@ -1625,7 +2169,8 @@
     ct.className = `kpi-tag ${state.change24h === null ? '' : state.change24h >= 0 ? 'up' : 'dn'}`;
 
     $('kpiMcap').textContent = mcap !== null ? fmtMoney(mcap, prefs.currency) : '—';
-    $('kpiDomSub').textContent = state.domBtc !== null ? `Dominansi BTC: ${state.domBtc.toFixed(1)}%` : 'Dominansi BTC: —';
+    $('kpiMcapSrc').textContent = state.spotSource || 'Global';
+    $('kpiDomSub').textContent = state.domBtc !== null ? `Dominansi BTC: ${state.domBtc.toFixed(1)}%${state.domSource ? ` (${state.domSource})` : ''}` : 'Dominansi BTC: —';
 
     $('kpiVol').textContent = vol !== null ? fmtMoney(vol, prefs.currency) : '—';
     const hi = isIdr ? state.high24Idr : state.high24Usd, lo = isIdr ? state.low24Idr : state.low24Usd;
@@ -1646,15 +2191,23 @@
     $('chartTitle').textContent = isMcap ? 'Grafik Market Cap Bitcoin' : 'Grafik Harga Bitcoin';
     if (!hasChart) return;
     const stEl = $('priceChartState');
-    if (state.histLoading) { stEl.classList.remove('hidden'); stEl.innerHTML = '<div class="spinner"></div><div>Memuat data grafik historis...</div>'; return; }
     const entry = state.histCache[String(prefs.days)];
-    if (!entry || state.histError) {
+    if (entry && entry.source) {
+      $('chartSub').textContent = `Sumber aktif: ${entry.source} • Diperbarui ${fmtAge(entry.fetchedAt)} (cadangan: CoinGecko / CryptoCompare / Coinbase / Kraken)`;
+    }
+    if (state.histLoading && !entry) {
       stEl.classList.remove('hidden');
-      stEl.innerHTML = `<div>${esc(state.histError || 'Grafik belum tersedia.')}</div><button type="button" class="btn sm active" id="btnRetryChart">Coba Lagi</button>`;
-      const rb = $('btnRetryChart'); if (rb) rb.addEventListener('click', () => fetchHistory(prefs.days, true));
+      stEl.innerHTML = '<div class="spinner"></div><div>Memuat data grafik historis...</div>';
       return;
     }
-    const raw = isMcap && entry.marketCaps.length ? entry.marketCaps : entry.prices;
+    if (!entry || state.histError) {
+      stEl.classList.remove('hidden');
+      stEl.innerHTML = `<div>${esc(state.histError || 'Grafik belum tersedia.')}</div><button type="button" class="btn sm active" id="btnRetryChart">↻ Coba Lagi</button>`;
+      const rb = $('btnRetryChart');
+      if (rb) rb.addEventListener('click', () => fetchHistory(prefs.days, true));
+      return;
+    }
+    const raw = isMcap && entry.marketCaps && entry.marketCaps.length ? entry.marketCaps : entry.prices;
     if (!raw || raw.length < 2) return;
     stEl.classList.add('hidden');
     const fx = isIdr && state.fxIdr ? state.fxIdr : 1;
@@ -1662,7 +2215,9 @@
     const labels = [], vals = [];
     for (let i = 0; i < raw.length; i += step) {
       const dt = new Date(raw[i][0]);
-      labels.push(prefs.days === 1 ? dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }));
+      labels.push(prefs.days === 1
+        ? dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        : dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }));
       vals.push(raw[i][1] * fx);
     }
     priceChart.data.labels = labels;
@@ -1675,8 +2230,8 @@
     priceChart.options.scales.y.type = prefs.scale;
     priceChart.update('none');
 
-    // Signals from verified prices
-    const pArr = entry.prices.map(p => p[1]);
+    // Technical signals from real verified series
+    const pArr = entry.prices.map(p => p[1]).filter(v => isFinite(v) && v > 0);
     if (pArr.length >= 15) {
       const last = pArr[pArr.length - 1];
       const rsi = calcRSI(pArr, 14);
@@ -1684,13 +2239,14 @@
       const ema = calcEMA(pArr, 12).pop();
       const dSma = sma ? ((last - sma) / sma) * 100 : null;
       const dEma = ema ? ((last - ema) / ema) * 100 : null;
-      const rng = ((Math.max(...pArr) - Math.min(...pArr)) / Math.max(1, Math.min(...pArr))) * 100;
+      const minP = Math.min(...pArr), maxP = Math.max(...pArr);
+      const rng = minP > 0 ? ((maxP - minP) / minP) * 100 : 0;
       $('sigRsi').textContent = rsi !== null ? rsi.toFixed(1) : '—';
       $('sigRsiLbl').textContent = rsi === null ? '—' : rsi >= 70 ? 'Overbought' : rsi <= 30 ? 'Oversold' : 'Netral';
       $('sigSma').textContent = dSma !== null ? fmtPct(dSma) : '—';
-      $('sigSmaLbl').textContent = dSma >= 0 ? 'Bullish' : 'Bearish';
+      $('sigSmaLbl').textContent = dSma === null ? '—' : dSma >= 0 ? 'Bullish' : 'Bearish';
       $('sigEma').textContent = dEma !== null ? fmtPct(dEma) : '—';
-      $('sigEmaLbl').textContent = dEma >= 0 ? 'Bullish' : 'Bearish';
+      $('sigEmaLbl').textContent = dEma === null ? '—' : dEma >= 0 ? 'Bullish' : 'Bearish';
       $('sigOverall').textContent = (dSma > 0 && dEma > 0) ? 'BULLISH' : (dSma < 0 && dEma < 0) ? 'BEARISH' : 'NETRAL';
       $('sigVol').textContent = `Rentang: ${rng.toFixed(1)}%`;
     }
@@ -1700,7 +2256,7 @@
     if (!hasChart || !domChart) return;
     if (state.domBtc === null) {
       $('domChartState').classList.remove('hidden');
-      $('domChartState').innerHTML = `<div>${health.global === 'err' ? 'Data dominansi tidak tersedia.' : 'Menunggu data dominansi...'}</div>`;
+      $('domChartState').textContent = health.global === 'err' ? 'Data dominansi tidak tersedia.' : 'Menunggu data dominansi...';
       return;
     }
     $('domChartState').classList.add('hidden');
@@ -1710,19 +2266,21 @@
     domChart.data.datasets[0].data = state.domEth !== null ? [state.domBtc, eth, oth] : [state.domBtc, Math.max(0, 100 - state.domBtc)];
     domChart.update('none');
     $('domBadge').textContent = `BTC ${state.domBtc.toFixed(1)}%`;
+    $('domSub').textContent = `Porsi kapitalisasi BTC global${state.domSource ? ` • Sumber: ${state.domSource}` : ''}`;
   }
 
   function renderFng() {
     if (state.fngValue !== null) {
       $('fngBig').textContent = `${state.fngValue}/100`;
-      $('fngFill').style.width = `${state.fngValue}%`;
+      $('fngFill').style.width = `${Math.max(0, Math.min(100, state.fngValue))}%`;
       $('fngBadge').textContent = fngIdLabel(state.fngValue);
       $('fngBadge').className = `pill-badge ${state.fngValue >= 55 ? 'ok' : state.fngValue <= 44 ? 'err' : ''}`;
     } else {
-      $('fngBig').textContent = '—'; $('fngFill').style.width = '0%';
+      $('fngBig').textContent = '—';
+      $('fngFill').style.width = '0%';
       $('fngBadge').textContent = health.fng === 'err' ? 'Gagal' : 'Memuat...';
     }
-    if (hasChart && fngTrendChart && state.fngTrend.length >= 2) {
+    if (hasChart && fngTrendChart && Array.isArray(state.fngTrend) && state.fngTrend.length >= 2) {
       $('fngChartState').classList.add('hidden');
       fngTrendChart.data.labels = state.fngTrend.map(x => x.lbl);
       fngTrendChart.data.datasets[0].data = state.fngTrend.map(x => x.v);
@@ -1733,20 +2291,22 @@
   function renderOrderBook() {
     const ob = state.orderBook;
     if (!ob) {
-      $('obBadge').textContent = health.depth === 'err' ? 'Blokir/CORS' : 'Memuat...';
+      $('obBadge').textContent = health.depth === 'err' ? 'Gagal' : 'Memuat...';
       $('obBadge').className = `pill-badge ${health.depth === 'err' ? 'err' : ''}`;
       if (health.depth === 'err') {
-        $('obBids').innerHTML = '<div class="note">Semua jalur WS &amp; REST diblokir jaringan/CORS.</div>';
-        $('obAsks').innerHTML = '<div class="note"><button type="button" class="btn sm active" id="btnRetryOb">↻ Coba Muat Ulang Order Book</button></div>';
+        $('obBids').innerHTML = '<div class="note">Semua jalur REST bursa tidak merespons.</div>';
+        $('obAsks').innerHTML = '<div class="note"><button type="button" class="btn sm active" id="btnRetryOb">↻ Coba Muat Ulang</button></div>';
         const rb = $('btnRetryOb');
         if (rb) rb.addEventListener('click', () => fetchOrderBook());
       }
       return;
     }
-    $('obBadge').textContent = `Live • ${ob.source}`; $('obBadge').className = 'pill-badge ok';
-    $('obSub').textContent = `Sumber tercepat: ${ob.source} (tanpa API key)`;
+    $('obBadge').textContent = `Live • ${ob.source}`;
+    $('obBadge').className = 'pill-badge ok';
+    $('obSub').textContent = `Sumber tercepat: ${ob.source} • Diperbarui ${fmtAge(state.obUpdatedAt)}`;
     const tot = ob.bidVol + ob.askVol, bp = tot > 0 ? (ob.bidVol / tot) * 100 : 50;
-    $('obBidFill').style.width = `${bp.toFixed(1)}%`; $('obAskFill').style.width = `${(100 - bp).toFixed(1)}%`;
+    $('obBidFill').style.width = `${bp.toFixed(1)}%`;
+    $('obAskFill').style.width = `${(100 - bp).toFixed(1)}%`;
     $('obBidPct').textContent = `Beli ${bp.toFixed(1)}% (${ob.bidVol.toFixed(2)} BTC)`;
     $('obAskPct').textContent = `Jual ${(100 - bp).toFixed(1)}% (${ob.askVol.toFixed(2)} BTC)`;
     const mb = Math.max(...ob.bids.map(x => x.q), 0.0001), ma = Math.max(...ob.asks.map(x => x.q), 0.0001);
@@ -1759,25 +2319,36 @@
     const yrs = Math.floor(daysOld / 365.2425), remD = Math.floor(daysOld - yrs * 365.2425);
     $('btcAgeBadge').textContent = `03 JAN 2009 • ${yrs} THN ${remD} HARI`;
 
-    if (state.circulating !== null) {
+    const currentEpIdx = state.blockHeight !== null ? Math.floor(state.blockHeight / 210000) : null;
+    const currentReward = currentEpIdx !== null ? 50 / Math.pow(2, currentEpIdx) : null;
+
+    if (state.circulating !== null && state.circulating > 0) {
       $('ocSupply').textContent = `${Math.round(state.circulating).toLocaleString('id-ID')}`;
       $('ocSupPct').textContent = `${((state.circulating / MAX_SUPPLY) * 100).toFixed(2)}% dari 21M`;
-      const infl = ((3.125 * 144 * 365.25) / state.circulating) * 100;
-      $('inflBadge').textContent = `Inflasi ≈ ${infl.toFixed(2)}%/thn`;
+      if (currentReward !== null) {
+        const infl = ((currentReward * 144 * 365.25) / state.circulating) * 100;
+        $('inflBadge').textContent = `Inflasi ≈ ${infl.toFixed(2)}%/thn`;
+      } else {
+        $('inflBadge').textContent = 'Inflasi: menunggu blok';
+      }
     }
     if (state.blockHeight !== null) {
-      const h = state.blockHeight, epIdx = Math.floor(h / 210000), start = epIdx * 210000, target = start + 210000;
+      const h = state.blockHeight, epIdx = currentEpIdx, start = epIdx * 210000, target = start + 210000;
       const rem = Math.max(0, target - h), pct = Math.min(100, ((h - start) / 210000) * 100);
-      const rw = 50 / Math.pow(2, epIdx), eta = new Date(Date.now() + rem * 10 * 60000);
+      const eta = new Date(Date.now() + rem * 10 * 60000);
       $('ocEpoch').textContent = `Epoch #${epIdx + 1}`;
-      $('ocReward').textContent = `Reward: ${rw} BTC/blok`;
+      $('ocReward').textContent = `Reward: ${currentReward} BTC/blok`;
       $('ocRem').textContent = `${rem.toLocaleString('id-ID')} blok`;
       $('ocEta').textContent = `Est. ${eta.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })}`;
       $('epStart').textContent = `Blok #${start.toLocaleString('id-ID')}`;
       $('epEnd').textContent = `Blok #${target.toLocaleString('id-ID')}`;
       $('epPct').textContent = `${pct.toFixed(2)}% selesai`;
       $('epBar').style.width = `${pct.toFixed(2)}%`;
-      const eras = [{ yr: '2009', ep: 0, rw: '50 BTC' }, { yr: '2012', ep: 1, rw: '25 BTC' }, { yr: '2016', ep: 2, rw: '12.5 BTC' }, { yr: '2020', ep: 3, rw: '6.25 BTC' }, { yr: '2024', ep: 4, rw: '3.125 BTC' }, { yr: '2028', ep: 5, rw: '1.5625 BTC' }];
+      const eras = [
+        { yr: '2009', ep: 0, rw: '50 BTC' }, { yr: '2012', ep: 1, rw: '25 BTC' },
+        { yr: '2016', ep: 2, rw: '12.5 BTC' }, { yr: '2020', ep: 3, rw: '6.25 BTC' },
+        { yr: '2024', ep: 4, rw: '3.125 BTC' }, { yr: '2028', ep: 5, rw: '1.5625 BTC' }
+      ];
       $('epochEras').innerHTML = eras.map(e => `<div class="epoch-era ${e.ep < epIdx ? 'is-past' : e.ep === epIdx ? 'is-active' : ''}"><div class="er-yr">${e.yr}</div><div class="er-rw">${e.rw}</div></div>`).join('');
     }
     $('ocHash').textContent = state.hashrateEh !== null ? `${state.hashrateEh.toFixed(1)} EH/s` : '—';
@@ -1787,7 +2358,8 @@
     $('ocMemMb').textContent = state.mempoolVsizeMb !== null ? `${state.mempoolVsizeMb.toFixed(1)} vMB` : '—';
 
     if (state.fees) {
-      $('feeBadge').textContent = `${state.fees.fastestFee} sat/vB`; $('feeBadge').className = 'pill-badge ok';
+      $('feeBadge').textContent = `${state.fees.fastestFee} sat/vB`;
+      $('feeBadge').className = 'pill-badge ok';
       if (hasChart && feeChart) {
         $('feeChartState').classList.add('hidden');
         feeChart.data.datasets[0].data = [state.fees.minimumFee, state.fees.economyFee, state.fees.hourFee, state.fees.halfHourFee, state.fees.fastestFee];
@@ -1800,27 +2372,29 @@
       $('diffSub').textContent = `Sisa ${(state.diff.remainingBlocks || 0).toLocaleString('id-ID')} blok • Est. ${typeof state.diff.difficultyChange === 'number' ? fmtPct(state.diff.difficultyChange) : '—'}`;
     }
     if (state.blocks.length) {
-      $('blkBadge').textContent = 'Live'; $('blkBadge').className = 'pill-badge ok';
+      $('blkBadge').textContent = state.memSource ? `Live • ${state.memSource}` : 'Live';
+      $('blkBadge').className = 'pill-badge ok';
       $('blocksBody').innerHTML = state.blocks.slice(0, 7).map(b => {
         const s = Math.max(0, Math.floor(Date.now() / 1000 - b.timestamp));
         const ago = s < 60 ? `${s} dtk lalu` : `${Math.floor(s / 60)} mnt lalu`;
         const med = b.extras && typeof b.extras.medianFee === 'number' ? `${b.extras.medianFee.toFixed(1)} sat/vB` : '—';
-        return `<tr><td style="color:var(--accent);font-weight:700;">#${b.height.toLocaleString('id-ID')}</td><td>${(b.tx_count || 0).toLocaleString('id-ID')} tx</td><td>${((b.size || 0) / 1e6).toFixed(2)} MB</td><td>${med}</td><td style="color:var(--text-muted);">${ago}</td></tr>`;
+        return `<tr><td style="color:var(--accent);font-weight:700;">#${Number(b.height).toLocaleString('id-ID')}</td><td>${Number(b.tx_count || 0).toLocaleString('id-ID')} tx</td><td>${((Number(b.size) || 0) / 1e6).toFixed(2)} MB</td><td>${esc(med)}</td><td style="color:var(--text-muted);">${esc(ago)}</td></tr>`;
       }).join('');
     }
   }
 
   let convLock = false;
   function syncConverter(src) {
-    if (convLock) return; convLock = true;
+    if (convLock) return;
+    convLock = true;
     const usd = state.priceUsd, idr = state.priceIdr;
-    $('convBadge').textContent = usd ? `Live • ${state.spotSource || 'API'}` : 'Menunggu kurs';
-    $('convBadge').className = `pill-badge ${usd ? 'ok' : ''}`;
+    $('convBadge').textContent = usd ? `${state.isCachedSpot ? 'Cache' : 'Live'} • ${state.spotSource || 'API'}` : 'Menunggu kurs';
+    $('convBadge').className = `pill-badge ${usd ? (state.isCachedSpot ? 'warn' : 'ok') : ''}`;
     let btc = 0;
-    if (src === 'btc') btc = parseFloat($('inBtc').value) || 0;
-    else if (src === 'sats') btc = (parseFloat($('inSats').value) || 0) / 1e8;
-    else if (src === 'usd' && usd) btc = (parseFloat($('inUsd').value) || 0) / usd;
-    else if (src === 'idr' && idr) btc = (parseFloat($('inIdr').value) || 0) / idr;
+    if (src === 'btc') btc = Math.max(0, parseFloat($('inBtc').value) || 0);
+    else if (src === 'sats') btc = Math.max(0, parseFloat($('inSats').value) || 0) / 1e8;
+    else if (src === 'usd' && usd) btc = Math.max(0, parseFloat($('inUsd').value) || 0) / usd;
+    else if (src === 'idr' && idr) btc = Math.max(0, parseFloat($('inIdr').value) || 0) / idr;
     else { convLock = false; return; }
     if (src !== 'btc') $('inBtc').value = btc ? Number(btc.toFixed(8)) : '';
     if (src !== 'sats') $('inSats').value = btc ? Math.round(btc * 1e8) : '';
@@ -1831,10 +2405,15 @@
 
   function renderConverter() {
     syncConverter('btc');
+    const mtwUsd = getMoscowTimeUsd();
+    const mtwIdr = getMoscowTimeIdr10k();
+    $('convMtwUsd').textContent = mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')} sats` : '—';
+    $('convMtwIdr').textContent = mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')} sats` : '—';
+
     if (state.fees && state.fees.fastestFee) {
       const sats = state.fees.fastestFee * 140, bf = sats / 1e8;
       const fiat = state.priceUsd ? ` (${fmtMoney(prefs.currency === 'idr' && state.priceIdr ? bf * state.priceIdr : bf * state.priceUsd, prefs.currency)})` : '';
-      $('feeEstNote').innerHTML = `Estimasi biaya 1 transaksi standar (~140 vByte, tarif cepat <strong>${state.fees.fastestFee} sat/vB</strong>): <strong>${sats.toLocaleString('id-ID')} sats</strong>${fiat}.`;
+      $('feeEstNote').innerHTML = `Estimasi biaya 1 transaksi standar (~140 vByte, tarif cepat <strong>${esc(state.fees.fastestFee)} sat/vB</strong>): <strong>${esc(sats.toLocaleString('id-ID'))} sats</strong>${esc(fiat)}.`;
     }
   }
 
@@ -1852,38 +2431,114 @@
     $('gpIdr').textContent = state.fxIdr ? fmtMoney(tUsd * state.fxIdr, 'idr') : '—';
   }
 
-  function renderJournal() {
-    let qty = 0, cost = 0;
-    for (const tx of journal) {
-      if (tx.type === 'BUY') { cost += tx.qty * tx.price; qty += tx.qty; }
-      else { const avg = qty > 0 ? cost / qty : 0, sq = Math.min(qty, tx.qty); qty -= sq; cost -= sq * avg; }
+  // Chronologically accurate Average Cost Basis + Realized & Unrealized PnL
+  function computeJournalMetrics() {
+    const sorted = journal.slice().sort((a, b) => {
+      if (a.date !== b.date) return a.date.localeCompare(b.date);
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+    let qty = 0, cost = 0, realized = 0, oversold = false;
+    for (const tx of sorted) {
+      if (tx.type === 'BUY') {
+        cost += tx.qty * tx.price;
+        qty += tx.qty;
+      } else {
+        const avg = qty > 0 ? cost / qty : 0;
+        const sellQty = Math.min(qty, tx.qty);
+        if (tx.qty > qty + 1e-12) oversold = true;
+        if (sellQty > 0) {
+          realized += (tx.price - avg) * sellQty;
+          qty -= sellQty;
+          cost -= sellQty * avg;
+          if (qty < 1e-10) { qty = 0; cost = 0; }
+        }
+      }
     }
-    const avg = qty > 0 ? cost / qty : 0, fx = (prefs.currency === 'idr' && state.fxIdr) ? state.fxIdr : 1;
+    const avg = qty > 0 ? cost / qty : 0;
+    return { qty, cost, avg, realized, oversold };
+  }
+
+  function renderJournal() {
+    const { qty, cost, avg, realized, oversold } = computeJournalMetrics();
+    const fx = (prefs.currency === 'idr' && state.fxIdr) ? state.fxIdr : 1;
     const valUsd = state.priceUsd !== null ? qty * state.priceUsd : null;
     const pnlUsd = valUsd !== null ? valUsd - cost : null;
-    $('journalBadge').textContent = `${journal.length} Transaksi`;
+
+    $('journalBadge').textContent = `${journal.length} Transaksi${oversold ? ' • Cek Jual!' : ''}`;
+    $('journalBadge').className = `pill-badge ${oversold ? 'warn' : ''}`;
     $('jnTotBtc').textContent = qty.toFixed(6);
     $('jnSats').textContent = `${Math.round(qty * 1e8).toLocaleString('id-ID')} sats`;
     $('jnAvg').textContent = qty > 0 ? fmtMoney(avg * fx, prefs.currency) : '—';
     $('jnCost').textContent = qty > 0 ? fmtMoney(cost * fx, prefs.currency) : '—';
     $('jnVal').textContent = (qty > 0 && valUsd !== null) ? fmtMoney(valUsd * fx, prefs.currency) : '—';
+
     if (qty > 0 && pnlUsd !== null) {
       $('jnPnl').textContent = `${pnlUsd >= 0 ? '+' : ''}${fmtMoney(pnlUsd * fx, prefs.currency)}`;
       $('jnPnl').style.color = pnlUsd >= 0 ? 'var(--green)' : 'var(--red)';
       $('jnPnlPct').textContent = cost > 0 ? fmtPct((pnlUsd / cost) * 100) : '—';
-    } else { $('jnPnl').textContent = '—'; $('jnPnl').style.color = ''; $('jnPnlPct').textContent = '—'; }
+    } else {
+      $('jnPnl').textContent = '—';
+      $('jnPnl').style.color = '';
+      $('jnPnlPct').textContent = '—';
+    }
+
+    const hasSell = journal.some(tx => tx.type === 'SELL');
+    if (hasSell) {
+      $('jnRealPnl').textContent = `${realized >= 0 ? '+' : ''}${fmtMoney(realized * fx, prefs.currency)}`;
+      $('jnRealPnl').style.color = realized >= 0 ? 'var(--green)' : 'var(--red)';
+      $('jnRealSub').textContent = oversold ? 'Ada jual melebihi saldo' : 'Akumulasi laba/rugi jual';
+    } else {
+      $('jnRealPnl').textContent = '—';
+      $('jnRealPnl').style.color = '';
+      $('jnRealSub').textContent = 'Belum ada transaksi jual';
+    }
+
     const body = $('journalBody');
-    if (!journal.length) { body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:14px;">Belum ada catatan transaksi.</td></tr>'; return; }
-    body.innerHTML = journal.map((tx, i) => `<tr><td>${esc(tx.date)}</td><td style="color:${tx.type === 'BUY' ? 'var(--accent)' : 'var(--red)'};font-weight:800;">${tx.type}</td><td>${tx.qty.toFixed(6)}</td><td>$${Math.round(tx.price).toLocaleString('en-US')}</td><td>$${Math.round(tx.qty * tx.price).toLocaleString('en-US')}</td><td><button type="button" class="btn sm" data-jdel="${i}">Hapus</button></td></tr>`).join('');
-    body.querySelectorAll('[data-jdel]').forEach(b => b.addEventListener('click', () => { journal.splice(parseInt(b.dataset.jdel, 10), 1); saveJournal(); renderJournal(); }));
+    if (!journal.length) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:14px;">Belum ada catatan transaksi.</td></tr>';
+      return;
+    }
+
+    const displayList = journal.slice().sort((a, b) => {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+
+    body.innerHTML = displayList.map((tx) => `<tr>
+      <td>${esc(tx.date)}</td>
+      <td style="color:${tx.type === 'BUY' ? 'var(--accent)' : 'var(--red)'};font-weight:800;">${esc(tx.type)}</td>
+      <td>${tx.qty.toFixed(6)}</td>
+      <td>$${Math.round(tx.price).toLocaleString('en-US')}</td>
+      <td>$${Math.round(tx.qty * tx.price).toLocaleString('en-US')}</td>
+      <td><button type="button" class="btn sm" data-jdel="${esc(tx.id)}">Hapus</button></td>
+    </tr>`).join('');
+
+    body.querySelectorAll('[data-jdel]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.jdel;
+      journal = journal.filter(item => item.id !== id);
+      saveJournal();
+      renderJournal();
+      showToast('Dihapus', 'Catatan jurnal dihapus.');
+    }));
   }
 
   function renderAlerts() {
     $('alertBadge').textContent = `${alerts.filter(a => !a.triggered).length} Aktif`;
     const list = $('alertList');
-    if (!alerts.length) { list.innerHTML = '<div class="note" style="text-align:center;">Belum ada alarm aktif.</div>'; return; }
-    list.innerHTML = alerts.map((a, i) => `<div class="list-row"><span>${a.dir === 'above' ? '▲ ≥' : '▼ ≤'} <strong>$${a.price.toLocaleString('en-US')}</strong> ${a.triggered ? '<span style="color:var(--green);">(Tercapai)</span>' : ''}</span><button type="button" class="btn sm" data-adel="${i}">Hapus</button></div>`).join('');
-    list.querySelectorAll('[data-adel]').forEach(b => b.addEventListener('click', () => { alerts.splice(parseInt(b.dataset.adel, 10), 1); saveAlerts(); renderAlerts(); }));
+    if (!alerts.length) {
+      list.innerHTML = '<div class="note" style="text-align:center;">Belum ada alarm aktif.</div>';
+      return;
+    }
+    list.innerHTML = alerts.map((a) => `<div class="list-row">
+      <span>${a.dir === 'above' ? '▲ ≥' : '▼ ≤'} <strong>$${Number(a.price).toLocaleString('en-US')}</strong> ${a.triggered ? '<span style="color:var(--green);">(Tercapai)</span>' : ''}</span>
+      <button type="button" class="btn sm" data-adel="${esc(a.id)}">Hapus</button>
+    </div>`).join('');
+    list.querySelectorAll('[data-adel]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.adel;
+      alerts = alerts.filter(item => item.id !== id);
+      saveAlerts();
+      renderAlerts();
+    }));
   }
 
   function checkAlerts() {
@@ -1900,7 +2555,7 @@
   }
 
   /* =========================================================
-     6. SUMMARY / TWEET BUILDER (1-CLICK COPY, NO INLINE BOX)
+     6. SUMMARY BUILDER + 1200×675 X SHARE CARD (PNG)
   ========================================================= */
   function buildTitle() {
     const p = ['MasferdBTC MarketCap'];
@@ -1908,23 +2563,28 @@
     if (state.blockHeight !== null) p.push(`Blok #${state.blockHeight.toLocaleString('id-ID')}`);
     return p.join(' | ');
   }
+
   function buildSummary(mode = 'short') {
     if (state.priceUsd === null) return 'Data live Bitcoin sedang dimuat atau belum tersedia.';
     const ts = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
+    const mtwUsd = getMoscowTimeUsd();
+    const mtwIdr = getMoscowTimeIdr10k();
     const L = [];
     if (mode === 'short') {
       L.push(`MasferdBTC MarketCap — ${ts}`, '');
       L.push(`Harga: ${fmtMoney(state.priceUsd, 'usd')}${state.change24h !== null ? ` (${fmtPct(state.change24h)} 24j)` : ''}`);
       if (state.priceIdr !== null) L.push(`IDR: ${fmtMoney(state.priceIdr, 'idr')}`);
+      if (mtwUsd !== null) L.push(`Moscow Time: ${mtwUsd.toLocaleString('en-US')} sats/$1${mtwIdr !== null ? ` | ${mtwIdr.toLocaleString('id-ID')} sats/Rp10rb` : ''}`);
       if (state.mcapUsd !== null) L.push(`MCap: ${fmtMoney(state.mcapUsd, 'usd')}${state.domBtc !== null ? ` | Dom: ${state.domBtc.toFixed(1)}%` : ''}`);
       if (state.fngValue !== null) L.push(`F&G: ${state.fngValue}/100 (${fngIdLabel(state.fngValue)})`);
-      if (state.fees) L.push(`Fee Cepat: ${state.fees.fastestFee} sat/vB`);
       if (state.blockHeight !== null) L.push(`Blok: #${state.blockHeight.toLocaleString('id-ID')}`);
       L.push('', '#Bitcoin #BTC');
     } else {
       L.push(`MasferdBTC MarketCap — ${ts}`, '');
       L.push(`• BTC/USD: ${fmtMoney(state.priceUsd, 'usd')}${state.change24h !== null ? ` (${fmtPct(state.change24h)} 24j)` : ''}`);
       if (state.priceIdr !== null) L.push(`• BTC/IDR: ${fmtMoney(state.priceIdr, 'idr')}`);
+      if (mtwUsd !== null) L.push(`• Moscow Time ($1 USD): ${mtwUsd.toLocaleString('en-US')} sats`);
+      if (mtwIdr !== null) L.push(`• Moscow Time (Rp10.000): ${mtwIdr.toLocaleString('id-ID')} sats`);
       if (state.mcapUsd !== null) L.push(`• Market Cap: ${fmtMoney(state.mcapUsd, 'usd')}`);
       L.push(`• FDV (21M): ${fmtMoney(state.priceUsd * MAX_SUPPLY, 'usd')}`);
       if (state.volUsd !== null) L.push(`• Volume 24j: ${fmtMoney(state.volUsd, 'usd')}`);
@@ -1936,10 +2596,11 @@
       if (state.fees) L.push(`• Mempool: Eco ${state.fees.economyFee} | 30m ${state.fees.halfHourFee} | Cepat ${state.fees.fastestFee} sat/vB`);
       if (state.hashrateEh !== null) L.push(`• Hashrate: ${state.hashrateEh.toFixed(1)} EH/s`);
       if (state.lnCapBtc !== null) L.push(`• Lightning: ${Math.round(state.lnCapBtc).toLocaleString('id-ID')} BTC`);
-      L.push('', `Status: ${state.isCachedSpot ? 'Cache lokal terakhir' : `Live (${state.spotSource || 'API'})`}`, '#Bitcoin #BTC #MarketCap');
+      L.push('', `Status: ${state.isCachedSpot ? 'Cache lokal terakhir' : `Live (${state.spotSource || 'API'})`}`, '#Bitcoin #BTC #RumahBitcoin');
     }
     return L.join('\n');
   }
+
   function renderModal() {
     const b = buildSummary(mdMode);
     $('mdTitleBox').textContent = buildTitle();
@@ -1948,56 +2609,312 @@
     $('mdShareX').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(b)}`;
   }
 
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function renderShareCardCanvas() {
+    const W = 1200, H = 675;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const isLight = prefs.theme === 'light';
+    const isIdr = prefs.currency === 'idr';
+
+    const pal = isLight ? {
+      bg: '#f5f1e8', card: '#fefcf8', subtle: '#ece7dc',
+      border: 'rgba(20, 20, 20, 0.16)', accent: '#c96f04',
+      text: '#161513', sub: '#4c4740', muted: '#6f695f',
+      green: '#236837', red: '#a22727', grid: 'rgba(201,111,4,0.06)',
+      badgeBg: 'rgba(201,111,4,0.12)', logoFg: '#fefcf8'
+    } : {
+      bg: '#070707', card: '#0e0e0e', subtle: '#151515',
+      border: 'rgba(247, 147, 26, 0.28)', accent: '#f7931a',
+      text: '#ece8e1', sub: '#b0a99e', muted: '#7a746c',
+      green: '#7bc47f', red: '#e57a7a', grid: 'rgba(247,147,26,0.05)',
+      badgeBg: 'rgba(247,147,26,0.14)', logoFg: '#070707'
+    };
+
+    const mono = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+
+    // Background
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle grid
+    ctx.strokeStyle = pal.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // Decorative orbital rings (right side)
+    ctx.save();
+    ctx.strokeStyle = isLight ? 'rgba(201,111,4,0.16)' : 'rgba(247,147,26,0.16)';
+    ctx.lineWidth = 1.6;
+    [130, 200, 275].forEach((rx, idx) => {
+      ctx.beginPath();
+      ctx.ellipse(980, 235, rx, rx * 0.44, -0.22 + idx * 0.05, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.fillStyle = pal.accent;
+    ctx.globalAlpha = 0.14;
+    ctx.beginPath(); ctx.arc(980, 235, 76, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.25;
+    ctx.font = `900 84px ${mono}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('₿', 980, 238);
+    ctx.restore();
+
+    // Outer frame & corner brackets
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, 28, 28, W - 56, H - 56, 8);
+    ctx.stroke();
+
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 4;
+    const bLen = 26;
+    // Top-left
+    ctx.beginPath(); ctx.moveTo(28, 28 + bLen); ctx.lineTo(28, 28); ctx.lineTo(28 + bLen, 28); ctx.stroke();
+    // Bottom-right
+    ctx.beginPath(); ctx.moveTo(W - 28 - bLen, H - 28); ctx.lineTo(W - 28, H - 28); ctx.lineTo(W - 28, H - 28 - bLen); ctx.stroke();
+
+    // Header brand
+    ctx.fillStyle = pal.accent;
+    roundRectPath(ctx, 64, 62, 54, 54, 6);
+    ctx.fill();
+    ctx.fillStyle = pal.logoFg;
+    ctx.font = `900 32px ${mono}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('₿', 91, 91);
+
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = pal.text;
+    ctx.font = `800 28px ${mono}`;
+    ctx.fillText('MasferdBTC MarketCap', 134, 63);
+
+    ctx.fillStyle = pal.accent;
+    ctx.font = `700 14px ${mono}`;
+    ctx.fillText('RUMAH BITCOIN  •  21,000,000 MAX SUPPLY', 134, 99);
+
+    // Status pill top-right
+    const statusLabel = state.priceUsd === null
+      ? 'MENUNGGU DATA'
+      : state.isCachedSpot
+        ? `CACHE • ${fmtAge(state.spotUpdatedAt).toUpperCase()}`
+        : `LIVE • ${(state.spotSource || 'API').toUpperCase()}`;
+    ctx.font = `700 14px ${mono}`;
+    const pillW = Math.max(150, ctx.measureText(statusLabel).width + 36);
+    ctx.fillStyle = pal.badgeBg;
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, W - 64 - pillW, 68, pillW, 38, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(statusLabel, W - 64 - pillW / 2, 87);
+
+    // Divider line
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(64, 138); ctx.lineTo(W - 64, 138); ctx.stroke();
+
+    // Spot Price Hero Block
+    const price = isIdr ? state.priceIdr : state.priceUsd;
+    const alt = isIdr ? state.priceUsd : state.priceIdr;
+
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = pal.muted;
+    ctx.font = `700 15px ${mono}`;
+    ctx.fillText(`HARGA SPOT BTC (${isIdr ? 'IDR' : 'USD'})`, 64, 166);
+
+    const priceStr = price !== null ? fmtMoney(price, prefs.currency) : '—';
+    ctx.fillStyle = pal.text;
+    ctx.font = `900 76px ${mono}`;
+    ctx.fillText(priceStr, 64, 194);
+
+    // 24h Badge next to price or below
+    const pWidth = ctx.measureText(priceStr).width;
+    const chgText = state.change24h !== null ? `24J ${fmtPct(state.change24h)}` : '24J —';
+    const chgCol = state.change24h === null ? pal.sub : (state.change24h >= 0 ? pal.green : pal.red);
+    ctx.font = `800 22px ${mono}`;
+    const cW = ctx.measureText(chgText).width + 30;
+    const badgeX = pWidth < 680 ? 64 + pWidth + 24 : 64;
+    const badgeY = pWidth < 680 ? 216 : 284;
+    ctx.fillStyle = state.change24h === null ? pal.subtle : (state.change24h >= 0 ? (isLight ? 'rgba(35,104,55,0.12)' : 'rgba(123,196,127,0.15)') : (isLight ? 'rgba(162,39,39,0.12)' : 'rgba(229,122,122,0.15)'));
+    ctx.strokeStyle = chgCol;
+    ctx.lineWidth = 1.6;
+    roundRectPath(ctx, badgeX, badgeY, cW, 42, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = chgCol;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(chgText, badgeX + cW / 2, badgeY + 21);
+
+    // Alt currency line
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = pal.sub;
+    ctx.font = `700 20px ${mono}`;
+    ctx.fillText(`Setara: ${alt !== null ? fmtMoney(alt, isIdr ? 'usd' : 'idr') : '—'}`, 64, pWidth < 680 ? 290 : 340);
+
+    // 6-Card Metric Grid (2 rows x 3 cols)
+    const mcap = isIdr ? state.mcapIdr : state.mcapUsd;
+    const mtwUsd = getMoscowTimeUsd();
+    const mtwIdr = getMoscowTimeIdr10k();
+
+    const cards = [
+      { k: 'MARKET CAP', v: mcap !== null ? fmtMoney(mcap, prefs.currency) : '—', s: state.spotSource ? `Sumber: ${state.spotSource}` : 'Global' },
+      { k: 'DOMINANSI BTC', v: state.domBtc !== null ? `${state.domBtc.toFixed(1)}%` : '—', s: state.domSource ? `Sumber: ${state.domSource}` : 'Porsi kripto global' },
+      { k: 'FEAR & GREED', v: state.fngValue !== null ? `${state.fngValue}/100` : '—', s: state.fngValue !== null ? fngIdLabel(state.fngValue) : 'Alternative.me' },
+      { k: 'BLOK TERAKHIR', v: state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—', s: state.fees ? `Fee cepat: ${state.fees.fastestFee} sat/vB` : (state.memSource || 'On-chain') },
+      { k: 'MOSCOW TIME ($1 USD)', v: mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')} sats` : '—', s: 'Satoshis per $1 USD' },
+      { k: 'MOSCOW TIME (Rp10.000)', v: mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')} sats` : '—', s: 'Satoshis per Rp10.000' }
+    ];
+
+    const gridTop = 354, gapX = 18, gapY = 16, padX = 64;
+    const colW = (W - padX * 2 - gapX * 2) / 3;
+    const rowH = 104;
+
+    cards.forEach((c, i) => {
+      const col = i % 3, row = Math.floor(i / 3);
+      const x = padX + col * (colW + gapX);
+      const y = gridTop + row * (rowH + gapY);
+
+      ctx.fillStyle = pal.card;
+      ctx.strokeStyle = i >= 4 ? pal.accent : pal.border;
+      ctx.lineWidth = i >= 4 ? 1.8 : 1.2;
+      roundRectPath(ctx, x, y, colW, rowH, 5);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = `700 12.5px ${mono}`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText(c.k, x + 18, y + 16);
+
+      ctx.fillStyle = i >= 4 ? pal.accent : pal.text;
+      ctx.font = `900 28px ${mono}`;
+      ctx.fillText(c.v, x + 18, y + 40);
+
+      ctx.fillStyle = pal.sub;
+      ctx.font = `600 12.5px ${mono}`;
+      ctx.fillText(c.s, x + 18, y + 76);
+    });
+
+    // Footer bar inside card
+    const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
+    ctx.fillStyle = pal.muted;
+    ctx.font = `700 14px ${mono}`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(`Snapshot: ${nowStr}  •  Tema: ${isLight ? 'Parchment' : 'Obsidian'}`, 64, H - 56);
+
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'right';
+    ctx.fillText('#Bitcoin  #BTC  #RumahBitcoin', W - 64, H - 56);
+
+    return cv.toDataURL('image/png');
+  }
+
+  function downloadDataUrl(dataUrl, filename) {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function openXCardModal(autoDownload = false) {
+    try {
+      const dataUrl = renderShareCardCanvas();
+      lastCardDataUrl = dataUrl;
+      lastCardFilename = `masferdbtc_card_${prefs.theme}_${new Date().toISOString().slice(0, 10)}.png`;
+      $('xCardPreviewImg').src = dataUrl;
+      $('xCardMeta').textContent = `1200×675 px (16:9 PNG) • Tema: ${prefs.theme === 'light' ? 'Terang (Parchment)' : 'Gelap (Obsidian)'}`;
+      $('cardModal').classList.add('open');
+      $('cardModal').setAttribute('aria-hidden', 'false');
+      if (autoDownload) {
+        downloadDataUrl(dataUrl, lastCardFilename);
+        showToast('Kartu X Diunduh', 'Snapshot PNG 1200×675 siap dibagikan ke X.');
+      }
+    } catch (_) {
+      showToast('Gagal Render', 'Browser tidak mendukung ekspor gambar kanvas.');
+    }
+  }
+
   function renderAll() {
     renderHeroAndKpi(); renderChart(); renderDominance(); renderFng();
-    renderOrderBook(); renderOnChain(); renderConverter(); renderGoldParity(); renderJournal(); renderAlerts();
+    renderOrderBook(); renderOnChain(); renderConverter(); renderGoldParity();
+    renderJournal(); renderAlerts(); updateFreshnessUI();
   }
 
   function downloadFile(content, filename, mime) {
     const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   /* =========================================================
-     7. EVENTS & SATOSHI ORBITAL CORE
+     7. EVENTS, MODALS, BACK-TO-TOP & SATOSHI ORBITAL CORE
   ========================================================= */
-  function setTheme(t) {
-    prefs.theme = t; document.documentElement.setAttribute('data-theme', t);
-    const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#070707' : '#f6f3ed');
-    $('btnTheme').textContent = t === 'dark' ? '☀ Terang' : '☾ Gelap';
-    savePrefs(); applyChartTheme();
+  function closeAllModals() {
+    document.querySelectorAll('.modal-bg.open').forEach(m => {
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden', 'true');
+    });
   }
+
+  function setTheme(t) {
+    prefs.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#070707' : '#f5f1e8');
+    $('btnTheme').textContent = t === 'dark' ? '☀ Terang' : '☾ Gelap';
+    savePrefs();
+    applyChartTheme();
+    if ($('cardModal').classList.contains('open')) openXCardModal(false);
+  }
+
   function setCurrency(c) {
     prefs.currency = c;
     $('btnUsd').classList.toggle('active', c === 'usd');
+    $('btnUsd').setAttribute('aria-pressed', String(c === 'usd'));
     $('btnIdr').classList.toggle('active', c === 'idr');
-    savePrefs(); renderAll();
+    $('btnIdr').setAttribute('aria-pressed', String(c === 'idr'));
+    savePrefs();
+    renderAll();
   }
+
   function setView(v) {
     document.querySelectorAll('#navBar .nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
     document.querySelectorAll('[data-group]').forEach(c => c.classList.toggle('hidden', v !== 'all' && c.dataset.group !== v));
     if (hasChart) setTimeout(() => [priceChart, domChart, fngTrendChart, feeChart, emissionChart].forEach(c => c && c.resize()), 50);
   }
-  let lastSyncAt = 0;
+
   function startPoller() {
     if (pollTimer) clearInterval(pollTimer);
     countdown = prefs.pollSec;
     $('cdSec').textContent = prefs.pollSec === 0 ? 'OFF' : String(countdown);
     pollTimer = setInterval(() => {
       if (prefs.pollSec === 0) { $('cdSec').textContent = 'OFF'; return; }
-      if (document.hidden || (typeof navigator !== 'undefined' && !navigator.onLine)) return;
+      if (document.hidden || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
       countdown--;
-      if (countdown <= 0) { lastSyncAt = Date.now(); refreshAll(false); }
+      if (countdown <= 0) refreshAll(false);
       else $('cdSec').textContent = String(countdown);
     }, 1000);
   }
 
+  // Controls
   $('btnTheme').addEventListener('click', () => setTheme(prefs.theme === 'dark' ? 'light' : 'dark'));
   $('btnUsd').addEventListener('click', () => setCurrency('usd'));
   $('btnIdr').addEventListener('click', () => setCurrency('idr'));
-  $('btnRefresh').addEventListener('click', () => refreshAll(true));
+  $('btnRefresh').addEventListener('click', () => { refreshAll(true); showToast('Menyegarkan', 'Meminta data terbaru dari API...'); });
+  $('btnStaleRetry').addEventListener('click', () => { refreshAll(true); showToast('Menyegarkan', 'Mencoba ulang koneksi API...'); });
   $('pollSel').value = String(prefs.pollSec);
   $('pollSel').addEventListener('change', (e) => { prefs.pollSec = parseInt(e.target.value, 10) || 0; savePrefs(); startPoller(); });
   $('navBar').addEventListener('click', (e) => { const t = e.target.closest('.nav-tab[data-view]'); if (t) setView(t.dataset.view); });
@@ -2015,7 +2932,7 @@
     fetchHistory(prefs.days, false);
   });
 
-  // Copy buttons
+  // Copy & Summary Modal
   const doCopyTitle = () => copyText(buildTitle(), 'Judul siap ditempel.');
   const doCopySum = () => { const t = buildSummary('short'); copyText(t, `Ringkasan disalin (${t.length} kar.)`); };
   $('btnCopyTitle').addEventListener('click', doCopyTitle);
@@ -2023,17 +2940,53 @@
   $('btnCopySum').addEventListener('click', doCopySum);
   $('heroCopySum').addEventListener('click', doCopySum);
   $('heroPreview').addEventListener('click', () => { renderModal(); $('sumModal').classList.add('open'); $('sumModal').setAttribute('aria-hidden', 'false'); });
-  $('btnCloseModal').addEventListener('click', () => { $('sumModal').classList.remove('open'); $('sumModal').setAttribute('aria-hidden', 'true'); });
-  $('sumModal').addEventListener('click', (e) => { if (e.target === $('sumModal')) { $('sumModal').classList.remove('open'); $('sumModal').setAttribute('aria-hidden', 'true'); } });
+  $('btnCloseModal').addEventListener('click', closeAllModals);
+  $('sumModal').addEventListener('click', (e) => { if (e.target === $('sumModal')) closeAllModals(); });
   $('mdShort').addEventListener('click', () => { mdMode = 'short'; $('mdShort').classList.add('active'); $('mdFull').classList.remove('active'); renderModal(); });
   $('mdFull').addEventListener('click', () => { mdMode = 'full'; $('mdFull').classList.add('active'); $('mdShort').classList.remove('active'); renderModal(); });
   $('mdCopyTitle').addEventListener('click', doCopyTitle);
   $('mdCopyBody').addEventListener('click', () => copyText(buildSummary(mdMode), `Ringkasan (${mdMode}) disalin.`));
+  $('mdDlPng').addEventListener('click', () => openXCardModal(true));
 
+  // X Share Card Button & Modal
+  $('btnShareCardX').addEventListener('click', () => openXCardModal(true));
+  $('btnCloseCardModal').addEventListener('click', closeAllModals);
+  $('cardModal').addEventListener('click', (e) => { if (e.target === $('cardModal')) closeAllModals(); });
+  $('btnRegenCard').addEventListener('click', () => openXCardModal(false));
+  $('btnDownloadCardPng').addEventListener('click', () => {
+    if (!lastCardDataUrl) openXCardModal(true);
+    else { downloadDataUrl(lastCardDataUrl, lastCardFilename || 'masferdbtc_card.png'); showToast('Diunduh', 'Kartu X PNG berhasil diunduh.'); }
+  });
+
+  // Back to Top button
+  const btnBackTop = $('btnBackTop');
+  const onScrollTopToggle = () => {
+    btnBackTop.classList.toggle('visible', window.scrollY > 360);
+  };
+  window.addEventListener('scroll', onScrollTopToggle, { passive: true });
+  btnBackTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Exports
   $('btnExportJson').addEventListener('click', () => {
-    downloadFile(JSON.stringify({ app: 'MasferdBTC MarketCap', exportedAt: new Date().toISOString(), status: state.isCachedSpot ? 'cache' : 'live', spotSource: state.spotSource, data: { priceUsd: state.priceUsd, priceIdr: state.priceIdr, marketCapUsd: state.mcapUsd, fdvUsd: state.priceUsd ? state.priceUsd * MAX_SUPPLY : null, volume24hUsd: state.volUsd, athUsd: state.athUsd, circulating: state.circulating, dominanceBtc: state.domBtc, fearAndGreed: state.fngValue, blockHeight: state.blockHeight, feesSatVb: state.fees, hashrateEh: state.hashrateEh, lnCapBtc: state.lnCapBtc } }, null, 2), `masferdbtc_snapshot_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+    downloadFile(JSON.stringify({
+      app: 'MasferdBTC MarketCap',
+      exportedAt: new Date().toISOString(),
+      status: state.isCachedSpot ? 'cache' : 'live',
+      spotSource: state.spotSource,
+      data: {
+        priceUsd: state.priceUsd, priceIdr: state.priceIdr,
+        moscowTimeUsdSats: getMoscowTimeUsd(), moscowTimeIdr10kSats: getMoscowTimeIdr10k(),
+        marketCapUsd: state.mcapUsd, fdvUsd: state.priceUsd ? state.priceUsd * MAX_SUPPLY : null,
+        volume24hUsd: state.volUsd, athUsd: state.athUsd, circulating: state.circulating,
+        dominanceBtc: state.domBtc, fearAndGreed: state.fngValue,
+        blockHeight: state.blockHeight, feesSatVb: state.fees, hashrateEh: state.hashrateEh, lnCapBtc: state.lnCapBtc
+      }
+    }, null, 2), `masferdbtc_snapshot_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
     showToast('Diekspor', 'Snapshot JSON berhasil diunduh.');
   });
+
   $('btnExportCsv').addEventListener('click', () => {
     const e = state.histCache[String(prefs.days)];
     if (!e || !e.prices.length) { showToast('Belum Siap', 'Tunggu grafik dimuat terlebih dahulu.'); return; }
@@ -2043,11 +2996,21 @@
     showToast('Diekspor', `CSV historis ${prefs.days} hari diunduh.`);
   });
 
+  $('btnExportJournalCsv').addEventListener('click', () => {
+    if (!journal.length) { showToast('Kosong', 'Belum ada catatan jurnal untuk diekspor.'); return; }
+    const rows = ['Date,Type,Qty_BTC,Price_USD,Total_USD'];
+    journal.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(tx => {
+      rows.push(`${tx.date},${tx.type},${tx.qty},${tx.price},${(tx.qty * tx.price).toFixed(2)}`);
+    });
+    downloadFile(rows.join('\n'), `masferdbtc_journal_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8;');
+    showToast('Diekspor', 'CSV Jurnal DCA berhasil diunduh.');
+  });
+
   // Quotes
   const QUOTES = [
     { q: '"A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution."', m: 'SATOSHI NAKAMOTO — WHITEPAPER (31 OKT 2008)' },
-    { q: `"The root problem with conventional currency is all the trust that's required to make it work."`, m: 'SATOSHI NAKAMOTO — P2P FOUNDATION (11 FEB 2009)' },
-    { q: `"Lost coins only make everyone else's coins worth slightly more. Think of it as a donation to everyone."`, m: 'SATOSHI NAKAMOTO — BITCOINTALK (21 JUN 2010)' },
+    { q: '"The root problem with conventional currency is all the trust that\'s required to make it work."', m: 'SATOSHI NAKAMOTO — P2P FOUNDATION (11 FEB 2009)' },
+    { q: '"Lost coins only make everyone else\'s coins worth slightly more. Think of it as a donation to everyone."', m: 'SATOSHI NAKAMOTO — BITCOINTALK (21 JUN 2010)' },
     { q: '"It might make sense just to get some in case it catches on."', m: 'SATOSHI NAKAMOTO — MAILING LIST (16 JAN 2009)' }
   ];
   let qIdx = 0;
@@ -2057,74 +3020,175 @@
     $('wpQuoteMeta').textContent = QUOTES[qIdx].m;
   });
 
-  // Wallet, Converter, Gold, Journal, Alerts, Vault
+  // Wallet Explorer (strict validation + Blockstream fallback + escaped output)
   $('btnCheckAddr').addEventListener('click', async () => {
-    const addr = ($('inAddr').value || '').trim(); if (!addr) return;
+    const addr = ($('inAddr').value || '').trim();
+    if (!isValidBtcAddress(addr)) {
+      showToast('Format Salah', 'Masukkan alamat Bitcoin yang valid (bc1..., 1..., atau 3...).');
+      $('addrNote').textContent = 'Format alamat BTC tidak valid. Pastikan diawali bc1, 1, atau 3.';
+      return;
+    }
     $('addrBalBtc').textContent = 'Memuat...';
+    $('addrBalFiat').textContent = '—';
+    $('addrTx').textContent = '—';
+    let data = null, src = 'Mempool.space';
     try {
-      const d = await fetchJson(`https://mempool.space/api/address/${encodeURIComponent(addr)}`, 7000);
-      const btc = ((d.chain_stats.funded_txo_sum || 0) - (d.chain_stats.spent_txo_sum || 0)) / 1e8;
+      data = await fetchJson(`https://mempool.space/api/address/${encodeURIComponent(addr)}`, 7500);
+    } catch (_) {
+      try {
+        data = await fetchJson(`https://blockstream.info/api/address/${encodeURIComponent(addr)}`, 7500);
+        src = 'Blockstream';
+      } catch (__) {}
+    }
+    if (data && data.chain_stats) {
+      const btc = ((Number(data.chain_stats.funded_txo_sum) || 0) - (Number(data.chain_stats.spent_txo_sum) || 0)) / 1e8;
       $('addrBalBtc').textContent = `${btc.toFixed(6)} BTC`;
       $('addrBalFiat').textContent = state.priceUsd ? fmtMoney(prefs.currency === 'idr' && state.priceIdr ? btc * state.priceIdr : btc * state.priceUsd, prefs.currency) : '—';
-      $('addrTx').textContent = (d.chain_stats.tx_count || 0).toLocaleString('id-ID');
-      $('addrMem').textContent = d.mempool_stats && d.mempool_stats.tx_count ? `+${d.mempool_stats.tx_count} mempool` : 'Confirmed';
-      $('addrNote').innerHTML = `<strong>Berhasil:</strong> Saldo live <code>${addr.slice(0, 10)}...${addr.slice(-6)}</code>.`;
-    } catch (_) { $('addrBalBtc').textContent = 'Gagal'; $('addrNote').textContent = 'Cek alamat BTC atau koneksi.'; }
+      $('addrTx').textContent = (Number(data.chain_stats.tx_count) || 0).toLocaleString('id-ID');
+      $('addrMem').textContent = data.mempool_stats && data.mempool_stats.tx_count ? `+${data.mempool_stats.tx_count} mempool` : 'Confirmed';
+      $('addrNote').innerHTML = `<strong>Berhasil (${esc(src)}):</strong> Saldo live <code>${esc(addr.slice(0, 10))}...${esc(addr.slice(-6))}</code>.`;
+    } else {
+      $('addrBalBtc').textContent = 'Gagal';
+      $('addrNote').textContent = 'Gagal memuat saldo dari Mempool.space & Blockstream.info. Coba lagi nanti.';
+    }
   });
-  $('btnSampleAddr').addEventListener('click', () => { $('inAddr').value = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa'; $('btnCheckAddr').click(); });
+  $('btnSampleAddr').addEventListener('click', () => {
+    $('inAddr').value = '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa';
+    $('btnCheckAddr').click();
+  });
 
+  // Converter, Gold, Journal, Alerts, Vault
   ['inBtc', 'inSats', 'inUsd', 'inIdr'].forEach((id, i) => $(id).addEventListener('input', () => syncConverter(['btc', 'sats', 'usd', 'idr'][i])));
   ['goldCapT', 'goldPct'].forEach(id => $(id).addEventListener('input', renderGoldParity));
   document.querySelectorAll('.preset-chip[data-gpct]').forEach(c => c.addEventListener('click', () => { $('goldPct').value = c.dataset.gpct; renderGoldParity(); }));
 
   $('jnDate').value = new Date().toISOString().slice(0, 10);
   $('btnAddJournal').addEventListener('click', () => {
-    const date = $('jnDate').value || new Date().toISOString().slice(0, 10), type = $('jnType').value;
-    const qty = parseFloat($('jnQty').value), price = parseFloat($('jnPrice').value);
-    if (!isFinite(qty) || qty <= 0 || !isFinite(price) || price <= 0) { showToast('Cek Input', 'Isi jumlah BTC dan harga USD valid.'); return; }
-    journal.unshift({ date, type, qty, price }); saveJournal(); $('jnQty').value = ''; $('jnPrice').value = ''; renderJournal();
+    const rawDate = $('jnDate').value;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : new Date().toISOString().slice(0, 10);
+    const type = $('jnType').value === 'SELL' ? 'SELL' : 'BUY';
+    const qty = parseFloat($('jnQty').value);
+    const price = parseFloat($('jnPrice').value);
+    if (!isFinite(qty) || qty <= 0 || !isFinite(price) || price <= 0) {
+      showToast('Cek Input', 'Isi jumlah BTC dan harga USD lebih besar dari 0.');
+      return;
+    }
+    journal.push({ id: genId(), createdAt: Date.now(), date, type, qty, price });
+    saveJournal();
+    $('jnQty').value = '';
+    $('jnPrice').value = '';
+    renderJournal();
+    showToast('Tercatat', `${type} ${qty} BTC @ $${Math.round(price).toLocaleString('en-US')}.`);
   });
 
   $('btnAddAlert').addEventListener('click', () => {
-    const dir = $('alDir').value, price = parseFloat($('alPrice').value);
-    if (!isFinite(price) || price <= 0) return;
-    alerts.push({ dir, price, triggered: false }); saveAlerts(); $('alPrice').value = ''; renderAlerts(); checkAlerts();
+    const dir = $('alDir').value === 'below' ? 'below' : 'above';
+    const price = parseFloat($('alPrice').value);
+    if (!isFinite(price) || price <= 0) {
+      showToast('Cek Input', 'Masukkan target harga USD yang valid.');
+      return;
+    }
+    alerts.push({ id: genId(), dir, price, triggered: false });
+    saveAlerts();
+    $('alPrice').value = '';
+    renderAlerts();
+    checkAlerts();
   });
 
   $('btnVaultExport').addEventListener('click', () => {
-    downloadFile(JSON.stringify({ app: 'MasferdBTC MarketCap', exportedAt: new Date().toISOString(), prefs, journal, alerts }, null, 2), `masferdbtc_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+    downloadFile(JSON.stringify({ app: 'MasferdBTC MarketCap', version: 2, exportedAt: new Date().toISOString(), prefs, journal, alerts }, null, 2), `masferdbtc_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
     showToast('Backup Disimpan', 'File JSON berhasil diunduh.');
   });
+
   $('vaultImportFile').addEventListener('change', (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (f.size > 2 * 1024 * 1024) { showToast('Terlalu Besar', 'Maksimal ukuran file backup 2 MB.'); e.target.value = ''; return; }
     const r = new FileReader();
     r.onload = () => {
       try {
         const d = JSON.parse(String(r.result || '{}'));
-        if (Array.isArray(d.journal)) { journal = d.journal; saveJournal(); }
-        if (Array.isArray(d.alerts)) { alerts = d.alerts; saveAlerts(); }
-        if (d.prefs && typeof d.prefs === 'object') { prefs = { ...prefs, ...d.prefs }; savePrefs(); }
-        renderAll(); showToast('Dipulihkan', 'Cadangan berhasil dimuat.');
-      } catch (_) { showToast('Gagal', 'File JSON tidak valid.'); }
+        let restored = 0;
+        if (Array.isArray(d.journal)) {
+          journal = d.journal.map(sanitizeJournalEntry).filter(Boolean);
+          saveJournal(); restored += journal.length;
+        }
+        if (Array.isArray(d.alerts)) {
+          alerts = d.alerts.map(sanitizeAlertEntry).filter(Boolean);
+          saveAlerts(); restored += alerts.length;
+        }
+        if (d.prefs && typeof d.prefs === 'object') {
+          prefs = sanitizePrefs(d.prefs);
+          savePrefs();
+          setTheme(prefs.theme);
+          setCurrency(prefs.currency);
+        }
+        renderAll();
+        showToast('Dipulihkan', `${restored} entri tervalidasi dimuat.`);
+      } catch (_) {
+        showToast('Gagal', 'File JSON tidak valid atau rusak.');
+      }
     };
-    r.readAsText(f); e.target.value = '';
-  });
-  let resetArm = false, resetT = null;
-  $('btnVaultReset').addEventListener('click', () => {
-    if (!resetArm) { resetArm = true; $('btnVaultReset').textContent = '⚠ Klik lagi!'; clearTimeout(resetT); resetT = setTimeout(() => { resetArm = false; $('btnVaultReset').textContent = '⟳ Reset Lokal'; }, 4000); return; }
-    journal = []; alerts = [];
-    try { localStorage.removeItem(K_JOURNAL); localStorage.removeItem(K_ALERTS); localStorage.removeItem(K_CACHE); } catch (_) {}
-    resetArm = false; $('btnVaultReset').textContent = '⟳ Reset Lokal'; renderAll(); showToast('Direset', 'Data lokal dibersihkan.');
+    r.readAsText(f);
+    e.target.value = '';
   });
 
+  let resetArm = false, resetT = null;
+  $('btnVaultReset').addEventListener('click', () => {
+    if (!resetArm) {
+      resetArm = true;
+      $('btnVaultReset').textContent = '⚠ Klik lagi!';
+      clearTimeout(resetT);
+      resetT = setTimeout(() => { resetArm = false; $('btnVaultReset').textContent = '⟳ Reset Lokal'; }, 4000);
+      return;
+    }
+    journal = []; alerts = [];
+    try { localStorage.removeItem(K_JOURNAL); localStorage.removeItem(K_ALERTS); localStorage.removeItem(K_CACHE); } catch (_) {}
+    resetArm = false;
+    $('btnVaultReset').textContent = '⟳ Reset Lokal';
+    renderAll();
+    showToast('Direset', 'Semua data lokal telah dibersihkan.');
+  });
+
+  // Single Unified Keyboard Shortcut Listener (no duplicate fire!)
   document.addEventListener('keydown', (e) => {
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.key === 'Escape') {
+      closeAllModals();
+      return;
+    }
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'select' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if (k === 'r') refreshAll(true);
-    else if (k === 't') setTheme(prefs.theme === 'dark' ? 'light' : 'dark');
-    else if (k === 'c') setCurrency(prefs.currency === 'usd' ? 'idr' : 'usd');
-    else if (k === 'escape') { $('sumModal').classList.remove('open'); }
+    if (k === 'r') {
+      e.preventDefault();
+      refreshAll(true);
+      showToast('Menyegarkan...', 'Meminta data terbaru dari semua sumber.');
+    } else if (k === 't') {
+      e.preventDefault();
+      setTheme(prefs.theme === 'dark' ? 'light' : 'dark');
+    } else if (k === 'c') {
+      e.preventDefault();
+      setCurrency(prefs.currency === 'usd' ? 'idr' : 'usd');
+    }
+  });
+
+  // Runtime guards
+  window.addEventListener('unhandledrejection', (e) => { try { e.preventDefault(); } catch (_) {} });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && prefs.pollSec > 0) {
+      const staleMs = Math.max(prefs.pollSec * 1000, 30000);
+      if (Date.now() - lastSyncAt >= staleMs && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+        refreshAll(false);
+      }
+    }
+  });
+  window.addEventListener('offline', () => {
+    setHealth('spot', state.priceUsd !== null ? 'warn' : 'err', state.priceUsd !== null ? 'Cache' : 'Offline');
+    logTerm('Koneksi internet terputus. Menampilkan cache lokal.', 'warn');
+  });
+  window.addEventListener('online', () => {
+    logTerm('Koneksi pulih. Menyegarkan semua data live...', 'ok');
+    refreshAll(true);
   });
 
   // Signature Satoshi Orbital Core Canvas
@@ -2135,16 +3199,17 @@
     const r = orb.parentElement.getBoundingClientRect();
     if (r.width > 10 && r.height > 10) { orb.width = Math.round(r.width); orb.height = Math.round(r.height); }
   }
-  sizeOrb(); window.addEventListener('resize', sizeOrb);
+  sizeOrb();
+  window.addEventListener('resize', sizeOrb);
   function drawOrb() {
-    if (orb.width > 10 && orb.height > 10) {
+    if (orb.width > 10 && orb.height > 10 && !document.hidden) {
       const w = orb.width, h = orb.height, cx = w * 0.5, cy = h * 0.5;
       const isLight = prefs.theme === 'light', br = Math.min(w, h) * 0.17;
       octx.clearRect(0, 0, w, h);
       [1.2, 2.0, 2.8].forEach((m, i) => {
         octx.beginPath();
         octx.ellipse(cx, cy, br * m * 1.15, br * m * 0.5, -0.18 + i * 0.06, 0, Math.PI * 2);
-        octx.strokeStyle = isLight ? 'rgba(194,106,4,0.28)' : 'rgba(247,147,26,0.26)';
+        octx.strokeStyle = isLight ? 'rgba(201,111,4,0.28)' : 'rgba(247,147,26,0.26)';
         octx.lineWidth = i === 1 ? 1.4 : 1; octx.stroke();
       });
       orbNodes.forEach(n => {
@@ -2153,14 +3218,15 @@
         const lx = Math.cos(n.a) * br * m * 1.15, ly = Math.sin(n.a) * br * m * 0.5;
         const px = cx + lx * Math.cos(rot) - ly * Math.sin(rot), py = cy + lx * Math.sin(rot) + ly * Math.cos(rot);
         octx.beginPath(); octx.arc(px, py, n.sz, 0, Math.PI * 2);
-        octx.fillStyle = n.ring === 2 ? '#f7931a' : (isLight ? '#161614' : '#eae6df'); octx.fill();
+        octx.fillStyle = n.ring === 2 ? (isLight ? '#c96f04' : '#f7931a') : (isLight ? '#161513' : '#ece8e1');
+        octx.fill();
       });
       const pulse = 1 + Math.sin(ot * 0.06) * 0.06;
       octx.beginPath(); octx.arc(cx, cy, br * 0.72 * pulse, 0, Math.PI * 2);
-      octx.fillStyle = isLight ? 'rgba(217,119,6,0.14)' : 'rgba(247,147,26,0.14)'; octx.fill();
+      octx.fillStyle = isLight ? 'rgba(201,111,4,0.14)' : 'rgba(247,147,26,0.14)'; octx.fill();
       octx.beginPath(); octx.arc(cx, cy, br * 0.5, 0, Math.PI * 2);
-      octx.fillStyle = '#f7931a'; octx.fill();
-      octx.fillStyle = isLight ? '#fdfbf7' : '#070707';
+      octx.fillStyle = isLight ? '#c96f04' : '#f7931a'; octx.fill();
+      octx.fillStyle = isLight ? '#fefcf8' : '#070707';
       octx.font = `900 ${Math.max(15, Math.round(br * 0.56))}px ui-monospace, monospace`;
       octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('₿', cx, cy + 1);
       ot++;
@@ -2170,7 +3236,7 @@
   requestAnimationFrame(drawOrb);
 
   /* =========================================================
-     8. BOOT
+     8. BOOT & HYDRATE CACHE
   ========================================================= */
   document.documentElement.setAttribute('data-theme', prefs.theme);
   $('btnTheme').textContent = prefs.theme === 'dark' ? '☀ Terang' : '☾ Gelap';
@@ -2190,56 +3256,34 @@
       Object.assign(state, {
         priceUsd: c.priceUsd, priceIdr: c.priceIdr || null, fxIdr: c.fxIdr || null,
         mcapUsd: c.mcapUsd || null, mcapIdr: c.mcapIdr || null, volUsd: c.volUsd || null, volIdr: c.volIdr || null,
-        change24h: typeof c.change24h === 'number' ? c.change24h : null, circulating: c.circulating || null,
-        domBtc: typeof c.domBtc === 'number' ? c.domBtc : null, spotSource: c.spotSource || 'Cache', isCachedSpot: true, cachedAt: c.cachedAt || null
+        high24Usd: c.high24Usd || null, low24Usd: c.low24Usd || null, high24Idr: c.high24Idr || null, low24Idr: c.low24Idr || null,
+        change24h: typeof c.change24h === 'number' ? c.change24h : null,
+        athUsd: c.athUsd || null, athIdr: c.athIdr || null, athChangePct: typeof c.athChangePct === 'number' ? c.athChangePct : null,
+        circulating: c.circulating || null,
+        spotSource: c.spotSource || 'Cache', spotUpdatedAt: c.spotUpdatedAt || null, isCachedSpot: true,
+        domBtc: typeof c.domBtc === 'number' ? c.domBtc : null,
+        domEth: typeof c.domEth === 'number' ? c.domEth : null,
+        domSource: c.domSource || null, domFetchedAt: c.domFetchedAt || 0,
+        fngValue: typeof c.fngValue === 'number' ? c.fngValue : null,
+        fngClass: c.fngClass || null,
+        fngTrend: Array.isArray(c.fngTrend) ? c.fngTrend : [],
+        fngUpdatedAt: c.fngUpdatedAt || null,
+        fees: c.fees || null,
+        blockHeight: typeof c.blockHeight === 'number' ? c.blockHeight : null,
+        hashrateEh: typeof c.hashrateEh === 'number' ? c.hashrateEh : null,
+        lnCapBtc: typeof c.lnCapBtc === 'number' ? c.lnCapBtc : null,
+        lnNodes: typeof c.lnNodes === 'number' ? c.lnNodes : null,
+        memSource: c.memSource || null, memUpdatedAt: c.memUpdatedAt || null,
+        histCache: c.histCache && typeof c.histCache === 'object' ? c.histCache : {}
       });
     }
   } catch (_) {}
 
-  // Eternal Runtime Guards: visibility pause, online/offline auto-sync, keyboard shortcuts, promise guard
-  window.addEventListener('unhandledrejection', (e) => {
-    try { e.preventDefault(); } catch (_) {}
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && prefs.pollSec > 0) {
-      const staleMs = Math.max(prefs.pollSec * 1000, 30000);
-      if (Date.now() - lastSyncAt >= staleMs && (typeof navigator === 'undefined' || navigator.onLine)) {
-        lastSyncAt = Date.now();
-        refreshAll(false);
-      }
-    }
-  });
-  window.addEventListener('offline', () => {
-    const pill = $('connPill');
-    if (pill) { pill.className = 'status-pill err'; $('connText').textContent = 'Offline'; }
-    logTerm('Koneksi internet terputus. Menampilkan data terakhir.', 'warn');
-  });
-  window.addEventListener('online', () => {
-    logTerm('Koneksi pulih. Menyegarkan semua data live...', 'ok');
-    lastSyncAt = Date.now();
-    refreshAll(true);
-  });
-  document.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName || '').toLowerCase();
-    const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-      return;
-    }
-    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'r' || e.key === 'R') {
-      e.preventDefault(); lastSyncAt = Date.now(); refreshAll(true);
-      toast('Menyegarkan data...', 'Meminta update terbaru dari semua sumber live.');
-    } else if (e.key === 't' || e.key === 'T') {
-      e.preventDefault(); setTheme(prefs.theme === 'dark' ? 'light' : 'dark');
-    }
-  });
-  lastSyncAt = Date.now();
-
   initCharts();
   applyChartTheme();
   renderAll();
-  logTerm('[BOOT] MasferdBTC MarketCap v1.0 ETERNAL — Rumah Bitcoin online.', 'ok');
+  logTerm('[BOOT] MasferdBTC MarketCap v2.0 — Rumah Bitcoin siap (nol data buatan).', 'ok');
+  freshnessTimer = setInterval(updateFreshnessUI, 10000);
   startPoller();
   refreshAll(false);
 })();
