@@ -1,62 +1,50 @@
-# MasferdBTC MarketCap — Rumah Bitcoin Live (`v1.0 ETERNAL`)
+# MasferdBTC MarketCap — Rumah Bitcoin
 
-Dashboard satu halaman (*single-file HTML*) khusus **Bitcoin** yang dirancang ringan, cepat, tanpa *build step*, tanpa API key, dan **tanpa data buatan**. Semua metrik dimuat langsung dari sumber publik gratis dan disimpan sementara hanya dari respons asli (`localStorage`).
+Dashboard single-page (`index.html`) khusus Bitcoin tanpa server dan **nol data buatan**. Seluruh metrik diambil langsung dari API publik gratis (*read-only*, tanpa API key) dengan dukungan *cache* lokal, *fallback* multi-penyedia, dan antarmuka responsif di desktop, tablet, maupun ponsel.
 
-## Prinsip Utama
+## Fitur Utama
 
-- **100% Bitcoin Only** — Tanpa *watchlist* altcoin, Audio Deck, terminal CLI, miner/SHA-256d, kalkulator mining, atau planner R:R/TP.
-- **Zero Fake Data** — Tidak ada `Math.random()`, nilai kurs statis, atau riwayat simulasi. Jika data belum tiba atau gagal dimuat, antarmuka hanya menampilkan `Memuat...`, `Tidak tersedia`, atau `Cache` (dari respons asli sebelumnya).
-- **Salin Cepat untuk Posting X** — Tombol 1-klik **Salin Judul** dan **Salin Ringkasan** langsung dengan notifikasi *toast*, tanpa kotak tweet *inline*.
-- **Tema Asli & Dua Mode** — Mode gelap `#070707` beraksen `#f7931a` (CRT/grid halus, *corner brackets*, **Satoshi Orbital Core**) dan mode terang *2009 Bitcoin Whitepaper Parchment* (`#f6f3ed`).
+- **Harga Spot & Ringkasan Global:** BTC/USD, BTC/IDR, perubahan 24 jam, Market Cap, FDV (21M), Volume 24 jam, rentang 24 jam, All-Time High (ATH), Dominansi BTC, dan Fear & Greed Index (skor + tren 7 hari).
+- **Moscow Time:** Perhitungan langsung *satoshis per $1 USD* dan *satoshis per Rp10.000* di ticker, hero, konverter, ringkasan teks, serta kartu snapshot X.
+- **Grafik Interaktif (`Chart.js`):** Mode Harga / Market Cap, skala Linear / Log, rentang 24J–1TH, indikator SMA-7, EMA-12, RSI (14), serta ekspor CSV grafik.
+- **Order Book Live (Ramah CORS):** Fallback berurutan (berhenti di sumber pertama yang berhasil) agar hemat kuota dan minim error konsol: `Coinbase → Hyperliquid → OKX → Bybit → Binance → Kraken → Bitstamp → Gemini`.
+- **On-Chain & Jaringan:** Suplai beredar, progres Epoch Halving, umur jaringan (Genesis 03 Jan 2009), kurva emisi 2009–2140 (matematika protokol), Hashrate 30h, kapasitas Lightning, antrean Mempool, biaya transaksi (`sat/vB`), progres difficulty retarget, blok terbaru, dan pemeriksa saldo alamat wallet (`bc1...`, `1...`, `3...`).
+- **Kartu Snapshot X (`↓ Kartu X (PNG)`):** Merender gambar **1200×675 (16:9)** sesuai tema aktif (*Obsidian Dark* / *Whitepaper Parchment Light*) berisi harga spot, 24J, Market Cap, Dominansi, Fear & Greed, Blok terakhir, dan Moscow Time ($1 USD & Rp10.000).
+- **Alat Lokal (`localStorage`):** Konverter BTC ↔ Sats ↔ USD ↔ IDR (+ estimasi biaya 140 vByte), kalkulator paritas emas, alarm target harga, ekspor/impor backup JSON tervalidasi, serta **Jurnal DCA kronologis** (*oldest-first*) untuk Average Entry, Unrealized PnL, Realized PnL, dan ekspor CSV.
+- **Stabilitas API & UX:** Indikator status koneksi & kesegaran/data basi, *auto-cooldown* saat HTTP `429`/`503`, banner pemulihan cache, tema gelap/terang, pratinjau format X, ekspor JSON snapshot, dan tombol mengambang **Kembali ke Atas**.
 
-## Fitur (14 Panel • 4 Tab Navigasi)
+## Cara Menjalankan
 
-- **Semua** — Ringkasan penuh seluruh modul dalam satu halaman.
-- **Pasar & Grafik** — Harga spot USD/IDR, Market Cap, FDV, Volume 24J, Dominansi BTC global, grafik historis interaktif (`Chart.js`, skala Linear/Log, SMA/EMA), sentimen *Fear & Greed*, serta **Order Book / Depth**.
-- **On-Chain** — Usia jaringan sejak Blok Genesis (`03 Jan 2009`), progres & *epoch* Halving berbasis matematika protokol (`blockHeight % 210000`), daftar blok terbaru, estimasi biaya transaksi (`sat/vB`), mempool, *hashrate*, dan Lightning Network.
-- **Portofolio & Alat** — Jurnal DCA lokal (mulai kosong, disimpan di browser), alarm harga lokal, konverter BTC/Sats/USD/IDR, serta cek saldo alamat BTC *on-chain*.
-
-## Sumber Data Multi-API (Gratis & Tanpa API Key)
-
-Setiap *feed* berjalan secara independen (*streaming fetch*) sehingga panel yang lebih cepat langsung tampil tanpa menunggu panel lain.
-
-| Data | Jalur Utama & Cadangan Otomatis |
-| :--- | :--- |
-| **Spot & Market Cap** | CoinGecko → CoinPaprika → Coinbase → CoinLore |
-| **Dominansi BTC** | CoinGecko → CoinPaprika → CoinLore (cache 5 menit) |
-| **Grafik Historis** | CoinGecko → CryptoCompare (`histohour` / `histoday`, cache 5 menit) |
-| **On-Chain & Mempool** | Mempool.space (`Promise.allSettled`) → Blockstream Esplora |
-| **Sentimen Pasar** | Alternative.me Fear & Greed Index |
-| **Order Book** | Balapan paralel `Promise.any`: Hyperliquid DEX (REST & WS), Bitstamp (WS v2 & REST), Gemini, Indodax (`BTC/IDR` dengan kurs *live*), Coinbase Exchange, Kraken, OKX, dan Binance |
-
-## Peningkatan `v1.0 ETERNAL`
-
-- **Hemat Kuota & Tahan 24/7** — `visibilitychange` otomatis menjeda *auto-refresh* saat tab tidak aktif dan menyegarkan data saat kembali.
-- **Deteksi Offline / Online** — Indikator langsung berubah menjadi `Offline` saat koneksi terputus dan menyambung ulang otomatis ketika jaringan pulih.
-- **Sanitasi & Guard** — Helper `esc()` mengamankan output HTML dinamis (log, error, jurnal DCA), ditambah *global handler* `unhandledrejection`.
-- **Aksesibilitas & Metadata** — `aria-live="polite"` pada *toast*, `meta description`, `color-scheme`, sinkronisasi dinamis `theme-color`, serta favicon SVG `₿` internal tanpa aset eksternal.
-- **Pemulihan Cepat Order Book** — Tombol **↻ Coba Muat Ulang Order Book** muncul langsung di panel jika semua jalur WS/REST terblokir jaringan atau CORS.
+1. Unduh atau simpan file `index.html`.
+2. Buka langsung di browser modern (Chrome, Firefox, Edge, Safari) atau deploy sebagai situs statis di GitHub Pages, Vercel, maupun Netlify.
+3. Tidak perlu `npm install`, build step, atau backend.
 
 ## Pintasan Keyboard
 
 | Tombol | Fungsi |
 | :--- | :--- |
-| `R` | Segarkan semua data *live* |
-| `T` | Ganti tema Gelap / *2009 Whitepaper Parchment* |
-| `Esc` | Tutup modal yang sedang terbuka |
+| `R` | Segarkan semua data API |
+| `T` | Ganti tema Gelap / Terang |
+| `C` | Ganti mata uang USD / IDR |
+| `Esc` | Tutup modal pratinjau |
 
-*(Pintasan nonaktif otomatis saat kursor berada di kolom input, textarea, atau select.)*
+## Sumber Data Publik (Tanpa API Key)
 
-## Cara Menjalankan & Deploy
+Seluruh data bersifat *read-only* dengan atribusi resmi di footer dashboard:
 
-1. **Lokal:** Simpan file sebagai `index.html` lalu buka langsung di browser modern (Chrome, Firefox, Edge, Safari).
-2. **GitHub Pages / Cloudflare Pages:** Unggah `index.html` dan `README.md` ke repositori atau proyek statis—tidak memerlukan Node.js, *bundler*, atau variabel lingkungan (*environment variables*).
+- **Spot & Global:** [CoinGecko](https://www.coingecko.com/en/api), [CoinPaprika](https://api.coinpaprika.com/), [Coinbase](https://docs.cdp.coinbase.com/), [CoinLore](https://www.coinlore.com/cryptocurrency-data-api), [CryptoCompare](https://min-api.cryptocompare.com/), [Kraken](https://docs.kraken.com/api/)
+- **Order Book:** [Coinbase](https://docs.cdp.coinbase.com/), [Hyperliquid](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api), [OKX](https://www.okx.com/docs-v5/en/), [Bybit](https://bybit-exchange.github.io/docs/v5/intro), [Binance](https://developers.binance.com/), [Kraken](https://docs.kraken.com/api/), [Bitstamp](https://www.bitstamp.net/api/), [Gemini](https://docs.gemini.com/rest-api/)
+- **On-Chain & Mempool:** [Mempool.space](https://mempool.space/docs/api), [Blockstream](https://github.com/Blockstream/esplora/blob/master/API.md)
+- **Sentimen:** [Alternative.me](https://alternative.me/crypto/fear-and-greed-index/)
 
-## Catatan Jaringan & Order Book
+> **Catatan:** Endpoint Indodax tidak digunakan untuk pemanggilan order book langsung dari browser karena tidak menyertakan header CORS (`Access-Control-Allow-Origin`).
 
-- Sebagian bursa tersentralisasi (*centralized exchange*) dapat diblokir oleh ISP atau kebijakan CORS browser. Aplikasi ini sudah menggabungkan **Hyperliquid DEX** serta **WebSocket (`wss://`)** untuk meminimalkan blokir.
-- Jika dibuka di dalam *iframe* pratinjau yang membatasi koneksi keluar, jalankan `index.html` langsung di tab browser biasa atau dari domain statis Anda sendiri.
+## Penyimpanan Data & Privasi
 
-## Privasi & Penyimpanan
+- Semua preferensi, jurnal DCA, alarm harga, dan *cache* sementara tersimpan **100% lokal** di `localStorage` browser pengguna.
+- Tidak ada pengiriman data pribadi ke server pihak ketiga.
+- Input backup JSON dan alamat Bitcoin divalidasi/disanitasi sebelum dirender atau disimpan.
 
-Semua catatan jurnal DCA, alarm harga, preferensi tampilan, dan *cache* sementara tersimpan **100% di browser pengguna (`localStorage`)**. Tidak ada server *backend*, pelacakan, atau pengiriman data pribadi ke pihak ketiga.
+## Disclaimer
+
+Dashboard ini dibuat untuk tujuan edukasi dan referensi pribadi — **bukan nasihat keuangan atau investasi**. Data berasal dari endpoint publik gratis yang dapat mengalami jeda atau batas kuota sementara. Untuk penggunaan komersial atau trafik publik tinggi, patuhi *Terms of Service* masing-masing penyedia API atau gunakan *edge cache*/lisensi resmi.
