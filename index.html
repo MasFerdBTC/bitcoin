@@ -614,21 +614,28 @@
   </div>
 </div>
 
-<!-- X Card Snapshot Preview Modal -->
+<!-- X Card Snapshot Preview Modal (Multi-Page 1200×675 PNG Studio) -->
 <div class="modal-bg" id="cardModal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Kartu X 16:9" style="width:min(760px,100%);">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Kartu PNG 16:9" style="width:min(800px,100%);">
     <div class="card-head">
       <div>
-        <div class="card-title">Kartu Snapshot Share ke X (1200×675)</div>
-        <div class="card-sub">Dirender sesuai tema aktif — berisi Harga, 24J, MCap, Dominansi, F&amp;G, Blok &amp; Moscow Time</div>
+        <div class="card-title">Studio Kartu Snapshot PNG (1200×675)</div>
+        <div class="card-sub" id="xCardSub">Pilih ringkasan halaman penting — dirender sesuai tema aktif (nol data buatan)</div>
       </div>
       <button type="button" class="btn sm" id="btnCloseCardModal" aria-label="Tutup pratinjau kartu">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="cardTypeTabs" role="tablist" aria-label="Pilihan kartu PNG">
+      <button type="button" class="btn sm active" data-ctype="overview" role="tab" aria-selected="true">1. Ringkasan Utama</button>
+      <button type="button" class="btn sm" data-ctype="market" role="tab" aria-selected="false">2. Pasar &amp; Sentimen</button>
+      <button type="button" class="btn sm" data-ctype="onchain" role="tab" aria-selected="false">3. On-Chain &amp; Halving</button>
+      <button type="button" class="btn sm" data-ctype="moscow" role="tab" aria-selected="false">4. Moscow Time &amp; Paritas</button>
     </div>
     <img id="xCardPreviewImg" class="card-preview-img" alt="Pratinjau kartu snapshot Bitcoin 16:9">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <span style="font-size:11px;color:var(--text-muted);" id="xCardMeta">Resolusi: 1200×675 px (16:9 PNG)</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn sm" id="btnRegenCard">↻ Render Ulang</button>
+        <button type="button" class="btn sm gold" id="btnDownloadAllCards">↓ Unduh Semua (4 PNG)</button>
         <button type="button" class="btn sm active" id="btnDownloadCardPng">↓ Unduh PNG</button>
       </div>
     </div>
@@ -726,7 +733,7 @@
           <button type="button" class="btn sm" data-days="90">90H</button>
           <button type="button" class="btn sm" data-days="365">1TH</button>
         </div>
-        <button type="button" class="btn sm gold" id="btnExportCsv">↓ CSV Grafik</button>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn sm" data-open-card="market">↓ PNG Pasar</button><button type="button" class="btn sm gold" id="btnExportCsv">↓ CSV Grafik</button></div>
       </div>
       <div class="chart-box">
         <canvas id="priceChart"></canvas>
@@ -806,7 +813,7 @@
           <div class="card-title">Suplai 21 Juta, Epoch Halving &amp; Umur Jaringan</div>
           <div class="card-sub">Dihitung langsung dari tinggi blok jaringan utama (Mempool.space / Blockstream.info)</div>
         </div>
-        <span class="pill-badge" id="btcAgeBadge">Genesis 03 Jan 2009</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="pill-badge" id="btcAgeBadge">Genesis 03 Jan 2009</span><button type="button" class="btn sm gold" data-open-card="onchain">↓ PNG On-Chain</button></div>
       </div>
       <div class="metrics-row">
         <div class="m-box"><div class="k">Suplai Beredar</div><div class="v" id="ocSupply">—</div><div class="s" id="ocSupPct">—% dari 21M</div></div>
@@ -928,7 +935,7 @@
           <div class="card-title">Konverter Instan &amp; Moscow Time</div>
           <div class="card-sub">Konversi real-time BTC ↔ Sats ↔ USD ↔ IDR + estimasi ongkos kirim</div>
         </div>
-        <span class="pill-badge" id="convBadge">Menunggu kurs</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="pill-badge" id="convBadge">Menunggu kurs</span><button type="button" class="btn sm gold" data-open-card="moscow">↓ PNG Moscow</button></div>
       </div>
       <div class="form-grid" style="grid-template-columns:1fr 1fr;">
         <div class="field"><label for="inBtc">Bitcoin (BTC)</label><input type="number" id="inBtc" value="0.1" step="0.01" min="0"></div>
@@ -1083,6 +1090,7 @@
   let alerts = [];
   let lastCardDataUrl = null;
   let lastCardFilename = '';
+  let activeCardType = 'overview';
 
   const genId = () => `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -2619,31 +2627,56 @@
     ctx.closePath();
   }
 
-  function renderShareCardCanvas() {
-    const W = 1200, H = 675;
-    const cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    const isLight = prefs.theme === 'light';
-    const isIdr = prefs.currency === 'idr';
+  const CARD_META = {
+    overview: {
+      label: 'Ringkasan Utama',
+      file: 'ringkasan_utama',
+      subtitle: 'Harga Spot, 24J, Market Cap, Dominansi, Fear & Greed, Blok & Moscow Time'
+    },
+    market: {
+      label: 'Pasar & Sentimen',
+      file: 'pasar_sentimen',
+      subtitle: 'Harga, Rentang 24J, Volume, ATH, Dominansi BTC, Fear & Greed & Sinyal Teknikal'
+    },
+    onchain: {
+      label: 'On-Chain & Halving',
+      file: 'onchain_halving',
+      subtitle: 'Blok, Suplai 21M, Epoch Halving, Hashrate, Lightning, Mempool & Tarif Fee'
+    },
+    moscow: {
+      label: 'Moscow Time & Paritas',
+      file: 'moscow_paritas',
+      subtitle: 'Moscow Time ($1 USD & Rp10.000), Paritas Emas, Suplai Tersisa & Umur Jaringan'
+    }
+  };
 
-    const pal = isLight ? {
+  function getCardPalette() {
+    const isLight = prefs.theme === 'light';
+    return isLight ? {
+      isLight: true,
       bg: '#f5f1e8', card: '#fefcf8', subtle: '#ece7dc',
       border: 'rgba(20, 20, 20, 0.16)', accent: '#c96f04',
       text: '#161513', sub: '#4c4740', muted: '#6f695f',
       green: '#236837', red: '#a22727', grid: 'rgba(201,111,4,0.06)',
-      badgeBg: 'rgba(201,111,4,0.12)', logoFg: '#fefcf8'
+      badgeBg: 'rgba(201,111,4,0.12)', logoFg: '#fefcf8',
+      barBg: 'rgba(20,20,20,0.12)',
+      greenSoft: 'rgba(35,104,55,0.12)', redSoft: 'rgba(162,39,39,0.12)',
+      tagName: 'Parchment'
     } : {
+      isLight: false,
       bg: '#070707', card: '#0e0e0e', subtle: '#151515',
       border: 'rgba(247, 147, 26, 0.28)', accent: '#f7931a',
       text: '#ece8e1', sub: '#b0a99e', muted: '#7a746c',
       green: '#7bc47f', red: '#e57a7a', grid: 'rgba(247,147,26,0.05)',
-      badgeBg: 'rgba(247,147,26,0.14)', logoFg: '#070707'
+      badgeBg: 'rgba(247,147,26,0.14)', logoFg: '#070707',
+      barBg: 'rgba(255,255,255,0.09)',
+      greenSoft: 'rgba(123,196,127,0.15)', redSoft: 'rgba(229,122,122,0.15)',
+      tagName: 'Obsidian'
     };
+  }
 
+  function drawCardFrame(ctx, W, H, pal, subtitle, rightTag) {
     const mono = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
-
-    // Background
     ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -2653,22 +2686,22 @@
     for (let x = 0; x <= W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y <= H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    // Decorative orbital rings (right side)
+    // Decorative orbital rings (right)
     ctx.save();
-    ctx.strokeStyle = isLight ? 'rgba(201,111,4,0.16)' : 'rgba(247,147,26,0.16)';
-    ctx.lineWidth = 1.6;
-    [130, 200, 275].forEach((rx, idx) => {
+    ctx.strokeStyle = pal.isLight ? 'rgba(201,111,4,0.14)' : 'rgba(247,147,26,0.14)';
+    ctx.lineWidth = 1.5;
+    [120, 185, 250].forEach((rx, idx) => {
       ctx.beginPath();
-      ctx.ellipse(980, 235, rx, rx * 0.44, -0.22 + idx * 0.05, 0, Math.PI * 2);
+      ctx.ellipse(995, 225, rx, rx * 0.43, -0.22 + idx * 0.05, 0, Math.PI * 2);
       ctx.stroke();
     });
     ctx.fillStyle = pal.accent;
-    ctx.globalAlpha = 0.14;
-    ctx.beginPath(); ctx.arc(980, 235, 76, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.25;
-    ctx.font = `900 84px ${mono}`;
+    ctx.globalAlpha = 0.11;
+    ctx.beginPath(); ctx.arc(995, 225, 68, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.22;
+    ctx.font = `900 76px ${mono}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('₿', 980, 238);
+    ctx.fillText('₿', 995, 228);
     ctx.restore();
 
     // Outer frame & corner brackets
@@ -2680,141 +2713,396 @@
     ctx.strokeStyle = pal.accent;
     ctx.lineWidth = 4;
     const bLen = 26;
-    // Top-left
     ctx.beginPath(); ctx.moveTo(28, 28 + bLen); ctx.lineTo(28, 28); ctx.lineTo(28 + bLen, 28); ctx.stroke();
-    // Bottom-right
     ctx.beginPath(); ctx.moveTo(W - 28 - bLen, H - 28); ctx.lineTo(W - 28, H - 28); ctx.lineTo(W - 28, H - 28 - bLen); ctx.stroke();
 
-    // Header brand
+    // Brand mark
     ctx.fillStyle = pal.accent;
-    roundRectPath(ctx, 64, 62, 54, 54, 6);
+    roundRectPath(ctx, 64, 58, 52, 52, 6);
     ctx.fill();
     ctx.fillStyle = pal.logoFg;
-    ctx.font = `900 32px ${mono}`;
+    ctx.font = `900 31px ${mono}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('₿', 91, 91);
+    ctx.fillText('₿', 90, 86);
 
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillStyle = pal.text;
-    ctx.font = `800 28px ${mono}`;
-    ctx.fillText('MasferdBTC MarketCap', 134, 63);
+    ctx.font = `800 27px ${mono}`;
+    ctx.fillText('MasferdBTC MarketCap', 132, 59);
 
     ctx.fillStyle = pal.accent;
-    ctx.font = `700 14px ${mono}`;
-    ctx.fillText('RUMAH BITCOIN  •  21,000,000 MAX SUPPLY', 134, 99);
+    ctx.font = `700 13.5px ${mono}`;
+    ctx.fillText(subtitle, 132, 94);
 
     // Status pill top-right
-    const statusLabel = state.priceUsd === null
+    ctx.font = `700 13.5px ${mono}`;
+    const pillW = Math.max(150, ctx.measureText(rightTag).width + 34);
+    ctx.fillStyle = pal.badgeBg;
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 1.5;
+    roundRectPath(ctx, W - 64 - pillW, 65, pillW, 36, 4);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(rightTag, W - 64 - pillW / 2, 83);
+
+    // Header divider
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(64, 132); ctx.lineTo(W - 64, 132); ctx.stroke();
+
+    // Footer bar
+    const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
+    ctx.fillStyle = pal.muted;
+    ctx.font = `700 13.5px ${mono}`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(`Snapshot: ${nowStr}  •  Tema: ${pal.tagName}`, 64, H - 54);
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'right';
+    ctx.fillText('#Bitcoin  #BTC  #RumahBitcoin', W - 64, H - 54);
+  }
+
+  function drawMetricBox(ctx, pal, x, y, w, h, k, v, s, accentBorder = false, valColor = null) {
+    const mono = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    ctx.fillStyle = pal.card;
+    ctx.strokeStyle = accentBorder ? pal.accent : pal.border;
+    ctx.lineWidth = accentBorder ? 1.8 : 1.2;
+    roundRectPath(ctx, x, y, w, h, 5);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = pal.muted;
+    ctx.font = `700 12px ${mono}`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(k, x + 18, y + 15);
+
+    ctx.fillStyle = valColor || (accentBorder ? pal.accent : pal.text);
+    ctx.font = `900 27px ${mono}`;
+    ctx.fillText(v, x + 18, y + 39);
+
+    ctx.fillStyle = pal.sub;
+    ctx.font = `600 12px ${mono}`;
+    ctx.fillText(s, x + 18, y + h - 26);
+  }
+
+  function drawProgressBar(ctx, pal, x, y, w, h, pct, fillColor = null) {
+    const p = Math.max(0, Math.min(100, Number(pct) || 0));
+    ctx.fillStyle = pal.barBg;
+    roundRectPath(ctx, x, y, w, h, h / 2);
+    ctx.fill();
+    if (p > 0) {
+      ctx.fillStyle = fillColor || pal.accent;
+      roundRectPath(ctx, x, y, Math.max(h, (w * p) / 100), h, h / 2);
+      ctx.fill();
+    }
+  }
+
+  function getTechSignalsSnapshot() {
+    const entry = state.histCache[String(prefs.days)];
+    if (!entry || !Array.isArray(entry.prices)) return null;
+    const pArr = entry.prices.map(p => p[1]).filter(v => isFinite(v) && v > 0);
+    if (pArr.length < 15) return null;
+    const last = pArr[pArr.length - 1];
+    const rsi = calcRSI(pArr, 14);
+    const sma = calcSMA(pArr, 7).filter(v => v !== null).pop();
+    const ema = calcEMA(pArr, 12).pop();
+    const dSma = sma ? ((last - sma) / sma) * 100 : null;
+    const dEma = ema ? ((last - ema) / ema) * 100 : null;
+    const trend = (dSma > 0 && dEma > 0) ? 'BULLISH' : (dSma < 0 && dEma < 0) ? 'BEARISH' : 'NETRAL';
+    return { rsi, dSma, dEma, trend, days: prefs.days };
+  }
+
+  function renderShareCardCanvas(type = activeCardType) {
+    const W = 1200, H = 675;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const pal = getCardPalette();
+    const isIdr = prefs.currency === 'idr';
+    const mono = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    const price = isIdr ? state.priceIdr : state.priceUsd;
+    const alt = isIdr ? state.priceUsd : state.priceIdr;
+    const mcap = isIdr ? state.mcapIdr : state.mcapUsd;
+    const vol = isIdr ? state.volIdr : state.volUsd;
+    const ath = isIdr ? state.athIdr : state.athUsd;
+    const mtwUsd = getMoscowTimeUsd();
+    const mtwIdr = getMoscowTimeIdr10k();
+
+    const statusTag = state.priceUsd === null
       ? 'MENUNGGU DATA'
       : state.isCachedSpot
         ? `CACHE • ${fmtAge(state.spotUpdatedAt).toUpperCase()}`
         : `LIVE • ${(state.spotSource || 'API').toUpperCase()}`;
-    ctx.font = `700 14px ${mono}`;
-    const pillW = Math.max(150, ctx.measureText(statusLabel).width + 36);
-    ctx.fillStyle = pal.badgeBg;
-    ctx.strokeStyle = pal.accent;
-    ctx.lineWidth = 1.5;
-    roundRectPath(ctx, W - 64 - pillW, 68, pillW, 38, 4);
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pal.accent;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(statusLabel, W - 64 - pillW / 2, 87);
 
-    // Divider line
-    ctx.strokeStyle = pal.border;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(64, 138); ctx.lineTo(W - 64, 138); ctx.stroke();
+    /* ---------- 1. RINGKASAN UTAMA ---------- */
+    if (type === 'overview') {
+      drawCardFrame(ctx, W, H, pal, 'RINGKASAN UTAMA  •  21,000,000 MAX SUPPLY', statusTag);
 
-    // Spot Price Hero Block
-    const price = isIdr ? state.priceIdr : state.priceUsd;
-    const alt = isIdr ? state.priceUsd : state.priceIdr;
-
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillStyle = pal.muted;
-    ctx.font = `700 15px ${mono}`;
-    ctx.fillText(`HARGA SPOT BTC (${isIdr ? 'IDR' : 'USD'})`, 64, 166);
-
-    const priceStr = price !== null ? fmtMoney(price, prefs.currency) : '—';
-    ctx.fillStyle = pal.text;
-    ctx.font = `900 76px ${mono}`;
-    ctx.fillText(priceStr, 64, 194);
-
-    // 24h Badge next to price or below
-    const pWidth = ctx.measureText(priceStr).width;
-    const chgText = state.change24h !== null ? `24J ${fmtPct(state.change24h)}` : '24J —';
-    const chgCol = state.change24h === null ? pal.sub : (state.change24h >= 0 ? pal.green : pal.red);
-    ctx.font = `800 22px ${mono}`;
-    const cW = ctx.measureText(chgText).width + 30;
-    const badgeX = pWidth < 680 ? 64 + pWidth + 24 : 64;
-    const badgeY = pWidth < 680 ? 216 : 284;
-    ctx.fillStyle = state.change24h === null ? pal.subtle : (state.change24h >= 0 ? (isLight ? 'rgba(35,104,55,0.12)' : 'rgba(123,196,127,0.15)') : (isLight ? 'rgba(162,39,39,0.12)' : 'rgba(229,122,122,0.15)'));
-    ctx.strokeStyle = chgCol;
-    ctx.lineWidth = 1.6;
-    roundRectPath(ctx, badgeX, badgeY, cW, 42, 4);
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = chgCol;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(chgText, badgeX + cW / 2, badgeY + 21);
-
-    // Alt currency line
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillStyle = pal.sub;
-    ctx.font = `700 20px ${mono}`;
-    ctx.fillText(`Setara: ${alt !== null ? fmtMoney(alt, isIdr ? 'usd' : 'idr') : '—'}`, 64, pWidth < 680 ? 290 : 340);
-
-    // 6-Card Metric Grid (2 rows x 3 cols)
-    const mcap = isIdr ? state.mcapIdr : state.mcapUsd;
-    const mtwUsd = getMoscowTimeUsd();
-    const mtwIdr = getMoscowTimeIdr10k();
-
-    const cards = [
-      { k: 'MARKET CAP', v: mcap !== null ? fmtMoney(mcap, prefs.currency) : '—', s: state.spotSource ? `Sumber: ${state.spotSource}` : 'Global' },
-      { k: 'DOMINANSI BTC', v: state.domBtc !== null ? `${state.domBtc.toFixed(1)}%` : '—', s: state.domSource ? `Sumber: ${state.domSource}` : 'Porsi kripto global' },
-      { k: 'FEAR & GREED', v: state.fngValue !== null ? `${state.fngValue}/100` : '—', s: state.fngValue !== null ? fngIdLabel(state.fngValue) : 'Alternative.me' },
-      { k: 'BLOK TERAKHIR', v: state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—', s: state.fees ? `Fee cepat: ${state.fees.fastestFee} sat/vB` : (state.memSource || 'On-chain') },
-      { k: 'MOSCOW TIME ($1 USD)', v: mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')} sats` : '—', s: 'Satoshis per $1 USD' },
-      { k: 'MOSCOW TIME (Rp10.000)', v: mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')} sats` : '—', s: 'Satoshis per Rp10.000' }
-    ];
-
-    const gridTop = 354, gapX = 18, gapY = 16, padX = 64;
-    const colW = (W - padX * 2 - gapX * 2) / 3;
-    const rowH = 104;
-
-    cards.forEach((c, i) => {
-      const col = i % 3, row = Math.floor(i / 3);
-      const x = padX + col * (colW + gapX);
-      const y = gridTop + row * (rowH + gapY);
-
-      ctx.fillStyle = pal.card;
-      ctx.strokeStyle = i >= 4 ? pal.accent : pal.border;
-      ctx.lineWidth = i >= 4 ? 1.8 : 1.2;
-      roundRectPath(ctx, x, y, colW, rowH, 5);
-      ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = pal.muted;
-      ctx.font = `700 12.5px ${mono}`;
       ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillText(c.k, x + 18, y + 16);
+      ctx.fillStyle = pal.muted;
+      ctx.font = `700 14.5px ${mono}`;
+      ctx.fillText(`HARGA SPOT BTC (${isIdr ? 'IDR' : 'USD'})`, 64, 158);
 
-      ctx.fillStyle = i >= 4 ? pal.accent : pal.text;
-      ctx.font = `900 28px ${mono}`;
-      ctx.fillText(c.v, x + 18, y + 40);
+      const priceStr = price !== null ? fmtMoney(price, prefs.currency) : '—';
+      ctx.fillStyle = pal.text;
+      ctx.font = `900 74px ${mono}`;
+      ctx.fillText(priceStr, 64, 186);
 
+      const pWidth = ctx.measureText(priceStr).width;
+      const chgText = state.change24h !== null ? `24J ${fmtPct(state.change24h)}` : '24J —';
+      const chgCol = state.change24h === null ? pal.sub : (state.change24h >= 0 ? pal.green : pal.red);
+      ctx.font = `800 22px ${mono}`;
+      const cW = ctx.measureText(chgText).width + 30;
+      const bx = pWidth < 680 ? 64 + pWidth + 24 : 64;
+      const by = pWidth < 680 ? 206 : 276;
+      ctx.fillStyle = state.change24h === null ? pal.subtle : (state.change24h >= 0 ? pal.greenSoft : pal.redSoft);
+      ctx.strokeStyle = chgCol;
+      ctx.lineWidth = 1.6;
+      roundRectPath(ctx, bx, by, cW, 42, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = chgCol;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(chgText, bx + cW / 2, by + 21);
+
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       ctx.fillStyle = pal.sub;
-      ctx.font = `600 12.5px ${mono}`;
-      ctx.fillText(c.s, x + 18, y + 76);
-    });
+      ctx.font = `700 19px ${mono}`;
+      ctx.fillText(`Setara: ${alt !== null ? fmtMoney(alt, isIdr ? 'usd' : 'idr') : '—'}`, 64, pWidth < 680 ? 278 : 328);
 
-    // Footer bar inside card
-    const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WIB';
-    ctx.fillStyle = pal.muted;
-    ctx.font = `700 14px ${mono}`;
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText(`Snapshot: ${nowStr}  •  Tema: ${isLight ? 'Parchment' : 'Obsidian'}`, 64, H - 56);
+      const cards = [
+        { k: 'MARKET CAP', v: mcap !== null ? fmtMoney(mcap, prefs.currency) : '—', s: state.spotSource ? `Sumber: ${state.spotSource}` : 'Global' },
+        { k: 'DOMINANSI BTC', v: state.domBtc !== null ? `${state.domBtc.toFixed(1)}%` : '—', s: state.domSource ? `Sumber: ${state.domSource}` : 'Porsi kripto global' },
+        { k: 'FEAR & GREED', v: state.fngValue !== null ? `${state.fngValue}/100` : '—', s: state.fngValue !== null ? fngIdLabel(state.fngValue) : 'Alternative.me' },
+        { k: 'BLOK TERAKHIR', v: state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—', s: state.fees ? `Fee cepat: ${state.fees.fastestFee} sat/vB` : (state.memSource || 'On-chain') },
+        { k: 'MOSCOW TIME ($1 USD)', v: mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')} sats` : '—', s: 'Satoshis per $1 USD', acc: true },
+        { k: 'MOSCOW TIME (Rp10.000)', v: mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')} sats` : '—', s: 'Satoshis per Rp10.000', acc: true }
+      ];
+      const padX = 64, gapX = 18, gapY = 16, colW = (W - padX * 2 - gapX * 2) / 3, rowH = 104, gTop = 352;
+      cards.forEach((c, i) => {
+        drawMetricBox(ctx, pal, padX + (i % 3) * (colW + gapX), gTop + Math.floor(i / 3) * (rowH + gapY), colW, rowH, c.k, c.v, c.s, Boolean(c.acc));
+      });
+    }
 
-    ctx.fillStyle = pal.accent;
-    ctx.textAlign = 'right';
-    ctx.fillText('#Bitcoin  #BTC  #RumahBitcoin', W - 64, H - 56);
+    /* ---------- 2. PASAR & SENTIMEN ---------- */
+    else if (type === 'market') {
+      drawCardFrame(ctx, W, H, pal, 'PASAR, DOMINANSI & SENTIMEN  •  SNAPSHOT LIVE', statusTag);
+
+      // Left main panel: Price + 24h range + volume + ATH
+      const hi = isIdr ? state.high24Idr : state.high24Usd;
+      const lo = isIdr ? state.low24Idr : state.low24Usd;
+      const rngTxt = (lo && hi) ? `${fmtMoney(lo, prefs.currency)} – ${fmtMoney(hi, prefs.currency)}` : '—';
+      const padX = 64, gap = 18;
+      const halfW = (W - padX * 2 - gap) / 2;
+
+      drawMetricBox(
+        ctx, pal, padX, 158, halfW, 134,
+        `HARGA SPOT BTC (${isIdr ? 'IDR' : 'USD'})`,
+        price !== null ? fmtMoney(price, prefs.currency) : '—',
+        `24J: ${state.change24h !== null ? fmtPct(state.change24h) : '—'}  •  Rentang: ${rngTxt}`,
+        true, pal.text
+      );
+
+      // Right top panel: Fear & Greed with progress bar
+      const fVal = state.fngValue;
+      const fLbl = fVal !== null ? `${fVal}/100  (${fngIdLabel(fVal)})` : '—';
+      const fCol = fVal === null ? pal.text : (fVal >= 55 ? pal.green : fVal <= 44 ? pal.red : pal.accent);
+      ctx.fillStyle = pal.card;
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.2;
+      roundRectPath(ctx, padX + halfW + gap, 158, halfW, 134, 5);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.muted; ctx.font = `700 12px ${mono}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText('FEAR & GREED INDEX (ALTERNATIVE.ME)', padX + halfW + gap + 18, 173);
+      ctx.fillStyle = fCol; ctx.font = `900 32px ${mono}`;
+      ctx.fillText(fLbl, padX + halfW + gap + 18, 198);
+      drawProgressBar(ctx, pal, padX + halfW + gap + 18, 248, halfW - 36, 12, fVal || 0, fCol);
+      ctx.fillStyle = pal.muted; ctx.font = `600 11px ${mono}`;
+      ctx.fillText('0 Ketakutan Ekstrem', padX + halfW + gap + 18, 268);
+      ctx.textAlign = 'right';
+      ctx.fillText('100 Euforia', padX + halfW + gap + halfW - 18, 268);
+
+      // Middle row: Dominance horizontal breakdown bar
+      const domY = 310, domH = 110;
+      ctx.fillStyle = pal.card; ctx.strokeStyle = pal.border; ctx.lineWidth = 1.2;
+      roundRectPath(ctx, padX, domY, W - padX * 2, domH, 5);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = pal.muted; ctx.font = `700 12px ${mono}`;
+      ctx.fillText(`DOMINANSI PASAR GLOBAL${state.domSource ? ` (${state.domSource.toUpperCase()})` : ''}`, padX + 18, domY + 15);
+      const dBtc = state.domBtc !== null ? state.domBtc : 0;
+      const dEth = state.domEth !== null ? state.domEth : 0;
+      const dOth = state.domBtc !== null ? Math.max(0, 100 - dBtc - dEth) : 0;
+      const barX = padX + 18, barY = domY + 46, barW = W - padX * 2 - 36;
+      ctx.fillStyle = pal.barBg;
+      roundRectPath(ctx, barX, barY, barW, 22, 3);
+      ctx.fill();
+      if (state.domBtc !== null) {
+        const wB = (barW * dBtc) / 100;
+        const wE = (barW * dEth) / 100;
+        ctx.fillStyle = pal.accent;
+        roundRectPath(ctx, barX, barY, Math.max(6, wB), 22, 3);
+        ctx.fill();
+        if (wE > 2) {
+          ctx.fillStyle = pal.isLight ? '#787268' : '#8f8980';
+          ctx.fillRect(barX + wB, barY, wE, 22);
+        }
+        ctx.font = `700 13px ${mono}`;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(`BTC ${dBtc.toFixed(1)}%`, barX, domY + 80);
+        if (state.domEth !== null) {
+          ctx.fillStyle = pal.sub;
+          ctx.fillText(`ETH ${dEth.toFixed(1)}%`, barX + 140, domY + 80);
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(`Lainnya ${dOth.toFixed(1)}%`, barX + 275, domY + 80);
+        } else {
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(`Aset Lain ${(100 - dBtc).toFixed(1)}%`, barX + 140, domY + 80);
+        }
+      } else {
+        ctx.fillStyle = pal.muted; ctx.font = `700 14px ${mono}`;
+        ctx.fillText('Data dominansi belum tersedia', barX, domY + 80);
+      }
+
+      // Bottom row: 4 compact metric boxes
+      const sig = getTechSignalsSnapshot();
+      const gapB = 16, cw = (W - padX * 2 - gapB * 3) / 4, bY = 440, bH = 112;
+      drawMetricBox(ctx, pal, padX, bY, cw, bH, 'MARKET CAP', mcap !== null ? fmtMoney(mcap, prefs.currency) : '—', 'Kapitalisasi global');
+      drawMetricBox(ctx, pal, padX + (cw + gapB), bY, cw, bH, 'VOLUME 24 JAM', vol !== null ? fmtMoney(vol, prefs.currency) : '—', (vol && mcap) ? `${((vol / mcap) * 100).toFixed(1)}% dari MCap` : 'Likuiditas');
+      drawMetricBox(ctx, pal, padX + (cw + gapB) * 2, bY, cw, bH, 'ALL-TIME HIGH', ath !== null ? fmtMoney(ath, prefs.currency) : '—', state.athChangePct !== null ? `Jarak: ${fmtPct(state.athChangePct)}` : 'Rekor tertinggi');
+      drawMetricBox(
+        ctx, pal, padX + (cw + gapB) * 3, bY, cw, bH,
+        sig ? `SINYAL (${sig.days}H)` : 'SINYAL TEKNIKAL',
+        sig ? sig.trend : '—',
+        sig && sig.rsi !== null ? `RSI(14): ${sig.rsi.toFixed(1)}` : 'Menunggu grafik',
+        false,
+        sig ? (sig.trend === 'BULLISH' ? pal.green : sig.trend === 'BEARISH' ? pal.red : pal.accent) : pal.text
+      );
+    }
+
+    /* ---------- 3. ON-CHAIN & HALVING ---------- */
+    else if (type === 'onchain') {
+      const memTag = state.memSource ? `LIVE • ${state.memSource.toUpperCase()}` : statusTag;
+      drawCardFrame(ctx, W, H, pal, 'ON-CHAIN, HALVING & MEMPOOL  •  JARINGAN BITCOIN', memTag);
+
+      const padX = 64, gap = 16;
+      const cw3 = (W - padX * 2 - gap * 2) / 3;
+      const epIdx = state.blockHeight !== null ? Math.floor(state.blockHeight / 210000) : null;
+      const reward = epIdx !== null ? 50 / Math.pow(2, epIdx) : null;
+      const remBlk = epIdx !== null ? Math.max(0, (epIdx + 1) * 210000 - state.blockHeight) : null;
+      const epPct = epIdx !== null ? Math.min(100, ((state.blockHeight - epIdx * 210000) / 210000) * 100) : 0;
+      const etaStr = remBlk !== null ? new Date(Date.now() + remBlk * 10 * 60000).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' }) : '—';
+      const supPct = state.circulating !== null ? (state.circulating / MAX_SUPPLY) * 100 : null;
+
+      // Top 3 hero boxes
+      drawMetricBox(ctx, pal, padX, 158, cw3, 108, 'BLOK TERAKHIR', state.blockHeight !== null ? `#${state.blockHeight.toLocaleString('id-ID')}` : '—', epIdx !== null ? `Epoch #${epIdx + 1} • ${reward} BTC/blok` : 'Jaringan utama', true);
+      drawMetricBox(ctx, pal, padX + cw3 + gap, 158, cw3, 108, 'SUPLAI BEREDAR', state.circulating !== null ? `${Math.round(state.circulating).toLocaleString('id-ID')}` : '—', supPct !== null ? `${supPct.toFixed(2)}% dari 21.000.000 BTC` : 'Menuju 21M BTC');
+      drawMetricBox(ctx, pal, padX + (cw3 + gap) * 2, 158, cw3, 108, 'SISA KE HALVING', remBlk !== null ? `${remBlk.toLocaleString('id-ID')} blok` : '—', `Estimasi: ${etaStr}`);
+
+      // Halving progress bar panel
+      ctx.fillStyle = pal.card; ctx.strokeStyle = pal.border; ctx.lineWidth = 1.2;
+      roundRectPath(ctx, padX, 286, W - padX * 2, 86, 5);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = pal.muted; ctx.font = `700 12px ${mono}`;
+      ctx.fillText(epIdx !== null ? `PROGRES EPOCH HALVING #${epIdx + 1}` : 'PROGRES EPOCH HALVING', padX + 18, 302);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = pal.accent; ctx.font = `800 14px ${mono}`;
+      ctx.fillText(epIdx !== null ? `${epPct.toFixed(2)}% selesai` : '—', W - padX - 18, 300);
+      drawProgressBar(ctx, pal, padX + 18, 332, W - padX * 2 - 36, 16, epPct);
+
+      // Bottom left: 3 compact network stats
+      const leftW = (W - padX * 2 - 18) * 0.56;
+      const rightW = W - padX * 2 - 18 - leftW;
+      const rX = padX + leftW + 18;
+      const smGap = 14, smH = 82;
+      drawMetricBox(ctx, pal, padX, 392, leftW, smH, 'HASHRATE GLOBAL (30 HARI)', state.hashrateEh !== null ? `${state.hashrateEh.toFixed(1)} EH/s` : '—', 'Keamanan Proof-of-Work jaringan');
+      const halfL = (leftW - smGap) / 2;
+      drawMetricBox(ctx, pal, padX, 392 + smH + smGap, halfL, smH, 'LIGHTNING CAP.', state.lnCapBtc !== null ? `${Math.round(state.lnCapBtc).toLocaleString('id-ID')} BTC` : '—', state.lnNodes !== null ? `${state.lnNodes.toLocaleString('id-ID')} node` : 'Layer 2');
+      drawMetricBox(ctx, pal, padX + halfL + smGap, 392 + smH + smGap, halfL, smH, 'ANTREAN MEMPOOL', state.mempoolCount !== null ? `${state.mempoolCount.toLocaleString('id-ID')} tx` : '—', state.mempoolVsizeMb !== null ? `${state.mempoolVsizeMb.toFixed(1)} vMB` : 'Unconfirmed');
+
+      // Bottom right: Fee mini bar chart
+      const feeH = smH * 2 + smGap;
+      ctx.fillStyle = pal.card; ctx.strokeStyle = pal.border; ctx.lineWidth = 1.2;
+      roundRectPath(ctx, rX, 392, rightW, feeH, 5);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = pal.muted; ctx.font = `700 12px ${mono}`;
+      ctx.fillText('TARIF MEMPOOL LIVE (sat/vB)', rX + 18, 408);
+      if (state.fees) {
+        const items = [
+          { lbl: 'Min', v: state.fees.minimumFee },
+          { lbl: 'Eko', v: state.fees.economyFee },
+          { lbl: '1 Jam', v: state.fees.hourFee },
+          { lbl: '30 mnt', v: state.fees.halfHourFee },
+          { lbl: 'Cepat', v: state.fees.fastestFee }
+        ];
+        const maxV = Math.max(...items.map(i => Number(i.v) || 0), 1);
+        const bw = (rightW - 36 - 40) / 5;
+        const baseY = 532, maxBarH = 74;
+        items.forEach((it, idx) => {
+          const bx = rX + 18 + idx * (bw + 10);
+          const bh = Math.max(8, ((Number(it.v) || 0) / maxV) * maxBarH);
+          ctx.fillStyle = idx === 4 ? pal.accent : (idx === 3 ? (pal.isLight ? '#b46204' : '#c97b1e') : (pal.isLight ? '#b8b0a2' : '#4a4640'));
+          roundRectPath(ctx, bx, baseY - bh, bw, bh, 3);
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pal.text; ctx.font = `800 13px ${mono}`;
+          ctx.fillText(String(it.v), bx + bw / 2, baseY - bh - 18);
+          ctx.fillStyle = pal.muted; ctx.font = `700 11px ${mono}`;
+          ctx.fillText(it.lbl, bx + bw / 2, baseY + 10);
+        });
+      } else {
+        ctx.fillStyle = pal.sub; ctx.font = `700 16px ${mono}`;
+        ctx.fillText('Menunggu tarif mempool...', rX + 18, 476);
+      }
+    }
+
+    /* ---------- 4. MOSCOW TIME & PARITAS ---------- */
+    else {
+      drawCardFrame(ctx, W, H, pal, 'MOSCOW TIME & PARITAS EMAS  •  STANDAR BITCOIN', statusTag);
+
+      const padX = 64, gap = 20, halfW = (W - padX * 2 - gap) / 2;
+
+      // Two huge Moscow Time hero cards
+      ctx.fillStyle = pal.card; ctx.strokeStyle = pal.accent; ctx.lineWidth = 2;
+      roundRectPath(ctx, padX, 162, halfW, 178, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = pal.muted; ctx.font = `700 14px ${mono}`;
+      ctx.fillText('MOSCOW TIME ($1 USD)', padX + 24, 186);
+      ctx.fillStyle = pal.accent; ctx.font = `900 58px ${mono}`;
+      ctx.fillText(mtwUsd !== null ? `${mtwUsd.toLocaleString('en-US')}` : '—', padX + 24, 218);
+      ctx.fillStyle = pal.sub; ctx.font = `700 17px ${mono}`;
+      ctx.fillText('satoshis per $1 USD', padX + 24, 294);
+
+      ctx.fillStyle = pal.card; ctx.strokeStyle = pal.accent; ctx.lineWidth = 2;
+      roundRectPath(ctx, padX + halfW + gap, 162, halfW, 178, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.muted; ctx.font = `700 14px ${mono}`;
+      ctx.fillText('MOSCOW TIME (Rp10.000)', padX + halfW + gap + 24, 186);
+      ctx.fillStyle = pal.accent; ctx.font = `900 58px ${mono}`;
+      ctx.fillText(mtwIdr !== null ? `${mtwIdr.toLocaleString('id-ID')}` : '—', padX + halfW + gap + 24, 218);
+      ctx.fillStyle = pal.sub; ctx.font = `700 17px ${mono}`;
+      ctx.fillText('satoshis per Rp10.000', padX + halfW + gap + 24, 294);
+
+      // Gold parity math (using user's current inputs)
+      const gT = Math.max(1, parseFloat($('goldCapT').value) || 18);
+      const gPct = Math.max(1, parseFloat($('goldPct').value) || 50);
+      const gUsd = gT * 1e12;
+      const shareNow = (state.mcapUsd && gUsd > 0) ? (state.mcapUsd / gUsd) * 100 : null;
+      const tUsd = (state.circulating && state.circulating > 0) ? (gUsd * (gPct / 100)) / state.circulating : null;
+      const mult = (tUsd && state.priceUsd) ? tUsd / state.priceUsd : null;
+
+      // Bottom 4 boxes
+      const bGap = 16, cw2 = (W - padX * 2 - bGap) / 2;
+      const daysOld = Math.max(0, Math.floor((Date.now() - GENESIS_MS) / 86400000));
+      const yrs = Math.floor(daysOld / 365.2425), remD = Math.floor(daysOld - yrs * 365.2425);
+      const remSup = state.circulating !== null ? Math.max(0, MAX_SUPPLY - state.circulating) : null;
+
+      drawMetricBox(ctx, pal, padX, 362, cw2, 98, 'HARGA SPOT BTC', price !== null ? fmtMoney(price, prefs.currency) : '—', `Setara: ${alt !== null ? fmtMoney(alt, isIdr ? 'usd' : 'idr') : '—'}`);
+      drawMetricBox(ctx, pal, padX + cw2 + bGap, 362, cw2, 98, 'UMUR JARINGAN BITCOIN', `${yrs} Thn ${remD} Hari`, 'Sejak Genesis Block • 03 Jan 2009');
+      drawMetricBox(ctx, pal, padX, 476, cw2, 98, `PARITAS EMAS (ASUMSI $${gT}T)`, shareNow !== null ? `${shareNow.toFixed(1)}% dari Emas` : '—', tUsd !== null ? `Target ${gPct}%: ${fmtMoney(tUsd, 'usd')}${mult ? ` (${mult.toFixed(2)}×)` : ''}` : 'Menunggu data MCap & suplai');
+      drawMetricBox(ctx, pal, padX + cw2 + bGap, 476, cw2, 98, 'SUPLAI TERSISA DITAMBANG', remSup !== null ? `${Math.round(remSup).toLocaleString('id-ID')} BTC` : '—', 'Batas mutlak: 21.000.000 BTC');
+    }
 
     return cv.toDataURL('image/png');
   }
@@ -2828,18 +3116,30 @@
     a.remove();
   }
 
-  function openXCardModal(autoDownload = false) {
+  function syncCardTypeTabs() {
+    document.querySelectorAll('#cardTypeTabs button[data-ctype]').forEach(btn => {
+      const active = btn.dataset.ctype === activeCardType;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function openXCardModal(autoDownload = false, type = activeCardType) {
+    if (CARD_META[type]) activeCardType = type;
+    syncCardTypeTabs();
+    const meta = CARD_META[activeCardType];
     try {
-      const dataUrl = renderShareCardCanvas();
+      const dataUrl = renderShareCardCanvas(activeCardType);
       lastCardDataUrl = dataUrl;
-      lastCardFilename = `masferdbtc_card_${prefs.theme}_${new Date().toISOString().slice(0, 10)}.png`;
+      lastCardFilename = `masferdbtc_${meta.file}_${prefs.theme}_${new Date().toISOString().slice(0, 10)}.png`;
       $('xCardPreviewImg').src = dataUrl;
-      $('xCardMeta').textContent = `1200×675 px (16:9 PNG) • Tema: ${prefs.theme === 'light' ? 'Terang (Parchment)' : 'Gelap (Obsidian)'}`;
+      $('xCardSub').textContent = `${meta.label} — ${meta.subtitle}`;
+      $('xCardMeta').textContent = `1200×675 px (16:9 PNG) • ${meta.label} • Tema: ${prefs.theme === 'light' ? 'Terang (Parchment)' : 'Gelap (Obsidian)'}`;
       $('cardModal').classList.add('open');
       $('cardModal').setAttribute('aria-hidden', 'false');
       if (autoDownload) {
         downloadDataUrl(dataUrl, lastCardFilename);
-        showToast('Kartu X Diunduh', 'Snapshot PNG 1200×675 siap dibagikan ke X.');
+        showToast('PNG Diunduh', `Kartu "${meta.label}" (1200×675) siap dibagikan.`);
       }
     } catch (_) {
       showToast('Gagal Render', 'Browser tidak mendukung ekspor gambar kanvas.');
@@ -2946,16 +3246,40 @@
   $('mdFull').addEventListener('click', () => { mdMode = 'full'; $('mdFull').classList.add('active'); $('mdShort').classList.remove('active'); renderModal(); });
   $('mdCopyTitle').addEventListener('click', doCopyTitle);
   $('mdCopyBody').addEventListener('click', () => copyText(buildSummary(mdMode), `Ringkasan (${mdMode}) disalin.`));
-  $('mdDlPng').addEventListener('click', () => openXCardModal(true));
+  $('mdDlPng').addEventListener('click', () => { closeAllModals(); openXCardModal(false, 'overview'); });
 
-  // X Share Card Button & Modal
-  $('btnShareCardX').addEventListener('click', () => openXCardModal(true));
+  // X Share Card Studio (4 Page Summary PNGs)
+  $('btnShareCardX').addEventListener('click', () => openXCardModal(false, 'overview'));
   $('btnCloseCardModal').addEventListener('click', closeAllModals);
   $('cardModal').addEventListener('click', (e) => { if (e.target === $('cardModal')) closeAllModals(); });
-  $('btnRegenCard').addEventListener('click', () => openXCardModal(false));
+  $('cardTypeTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-ctype]');
+    if (!b) return;
+    openXCardModal(false, b.dataset.ctype);
+  });
+  document.querySelectorAll('[data-open-card]').forEach(btn => {
+    btn.addEventListener('click', () => openXCardModal(false, btn.dataset.openCard));
+  });
+  $('btnRegenCard').addEventListener('click', () => openXCardModal(false, activeCardType));
   $('btnDownloadCardPng').addEventListener('click', () => {
-    if (!lastCardDataUrl) openXCardModal(true);
-    else { downloadDataUrl(lastCardDataUrl, lastCardFilename || 'masferdbtc_card.png'); showToast('Diunduh', 'Kartu X PNG berhasil diunduh.'); }
+    if (!lastCardDataUrl) openXCardModal(true, activeCardType);
+    else {
+      downloadDataUrl(lastCardDataUrl, lastCardFilename || 'masferdbtc_card.png');
+      showToast('PNG Diunduh', `Kartu "${CARD_META[activeCardType].label}" berhasil diunduh.`);
+    }
+  });
+  $('btnDownloadAllCards').addEventListener('click', () => {
+    const types = ['overview', 'market', 'onchain', 'moscow'];
+    const stamp = new Date().toISOString().slice(0, 10);
+    types.forEach((t, idx) => {
+      setTimeout(() => {
+        try {
+          const url = renderShareCardCanvas(t);
+          downloadDataUrl(url, `masferdbtc_${CARD_META[t].file}_${prefs.theme}_${stamp}.png`);
+        } catch (_) {}
+      }, idx * 280);
+    });
+    showToast('Mengunduh 4 PNG', 'Ringkasan Utama, Pasar, On-Chain, dan Moscow Time.');
   });
 
   // Back to Top button
