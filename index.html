@@ -3,51 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MasferdBTC MarketCap — Rumah Bitcoin</title>
-<meta name="description" content="Rumah Bitcoin single-page real-time tanpa data buatan: harga BTC USD/IDR, Moscow Time, Market Cap, Dominance, Order Book, Mempool, Halving, Kartu X 16:9, dan Jurnal DCA.">
-<meta name="theme-color" content="#070707">
+<title>MasferdBTC HUB — Bitcoin</title>
+<meta name="description" content="MasferdBTC HUB — Bitcoin single-page real-time tanpa data buatan: harga BTC USD/IDR, Moscow Time, Market Cap, Dominance, Order Book, Mempool, Halving, Kartu X 16:9, dan Jurnal DCA.">
+<meta name="theme-color" content="#020508">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707' stroke='%23f7931a' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' font-weight='bold' text-anchor='middle' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MasFerdBTC">
+<meta property="og:title" content="MasferdBTC HUB — Bitcoin">
+<meta property="og:description" content="Dasbor pasar & on-chain Bitcoin real-time dengan antarmuka hologram Matrix Rain MasFerdBTC.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MasferdBTC HUB — Bitcoin">
+<meta name="twitter:description" content="Harga BTC USD/IDR, Moscow Time, Order Book, Mempool, Halving, dan Jurnal DCA.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16' fill='%23020508' stroke='%2300ffaa' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='34' font-weight='800' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #070707;
-    --bg-elevated: #0e0e0e;
-    --bg-subtle: #151515;
-    --bg-card-hover: #131313;
-    --border: rgba(247, 147, 26, 0.24);
-    --border-strong: rgba(247, 147, 26, 0.68);
-    --text: #ece8e1;
-    --text-secondary: #b0a99e;
-    --text-muted: #7a746c;
+    --bg: #020508;
+    --bg-elevated: rgba(3, 9, 13, 0.72);
+    --bg-strong: rgba(3, 8, 12, 0.88);
+    --bg-subtle: rgba(5, 14, 19, 0.68);
+    --bg-card-hover: rgba(6, 19, 25, 0.84);
+
+    --g: #00ffaa;
+    --g-rgb: 0, 255, 170;
+    --g-head: #e6fff6;
+    --c: #38f6ff;
+    --c-rgb: 56, 246, 255;
+    --o: #f7931a;
+    --o-rgb: 247, 147, 26;
+
+    --border: rgba(0, 255, 170, 0.24);
+    --border-strong: rgba(0, 255, 170, 0.65);
+    --border-o: rgba(247, 147, 26, 0.50);
+
+    --text: #f3fbff;
+    --text-secondary: #b6d0d6;
+    --text-muted: #6b8a92;
+
     --accent: #f7931a;
-    --accent-2: #d97706;
-    --accent-soft: rgba(247, 147, 26, 0.12);
-    --green: #7bc47f;
-    --green-soft: rgba(123, 196, 127, 0.13);
-    --red: #e57a7a;
-    --red-soft: rgba(229, 122, 122, 0.13);
-    --warn: #eab308;
-    --warn-soft: rgba(234, 179, 8, 0.14);
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --focus-ring: 0 0 0 2px rgba(247, 147, 26, 0.48);
+    --accent-2: #00ffaa;
+    --accent-soft: rgba(247, 147, 26, 0.13);
+    --g-soft: rgba(0, 255, 170, 0.11);
+
+    --green: #00ffaa;
+    --green-soft: rgba(0, 255, 170, 0.13);
+    --red: #ff6b7a;
+    --red-soft: rgba(255, 107, 122, 0.14);
+    --warn: #ffd166;
+    --warn-soft: rgba(255, 209, 102, 0.14);
+
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(0, 255, 170, 0.08);
+    --glow-g: 0 0 18px rgba(0, 255, 170, 0.24);
+    --glow-o: 0 0 18px rgba(247, 147, 26, 0.26);
+
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --focus-ring: 0 0 0 2px rgba(0, 255, 170, 0.55);
+
+    --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    --cut-sm: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   }
 
   /* Light Mode: 2009 Bitcoin Whitepaper Parchment */
   html[data-theme="light"] {
     --bg: #f5f1e8;
     --bg-elevated: #fefcf8;
+    --bg-strong: #fefcf8;
     --bg-subtle: #ece7dc;
     --bg-card-hover: #ffffff;
     --border: rgba(20, 20, 20, 0.17);
     --border-strong: rgba(202, 108, 4, 0.65);
+    --border-o: rgba(202, 108, 4, 0.45);
     --text: #161513;
     --text-secondary: #4c4740;
     --text-muted: #6f695f;
     --accent: #c96f04;
     --accent-2: #a35703;
     --accent-soft: rgba(201, 111, 4, 0.10);
+    --g: #236837;
+    --g-rgb: 35, 104, 55;
+    --g-soft: rgba(35, 104, 55, 0.10);
     --green: #236837;
     --green-soft: rgba(35, 104, 55, 0.11);
     --red: #a22727;
@@ -55,50 +91,90 @@
     --warn: #9a6700;
     --warn-soft: rgba(154, 103, 0, 0.11);
     --shadow: 0 6px 20px rgba(20, 20, 20, 0.07);
+    --glow-g: none;
+    --glow-o: none;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: var(--bg); }
 
-  html, body {
-    min-height: 100%;
+  body {
+    min-height: 100svh;
     background-color: var(--bg);
-    background-image:
-      linear-gradient(rgba(247, 147, 26, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(247, 147, 26, 0.025) 1px, transparent 1px);
-    background-size: 40px 40px;
     color: var(--text);
     font-family: var(--mono);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    position: relative;
+  }
+  html[data-theme="light"] body {
+    background-image:
+      linear-gradient(rgba(201, 111, 4, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 111, 4, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 40;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.007) 0px,
-      rgba(255, 255, 255, 0.007) 1px,
-      transparent 1px,
-      transparent 4px
-    );
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  ::selection { background: rgba(0, 255, 170, 0.9); color: #02100a; }
+  html[data-theme="light"] ::selection { background: rgba(201, 111, 4, 0.85); color: #fefcf8; }
+
+  /* ==================== HOLOGRAPHIC MATRIX RAIN LAYERS ==================== */
+  #matrixCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    opacity: 1; transition: opacity 0.28s ease;
   }
-  html[data-theme="light"] body::after { opacity: 0.1; }
+  body.fx-off #matrixCanvas,
+  html[data-theme="light"] #matrixCanvas { opacity: 0; }
+
+  .holo-atmos {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      radial-gradient(ellipse 78% 58% at 50% 42%, transparent 18%, rgba(2, 5, 8, 0.68) 100%),
+      linear-gradient(180deg, rgba(0, 255, 170, 0.045) 0%, transparent 24%, transparent 76%, rgba(247, 147, 26, 0.045) 100%);
+    transition: opacity 0.28s ease;
+  }
+  .scanlines {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.075;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 255, 170, 0.34) 3px, transparent 4px);
+    transition: opacity 0.28s ease;
+  }
+  .beam {
+    position: fixed; left: 0; right: 0; top: -20vh; height: 18vh;
+    pointer-events: none; z-index: 2;
+    background: linear-gradient(180deg, transparent, rgba(0, 255, 170, 0.065), transparent);
+    transform: translateY(0);
+    animation: beamSweep 9s linear infinite;
+    will-change: transform;
+  }
+  @keyframes beamSweep {
+    from { transform: translateY(-20vh); }
+    to { transform: translateY(140vh); }
+  }
+  body.fx-off .scanlines,
+  body.fx-off .beam,
+  html[data-theme="light"] .holo-atmos,
+  html[data-theme="light"] .scanlines,
+  html[data-theme="light"] .beam { opacity: 0; animation-play-state: paused; }
+
+  /* Keep all foreground chrome above Matrix Rain */
+  .ticker-bar, .header-wrap, .container, .back-top, .toasts, .modal-bg { position: relative; z-index: 3; }
+  .header-wrap { z-index: 50; }
+  .back-top { position: fixed; z-index: 85; }
+  .toasts { position: fixed; z-index: 90; }
+  .modal-bg { position: fixed; z-index: 95; }
 
   :focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 1px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--g), var(--o)); border-radius: 1px; }
+  html[data-theme="light"] ::-webkit-scrollbar-thumb { background: var(--accent); }
   ::-webkit-scrollbar-track { background: transparent; }
 
-  /* Ticker Bar */
+  /* ==================== TICKER BAR ==================== */
   .ticker-bar {
-    background: #040404;
-    border-bottom: 1px solid var(--border);
+    background: rgba(2, 6, 10, 0.88);
+    border-bottom: 1px solid rgba(0, 255, 170, 0.22);
     padding: 7px 14px;
     font-size: 11px;
     font-weight: 700;
@@ -108,19 +184,24 @@
     scrollbar-width: none;
   }
   .ticker-bar::-webkit-scrollbar { display: none; }
-  html[data-theme="light"] .ticker-bar { background: #e8e2d5; }
+  html[data-theme="light"] .ticker-bar { background: #e8e2d5; border-bottom-color: var(--border); }
   .ticker-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
   .tk-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-  .tk-item strong { color: var(--accent); letter-spacing: 0.04em; font-size: 10px; }
+  .tk-item strong { color: var(--g); letter-spacing: 0.05em; font-size: 10px; }
+  html[data-theme="light"] .tk-item strong { color: var(--accent); }
   .tk-up { color: var(--green); }
   .tk-dn { color: var(--red); }
 
-  /* Header */
+  /* ==================== STICKY HUD HEADER ==================== */
   .header-wrap {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--bg);
+    position: sticky; top: 0;
+    background: rgba(2, 7, 11, 0.84);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(0, 255, 170, 0.16);
+  }
+  html[data-theme="light"] .header-wrap {
+    background: rgba(245, 241, 232, 0.94);
+    box-shadow: 0 4px 16px rgba(20, 20, 20, 0.06);
   }
   .header {
     max-width: 1440px; margin: 0 auto;
@@ -130,22 +211,30 @@
   }
   .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
   .logo-mark {
-    width: 40px; height: 40px; border-radius: 3px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #070707;
+    width: 40px; height: 40px;
+    clip-path: var(--cut-sm);
+    border: 1px solid var(--g);
+    background: linear-gradient(135deg, rgba(0, 255, 170, 0.16), rgba(247, 147, 26, 0.16));
+    color: var(--o);
     display: flex; align-items: center; justify-content: center;
     font-size: 22px; font-weight: 900; flex-shrink: 0;
+    text-shadow: 0 0 14px rgba(247, 147, 26, 0.55);
+    box-shadow: var(--glow-g);
   }
-  html[data-theme="light"] .logo-mark { color: #fefcf8; }
+  html[data-theme="light"] .logo-mark {
+    background: var(--accent); border-color: var(--accent); color: #fefcf8; text-shadow: none; box-shadow: none;
+  }
   .brand-title {
-    font-size: clamp(14.5px, 2vw, 16.5px); font-weight: 800; letter-spacing: 0.02em;
+    font-size: clamp(14.5px, 2vw, 16.5px); font-weight: 800; letter-spacing: 0.03em;
     color: var(--text); display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    font-family: var(--sans);
   }
   .pro-badge {
-    font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em;
-    padding: 2px 7px; border-radius: 2px;
-    background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
+    font-family: var(--mono);
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em;
+    padding: 2px 8px;
+    clip-path: var(--cut-sm);
+    background: var(--accent-soft); border: 1px solid var(--o); color: var(--o);
   }
   .brand-sub {
     font-size: 10.5px; color: var(--text-muted); margin-top: 3px;
@@ -153,39 +242,54 @@
   }
   .status-pill {
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: 700;
+    padding: 2px 9px; clip-path: var(--cut-sm); font-size: 10px; font-weight: 700;
     background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
     white-space: nowrap;
   }
   .status-pill.ok { border-color: var(--green); color: var(--green); background: var(--green-soft); }
   .status-pill.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
   .status-pill.err { border-color: var(--red); color: var(--red); background: var(--red-soft); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blinkSlow 2s ease-in-out infinite; flex-shrink: 0; }
-  .status-pill.ok .dot { background: var(--green); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--g); animation: blinkSlow 2s ease-in-out infinite; flex-shrink: 0; }
+  .status-pill.ok .dot { background: var(--green); box-shadow: 0 0 8px rgba(0, 255, 170, 0.8); }
   .status-pill.warn .dot { background: var(--warn); }
   .status-pill.err .dot { background: var(--red); animation: none; }
   @keyframes blinkSlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
   .hdr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .btn {
-    padding: 6px 11px; border-radius: 2px;
+    padding: 6px 12px;
+    clip-path: var(--cut-sm);
     border: 1px solid var(--border);
-    background: var(--bg-subtle);
+    background: rgba(5, 14, 19, 0.78);
     color: var(--text);
     font-family: var(--mono); font-size: 11px; font-weight: 700;
-    cursor: pointer; transition: all 0.13s ease;
+    cursor: pointer; transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease, transform 0.1s ease;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     text-decoration: none; white-space: nowrap;
   }
-  .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .btn.active { background: var(--accent); border-color: var(--accent); color: #070707; }
-  html[data-theme="light"] .btn.active { color: #fefcf8; }
-  .btn.gold { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .btn:active { transform: scale(0.97); }
+  html[data-theme="light"] .btn { background: var(--bg-subtle); }
+  .btn.active {
+    background: linear-gradient(135deg, rgba(0, 255, 170, 0.92), rgba(56, 246, 255, 0.88));
+    border-color: var(--g);
+    color: #02100a;
+    box-shadow: var(--glow-g);
+  }
+  html[data-theme="light"] .btn.active { background: var(--accent); border-color: var(--accent); color: #fefcf8; box-shadow: none; }
+  .btn.gold { border-color: var(--o); color: var(--o); background: var(--accent-soft); }
+  .btn.fx-on { border-color: var(--g); color: var(--g); background: var(--g-soft); }
+  .btn:active { transform: scale(0.96); }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn.sm { padding: 5px 9px; font-size: 10.5px; }
+  .btn.sm { padding: 5px 10px; font-size: 10.5px; }
 
-  /* Nav Bar */
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { border-color: var(--g); color: var(--g); background: var(--g-soft); }
+    .btn.gold:hover { border-color: var(--o); color: #fff; background: rgba(247, 147, 26, 0.24); }
+    .btn.active:hover { color: #02100a; filter: brightness(1.08); }
+    html[data-theme="light"] .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    html[data-theme="light"] .btn.active:hover { color: #fefcf8; }
+  }
+
+  /* ==================== NAV BAR ==================== */
   .nav-bar {
     max-width: 1440px; margin: 0 auto; padding: 0 16px 10px;
     display: flex; align-items: center; gap: 6px;
@@ -193,15 +297,56 @@
   }
   .nav-bar::-webkit-scrollbar { display: none; }
   .nav-tab {
-    padding: 6px 12px; border-radius: 2px;
+    padding: 6px 14px;
+    clip-path: var(--cut-sm);
     border: 1px solid var(--border);
-    background: transparent; color: var(--text-secondary);
+    background: rgba(3, 10, 14, 0.55);
+    color: var(--text-secondary);
     font-family: var(--mono); font-size: 11px; font-weight: 700;
-    cursor: pointer; transition: all 0.13s ease; white-space: nowrap; flex-shrink: 0;
+    letter-spacing: 0.03em;
+    cursor: pointer; transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    white-space: nowrap; flex-shrink: 0;
   }
-  .nav-tab:hover { border-color: var(--accent); color: var(--accent); }
-  .nav-tab.active { background: var(--accent); border-color: var(--accent); color: #070707; }
-  html[data-theme="light"] .nav-tab.active { color: #fefcf8; }
+  html[data-theme="light"] .nav-tab { background: transparent; }
+  .nav-tab:active { transform: scale(0.97); }
+  .eco-sep { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; margin: 0 4px; opacity: 0.7; }
+  .eco-link {
+    padding: 5px 10px;
+    clip-path: var(--cut-sm);
+    border: 1px solid rgba(var(--g-rgb), 0.2);
+    background: rgba(3, 10, 14, 0.35);
+    color: var(--text-muted);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.04em; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
+    transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+  }
+  html[data-theme="light"] .eco-link { background: transparent; border-color: var(--border); }
+  @media (hover: hover) and (pointer: fine) {
+    .eco-link:hover { border-color: var(--g); color: var(--g); background: var(--g-soft); }
+    html[data-theme="light"] .eco-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  }
+  .eco-link:active { border-color: var(--g); color: var(--g); }
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--o), #ffb04a);
+    border-color: var(--o);
+    color: #090602;
+    box-shadow: var(--glow-o);
+  }
+  html[data-theme="light"] .nav-tab.active { background: var(--accent); border-color: var(--accent); color: #fefcf8; box-shadow: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-tab:hover { border-color: var(--g); color: var(--g); background: var(--g-soft); }
+    .nav-tab.active:hover { color: #090602; filter: brightness(1.06); }
+    html[data-theme="light"] .nav-tab:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    html[data-theme="light"] .nav-tab.active:hover { color: #fefcf8; }
+  }
+
+  @media (hover: none) {
+    .btn:active { border-color: var(--g); background: var(--g-soft); color: var(--g); }
+    .nav-tab:active { border-color: var(--g); background: var(--g-soft); color: var(--g); }
+    .card:active { border-color: var(--border-strong); }
+  }
 
   /* Stale Data Banner */
   .stale-banner {
@@ -212,7 +357,7 @@
     background: var(--warn-soft);
     border: 1px solid var(--warn);
     border-left: 4px solid var(--warn);
-    border-radius: 2px;
+    clip-path: var(--cut-sm);
     font-size: 11.5px;
     color: var(--text);
     align-items: center;
@@ -225,54 +370,75 @@
   /* Container */
   .container { max-width: 1440px; margin: 0 auto; padding: 16px 16px 56px; }
 
-  /* Hero Stage */
+  /* ==================== HERO HOLOGRAM STAGE ==================== */
   .hero-stage {
     position: relative;
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
     margin-bottom: 16px;
-    background: var(--bg-elevated);
+    background: var(--bg-strong);
     border: 1px solid var(--border);
-    border-radius: 3px;
+    clip-path: var(--cut);
     overflow: hidden;
     box-shadow: var(--shadow);
   }
   .hero-stage::before {
-    content: ""; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px;
-    border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); pointer-events: none; z-index: 3;
+    content: ""; position: absolute; top: 0; left: 0; width: 22px; height: 22px;
+    border-top: 2px solid var(--g); border-left: 2px solid var(--g); pointer-events: none; z-index: 3;
   }
   .hero-stage::after {
-    content: ""; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px;
-    border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); pointer-events: none; z-index: 3;
+    content: ""; position: absolute; bottom: 0; right: 0; width: 22px; height: 22px;
+    border-bottom: 2px solid var(--o); border-right: 2px solid var(--o); pointer-events: none; z-index: 3;
   }
-  .hero-copy { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
-  .hero-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.13em; color: var(--accent); text-transform: uppercase; }
+  .hero-copy { padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 0; }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.14em;
+    color: var(--g); text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(0, 255, 170, 0.35);
+  }
+  html[data-theme="light"] .hero-eyebrow { color: var(--accent); text-shadow: none; }
   .hero-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .hero-price { font-size: clamp(27px, 4vw, 44px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
-  .hero-chg-badge { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary); }
+  .hero-price {
+    font-size: clamp(28px, 4.2vw, 46px); font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em; color: var(--text); font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 24px rgba(0, 255, 170, 0.18);
+  }
+  html[data-theme="light"] .hero-price { text-shadow: none; }
+  .hero-chg-badge {
+    font-size: 12px; font-weight: 800; padding: 3px 10px;
+    clip-path: var(--cut-sm); border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text-secondary);
+  }
   .hero-chg-badge.up { color: var(--green); border-color: var(--green); background: var(--green-soft); }
   .hero-chg-badge.dn { color: var(--red); border-color: var(--red); background: var(--red-soft); }
-  .hero-subline { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 5px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .hero-subline { font-size: 12px; color: var(--text-secondary); line-height: 1.55; margin-top: 5px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
   .hero-meta-grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px;
-    padding-top: 13px; border-top: 1px dashed var(--border);
+    padding-top: 14px; border-top: 1px dashed var(--border);
   }
   .hm-item .k { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .hm-item .v { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .hm-item .s { font-size: 10px; color: var(--accent); margin-top: 2px; }
+  .hm-item .s { font-size: 10px; color: var(--g); margin-top: 2px; }
+  html[data-theme="light"] .hm-item .s { color: var(--accent); }
   .hero-canvas-wrap {
-    position: relative; min-height: 210px;
-    background: #040404; border-left: 1px solid var(--border);
+    position: relative; min-height: 215px;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 170, 0.09) 0%, rgba(2, 6, 10, 0.85) 75%);
+    border-left: 1px solid var(--border);
   }
   html[data-theme="light"] .hero-canvas-wrap { background: #ebe5d9; }
-  #orbitalCanvas { display: block; width: 100%; height: 100%; min-height: 210px; }
-  .orbital-tag { position: absolute; bottom: 8px; right: 11px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); opacity: 0.9; pointer-events: none; }
+  #orbitalCanvas { display: block; width: 100%; height: 100%; min-height: 215px; }
+  .orbital-tag {
+    position: absolute; bottom: 10px; right: 14px;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--g); opacity: 0.9; pointer-events: none;
+  }
+  html[data-theme="light"] .orbital-tag { color: var(--accent); }
 
   @media (max-width: 960px) {
     .hero-stage { grid-template-columns: 1fr; }
-    .hero-canvas-wrap { border-left: none; border-top: 1px solid var(--border); min-height: 155px; }
-    #orbitalCanvas { min-height: 155px; }
+    .hero-canvas-wrap { border-left: none; border-top: 1px solid var(--border); min-height: 160px; }
+    #orbitalCanvas { min-height: 160px; }
   }
   @media (max-width: 600px) {
     .hero-copy { padding: 16px; }
@@ -280,45 +446,57 @@
     .btn, .nav-tab { min-height: 36px; }
   }
 
-  /* KPI Strip */
+  /* ==================== KPI STRIP ==================== */
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi {
     position: relative; background: var(--bg-elevated);
-    border: 1px solid var(--border); border-radius: 3px;
+    border: 1px solid var(--border); clip-path: var(--cut-sm);
     padding: 14px 16px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 5px;
+    transition: border-color 0.16s ease, background 0.16s ease;
   }
-  .kpi::before { content: ""; position: absolute; top: -1px; left: -1px; width: 9px; height: 9px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
-  .kpi::after { content: ""; position: absolute; bottom: -1px; right: -1px; width: 9px; height: 9px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-top: 2px solid var(--g); border-left: 2px solid var(--g); pointer-events: none; }
+  .kpi::after { content: ""; position: absolute; bottom: 0; right: 0; width: 11px; height: 11px; border-bottom: 2px solid var(--o); border-right: 2px solid var(--o); pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .kpi:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+  }
   .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .kpi-tag { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); white-space: nowrap; }
+  .kpi-tag { font-size: 9.5px; font-weight: 700; padding: 2px 7px; clip-path: var(--cut-sm); background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); white-space: nowrap; }
   .kpi-tag.up { color: var(--green); border-color: var(--green); background: var(--green-soft); }
   .kpi-tag.dn { color: var(--red); border-color: var(--red); background: var(--red-soft); }
   .kpi-val { font-size: clamp(19px, 2vw, 23px); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
   .kpi-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
 
-  /* Grid & Cards */
+  /* ==================== GRID & HOLOGRAM CARDS ==================== */
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
   .card {
     position: relative; background: var(--bg-elevated);
-    border: 1px solid var(--border); border-radius: 3px;
-    padding: 18px; box-shadow: var(--shadow);
+    border: 1px solid var(--border); clip-path: var(--cut);
+    padding: 18px 20px; box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    transition: border-color 0.16s ease, background 0.16s ease;
   }
-  .card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+  }
   .card.hidden { display: none; }
   .span-12 { grid-column: span 12; }
   .span-8 { grid-column: span 8; }
   .span-6 { grid-column: span 6; }
   .span-4 { grid-column: span 4; }
   @media (max-width: 1080px) { .span-8, .span-4, .span-6 { grid-column: span 12; } }
-  @media (max-width: 520px) { .card { padding: 14px; } }
+  @media (max-width: 520px) { .card { padding: 14px 15px; } }
 
   .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--border); }
-  .card-title { font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--text); }
-  .card-title::before { content: "$ "; color: var(--accent); }
+  .card-title { font-size: 13.5px; font-weight: 800; letter-spacing: 0.025em; color: var(--text); font-family: var(--sans); }
+  .card-title::before { content: "◈ "; color: var(--g); font-family: var(--mono); }
+  html[data-theme="light"] .card-title::before { content: "$ "; color: var(--accent); }
   .card-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
-  .pill-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 2px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+  .pill-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 9px; clip-path: var(--cut-sm);
+    background: var(--g-soft); color: var(--g); border: 1px solid rgba(0, 255, 170, 0.38); white-space: nowrap;
+  }
+  html[data-theme="light"] .pill-badge { background: var(--accent-soft); color: var(--accent); border-color: var(--border); }
   .pill-badge.ok { background: var(--green-soft); color: var(--green); border-color: var(--green); }
   .pill-badge.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
   .pill-badge.err { background: var(--red-soft); color: var(--red); border-color: var(--red); }
@@ -328,90 +506,100 @@
   .chart-state {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 10px; text-align: center;
-    background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; padding: 14px; z-index: 3;
+    background: var(--bg-strong); color: var(--text-secondary); font-size: 12px; padding: 14px; z-index: 3;
   }
   .chart-state.hidden { display: none; }
-  .spinner { width: 22px; height: 22px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+  .spinner { width: 22px; height: 22px; border: 2px solid var(--border); border-top-color: var(--g); border-radius: 50%; animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .note {
     font-size: 11.5px; color: var(--text-secondary); line-height: 1.55;
-    padding: 9px 12px; border-radius: 2px;
-    background: var(--bg-subtle); border-left: 3px solid var(--accent);
+    padding: 9px 12px;
+    background: var(--bg-subtle); border-left: 3px solid var(--g);
   }
+  html[data-theme="light"] .note { border-left-color: var(--accent); }
   .note strong { color: var(--text); }
 
   /* Metrics Row */
   .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 9px; }
-  .m-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 2px; padding: 11px 12px; min-width: 0; }
+  .m-box { background: var(--bg-subtle); border: 1px solid var(--border); clip-path: var(--cut-sm); padding: 11px 12px; min-width: 0; }
   .m-box .k { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
   .m-box .v { font-size: 15px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .m-box .s { font-size: 10px; font-weight: 700; margin-top: 2px; color: var(--text-muted); }
 
   /* Progress Bars */
-  .prog-item { display: flex; flex-direction: column; gap: 6px; padding: 11px 12px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .prog-item { display: flex; flex-direction: column; gap: 6px; padding: 11px 12px; background: var(--bg-subtle); border: 1px solid var(--border); clip-path: var(--cut-sm); }
   .prog-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
-  .prog-track { height: 8px; border-radius: 1px; background: var(--border); overflow: hidden; }
-  .prog-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+  .prog-track { height: 8px; background: rgba(0, 255, 170, 0.14); overflow: hidden; }
+  html[data-theme="light"] .prog-track { background: var(--border); }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--g), var(--o)); transition: width 0.4s ease; }
+  html[data-theme="light"] .prog-fill { background: var(--accent); }
 
   /* Halving Eras */
   .epoch-eras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   @media (max-width: 720px) { .epoch-eras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .epoch-era { border: 1px solid var(--border); background: var(--bg-subtle); padding: 8px 6px; text-align: center; font-size: 11px; border-radius: 2px; }
+  .epoch-era { border: 1px solid var(--border); background: var(--bg-subtle); padding: 8px 6px; text-align: center; font-size: 11px; clip-path: var(--cut-sm); }
   .epoch-era .er-yr { color: var(--text-muted); font-size: 10px; }
   .epoch-era .er-rw { color: var(--text); font-weight: 700; margin-top: 2px; }
-  .epoch-era.is-past { opacity: 0.62; }
-  .epoch-era.is-active { border-color: var(--accent); background: var(--accent-soft); }
-  .epoch-era.is-active .er-rw { color: var(--accent); }
+  .epoch-era.is-past { opacity: 0.56; }
+  .epoch-era.is-active { border-color: var(--o); background: var(--accent-soft); box-shadow: var(--glow-o); }
+  .epoch-era.is-active .er-rw { color: var(--o); }
 
   /* Order Book Ladder */
-  .depth-bar { display: flex; height: 13px; border-radius: 2px; overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); }
-  .depth-bid { background: var(--accent); transition: width 0.35s ease; }
-  .depth-ask { background: #4a4640; transition: width 0.35s ease; }
+  .depth-bar { display: flex; height: 13px; overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); }
+  .depth-bid { background: var(--g); transition: width 0.35s ease; }
+  .depth-ask { background: var(--red); opacity: 0.72; transition: width 0.35s ease; }
   .depth-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
   .ob-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   @media (max-width: 520px) { .ob-cols { grid-template-columns: 1fr; } }
   .ob-list { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
-  .ob-row { position: relative; display: flex; justify-content: space-between; padding: 3.5px 7px; overflow: hidden; border: 1px solid rgba(255,255,255,0.03); border-radius: 1px; font-variant-numeric: tabular-nums; }
+  .ob-row { position: relative; display: flex; justify-content: space-between; padding: 3.5px 7px; overflow: hidden; border: 1px solid rgba(0, 255, 170, 0.06); font-variant-numeric: tabular-nums; }
   .ob-row span { position: relative; z-index: 1; }
   .ob-fill { position: absolute; top: 0; bottom: 0; z-index: 0; }
-  .ob-row.bid .ob-fill { right: 0; background: rgba(123, 196, 127, 0.14); }
-  .ob-row.ask .ob-fill { left: 0; background: rgba(229, 122, 122, 0.14); }
+  .ob-row.bid .ob-fill { right: 0; background: rgba(0, 255, 170, 0.14); }
+  .ob-row.ask .ob-fill { left: 0; background: rgba(255, 107, 122, 0.15); }
 
   /* Forms */
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; }
   .field { display: flex; flex-direction: column; gap: 4px; }
   .field label { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
   .field input, .field select, .text-input {
-    background: #040404; border: 1px solid var(--border); border-radius: 2px;
-    padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 12.5px; font-weight: 700; outline: none; width: 100%;
+    background: rgba(2, 6, 10, 0.85); border: 1px solid var(--border);
+    padding: 8px 10px; color: var(--text); font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+    outline: none; width: 100%; clip-path: var(--cut-sm);
   }
   html[data-theme="light"] .field input, html[data-theme="light"] .field select, html[data-theme="light"] .text-input { background: #fff; }
-  .field input:focus, .field select:focus, .text-input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  .field input:focus, .field select:focus, .text-input:focus { border-color: var(--g); box-shadow: var(--focus-ring); }
   .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .preset-chip {
     background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-secondary);
-    border-radius: 2px; padding: 5px 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    clip-path: var(--cut-sm); padding: 5px 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; cursor: pointer;
   }
-  .preset-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  @media (hover: hover) and (pointer: fine) {
+    .preset-chip:hover { border-color: var(--g); color: var(--g); background: var(--g-soft); }
+  }
 
   /* Tables */
   .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
   th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  th { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-  tr:hover td { background: var(--accent-soft); }
+  th { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--g); }
+  html[data-theme="light"] th { color: var(--accent); }
+  @media (hover: hover) and (pointer: fine) {
+    tr:hover td { background: var(--g-soft); }
+    html[data-theme="light"] tr:hover td { background: var(--accent-soft); }
+  }
 
   /* API Health Chips */
   .api-health { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   @media (max-width: 480px) { .api-health { grid-template-columns: 1fr; } }
   .api-chip {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 10px; border-radius: 2px; background: var(--bg-subtle);
+    padding: 8px 10px; background: var(--bg-subtle); clip-path: var(--cut-sm);
     border: 1px solid var(--border); font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .api-chip .st { font-size: 10px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; }
-  .api-chip.ok { border-color: var(--accent); }
+  .api-chip.ok { border-color: var(--green); }
   .api-chip.ok .st { color: var(--green); }
   .api-chip.warn { border-color: var(--warn); }
   .api-chip.warn .st { color: var(--warn); }
@@ -420,107 +608,93 @@
 
   /* Quote Box */
   .wp-quote-box {
-    background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-    padding: 13px 15px; border-radius: 2px; display: flex; flex-direction: column; gap: 6px;
+    background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--o);
+    padding: 13px 15px; clip-path: var(--cut-sm); display: flex; flex-direction: column; gap: 6px;
   }
   .wp-quote-text { font-size: 12.5px; line-height: 1.6; color: var(--text); font-style: italic; }
-  .wp-quote-meta { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  .wp-quote-meta { font-size: 10px; font-weight: 700; color: var(--o); letter-spacing: 0.06em; }
 
   .list-stack { display: flex; flex-direction: column; gap: 6px; max-height: 185px; overflow-y: auto; }
-  .list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 11.5px; }
+  .list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 11.5px; }
 
-  .log-box { background: #040404; border: 1px solid var(--border); border-radius: 2px; padding: 10px 11px; font-size: 10.5px; line-height: 1.65; max-height: 165px; overflow-y: auto; color: var(--text-secondary); }
+  .log-box { background: rgba(2, 6, 10, 0.88); border: 1px solid var(--border); padding: 10px 11px; font-size: 10.5px; line-height: 1.65; max-height: 165px; overflow-y: auto; color: var(--text-secondary); }
   html[data-theme="light"] .log-box { background: #ede8dc; }
   .log-ok { color: var(--green); font-weight: 700; }
   .log-warn { color: var(--warn); font-weight: 700; }
   .log-err { color: var(--red); font-weight: 700; }
 
   /* Modal */
-  .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(2, 5, 8, 0.84); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-bg.open { display: flex; }
-  .modal { width: min(560px, 100%); background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 3px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow); }
-  .preview-box { background: #040404; border: 1px solid var(--border); border-radius: 2px; padding: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; color: var(--text); }
+  .modal { width: min(560px, 100%); background: rgba(3, 9, 13, 0.96); border: 1px solid var(--g); clip-path: var(--cut); padding: 20px; display: flex; flex-direction: column; gap: 12px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow), var(--glow-g); }
+  html[data-theme="light"] .modal { background: var(--bg-elevated); border-color: var(--accent); box-shadow: var(--shadow); }
+  .preview-box { background: rgba(2, 6, 10, 0.92); border: 1px solid var(--border); padding: 12px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto; color: var(--text); }
   html[data-theme="light"] .preview-box { background: #fff; }
-  .card-preview-img { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; border: 1px solid var(--border); background: var(--bg-subtle); object-fit: cover; display: block; }
+  .card-preview-img { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); background: var(--bg-subtle); object-fit: cover; display: block; }
 
-  /* Toast (positioned above Back-to-Top) */
+  /* Toast */
   .toasts { position: fixed; bottom: 72px; right: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; max-width: min(330px, 86vw); pointer-events: none; }
-  .toast { background: #0b0b0b; border: 1px solid var(--accent); border-left: 4px solid var(--accent); border-radius: 2px; padding: 10px 13px; box-shadow: var(--shadow); pointer-events: auto; }
-  html[data-theme="light"] .toast { background: #fff; }
-  .toast-t { font-size: 11.5px; font-weight: 800; color: var(--accent); }
+  .toast { background: rgba(3, 10, 14, 0.95); border: 1px solid var(--g); border-left: 4px solid var(--g); clip-path: var(--cut-sm); padding: 10px 13px; box-shadow: var(--shadow), var(--glow-g); pointer-events: auto; }
+  html[data-theme="light"] .toast { background: #fff; border-color: var(--accent); box-shadow: var(--shadow); }
+  .toast-t { font-size: 11.5px; font-weight: 800; color: var(--g); }
+  html[data-theme="light"] .toast-t { color: var(--accent); }
   .toast-d { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
   /* Back to Top Floating Button */
   .back-top {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    z-index: 85;
-    width: 42px;
-    height: 42px;
-    border-radius: 3px;
-    border: 1px solid var(--accent);
-    background: var(--bg-elevated);
-    color: var(--accent);
-    font-family: var(--mono);
-    font-size: 17px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
+    position: fixed; bottom: 18px; right: 18px; z-index: 85;
+    width: 42px; height: 42px; clip-path: var(--cut-sm);
+    border: 1px solid var(--g);
+    background: rgba(3, 10, 14, 0.9);
+    color: var(--g);
+    font-family: var(--mono); font-size: 17px; font-weight: 900;
+    cursor: pointer; box-shadow: var(--shadow), var(--glow-g);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transform: translateY(12px);
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background 0.15s ease;
   }
-  .back-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+  .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+  @media (hover: hover) and (pointer: fine) {
+    .back-top:hover { background: var(--g); color: #02100a; }
+    html[data-theme="light"] .back-top:hover { background: var(--accent); color: #fefcf8; }
   }
-  .back-top:hover {
-    background: var(--accent);
-    color: #070707;
-  }
-  html[data-theme="light"] .back-top:hover { color: #fefcf8; }
+  html[data-theme="light"] .back-top { background: var(--bg-elevated); border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
 
+  /* Footer */
   .footer {
     max-width: 1440px; margin: 26px auto 0; padding-top: 16px;
     border-top: 1px dashed var(--border);
     display: flex; flex-direction: column; gap: 10px;
     font-size: 11px; color: var(--text-muted); line-height: 1.55;
   }
-  .footer-top {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
-  }
-  .footer-links {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
-  }
+  .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
   .footer-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
+    color: var(--text-secondary); text-decoration: none;
     border-bottom: 1px dotted var(--border);
     transition: color 0.13s ease, border-color 0.13s ease;
   }
-  .footer-links a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .footer-links a:hover { color: var(--g); border-bottom-color: var(--g); }
+    html[data-theme="light"] .footer-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   }
   .footer-disclaimer {
-    padding: 9px 12px;
-    border-radius: 2px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    font-size: 10.5px;
-    color: var(--text-secondary);
-    line-height: 1.55;
+    padding: 9px 12px; clip-path: var(--cut-sm);
+    background: var(--bg-subtle); border: 1px solid var(--border); border-left: 3px solid var(--o);
+    font-size: 10.5px; color: var(--text-secondary); line-height: 1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beam { display: none; }
+    .dot, .spinner { animation: none; }
   }
 </style>
 </head>
 <body>
+<canvas id="matrixCanvas" aria-hidden="true"></canvas>
+<div class="holo-atmos" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
 
 <!-- Live Ticker Strip -->
 <div class="ticker-bar" aria-label="Ringkasan harga berjalan">
@@ -543,7 +717,7 @@
     <div class="brand">
       <div class="logo-mark" aria-hidden="true">₿</div>
       <div>
-        <div class="brand-title">MasferdBTC MarketCap <span class="pro-badge">BITCOIN</span></div>
+        <div class="brand-title">MasferdBTC HUB <span class="pro-badge">BITCOIN</span></div>
         <div class="brand-sub">
           <span class="status-pill" id="connPill"><span class="dot"></span><span id="connText">Menghubungkan...</span></span>
           <span class="status-pill" id="freshPill">Data: Menunggu</span>
@@ -557,6 +731,17 @@
       <button type="button" class="btn" id="btnIdr" aria-pressed="false">IDR</button>
       <button type="button" class="btn" id="btnCopyTitle">Salin Judul</button>
       <button type="button" class="btn gold" id="btnCopySum">Salin Ringkasan</button>
+      <select id="holoThemeSel" class="btn" aria-label="Tema Hologram Ekosistem" title="Sinkronisasi 8 Tema MasFerdBTC">
+        <option value="matrix">Matrix</option>
+        <option value="orange">Orange</option>
+        <option value="cyan">Cyan</option>
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="red">Red</option>
+        <option value="green">Sage</option>
+        <option value="white">White</option>
+      </select>
+      <button type="button" class="btn fx-on" id="btnFx" aria-pressed="true" title="Toggle Matrix Hologram FX">FX</button>
       <button type="button" class="btn" id="btnTheme">☀ Terang</button>
       <select id="pollSel" class="btn" aria-label="Interval Auto-Refresh">
         <option value="60" selected>60s</option>
@@ -573,6 +758,11 @@
     <button type="button" class="nav-tab" data-view="market">Pasar &amp; Grafik</button>
     <button type="button" class="nav-tab" data-view="onchain">On-Chain</button>
     <button type="button" class="nav-tab" data-view="portfolio">Portofolio &amp; Alat</button>
+    <span class="eco-sep" aria-hidden="true"></span>
+    <a class="eco-link" href="https://masferdbtc.github.io/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Portal</a>
+    <a class="eco-link" href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Terminal</a>
+    <a class="eco-link" href="https://masferdbtc.github.io/simulasi/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Simulasi</a>
+    <a class="eco-link" href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Blog</a>
   </nav>
 </div>
 
@@ -591,7 +781,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-label="Pratinjau Ringkasan">
     <div class="card-head">
       <div>
-        <div class="card-title">Pratinjau Ringkasan — MasferdBTC MarketCap</div>
+        <div class="card-title">Pratinjau Ringkasan — MasferdBTC HUB — Bitcoin</div>
         <div class="card-sub">Hanya menyertakan data valid yang berhasil dimuat (nol data buatan)</div>
       </div>
       <button type="button" class="btn sm" id="btnCloseModal" aria-label="Tutup modal">✕</button>
@@ -608,7 +798,7 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn sm" id="mdCopyTitle">Salin Judul</button>
         <button type="button" class="btn sm active" id="mdCopyBody">Salin Ringkasan</button>
-        <a class="btn sm" id="mdShareX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Kirim ke X ↗</a>
+        <a class="btn sm" id="mdShareX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Kirim ke X ↗</a>
       </div>
     </div>
   </div>
@@ -1037,26 +1227,26 @@
 
   <footer class="footer">
     <div class="footer-top">
-      <div><strong>MasferdBTC MarketCap</strong> — Bitcoin (khusus BTC, nol data buatan)</div>
+      <div><strong>MasferdBTC HUB</strong> — Bitcoin (khusus BTC, nol data buatan)</div>
       <div>Pintasan: <b>R</b> Refresh • <b>T</b> Tema • <b>C</b> USD/IDR • <b>Esc</b> Tutup Modal</div>
     </div>
     <div class="footer-links" aria-label="Atribusi sumber data resmi">
       <strong style="color:var(--accent);">Sumber Data Publik:</strong>
-      <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko</a>
-      <a href="https://api.coinpaprika.com/" target="_blank" rel="noopener noreferrer">CoinPaprika</a>
-      <a href="https://docs.cdp.coinbase.com/" target="_blank" rel="noopener noreferrer">Coinbase</a>
-      <a href="https://www.coinlore.com/cryptocurrency-data-api" target="_blank" rel="noopener noreferrer">CoinLore</a>
-      <a href="https://min-api.cryptocompare.com/" target="_blank" rel="noopener noreferrer">CryptoCompare</a>
-      <a href="https://docs.kraken.com/api/" target="_blank" rel="noopener noreferrer">Kraken</a>
-      <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api" target="_blank" rel="noopener noreferrer">Hyperliquid</a>
-      <a href="https://www.bitstamp.net/api/" target="_blank" rel="noopener noreferrer">Bitstamp</a>
-      <a href="https://docs.gemini.com/rest-api/" target="_blank" rel="noopener noreferrer">Gemini</a>
-      <a href="https://www.okx.com/docs-v5/en/" target="_blank" rel="noopener noreferrer">OKX</a>
-      <a href="https://bybit-exchange.github.io/docs/v5/intro" target="_blank" rel="noopener noreferrer">Bybit</a>
-      <a href="https://developers.binance.com/" target="_blank" rel="noopener noreferrer">Binance</a>
-      <a href="https://mempool.space/docs/api" target="_blank" rel="noopener noreferrer">Mempool.space</a>
-      <a href="https://github.com/Blockstream/esplora/blob/master/API.md" target="_blank" rel="noopener noreferrer">Blockstream</a>
-      <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Alternative.me</a>
+      <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">CoinGecko</a>
+      <a href="https://api.coinpaprika.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">CoinPaprika</a>
+      <a href="https://docs.cdp.coinbase.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Coinbase</a>
+      <a href="https://www.coinlore.com/cryptocurrency-data-api" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">CoinLore</a>
+      <a href="https://min-api.cryptocompare.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">CryptoCompare</a>
+      <a href="https://docs.kraken.com/api/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Kraken</a>
+      <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Hyperliquid</a>
+      <a href="https://www.bitstamp.net/api/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Bitstamp</a>
+      <a href="https://docs.gemini.com/rest-api/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Gemini</a>
+      <a href="https://www.okx.com/docs-v5/en/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">OKX</a>
+      <a href="https://bybit-exchange.github.io/docs/v5/intro" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Bybit</a>
+      <a href="https://developers.binance.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Binance</a>
+      <a href="https://mempool.space/docs/api" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Mempool.space</a>
+      <a href="https://github.com/Blockstream/esplora/blob/master/API.md" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Blockstream</a>
+      <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Alternative.me</a>
     </div>
     <div class="footer-disclaimer">
       <strong>Disclaimer &amp; Kepatuhan Data:</strong> Halaman ini menyajikan informasi pasar dan on-chain Bitcoin dari endpoint publik gratis (<em>read-only</em>, tanpa API key) untuk tujuan edukasi dan referensi pribadi — <strong>bukan nasihat keuangan atau investasi</strong>. Data dapat mengalami jeda atau batas kuota sementara dari penyedia terkait. Seluruh catatan jurnal DCA, alarm, dan preferensi disimpan 100% lokal di browser Anda. Untuk penggunaan komersial atau trafik publik tinggi, patuhi <em>Terms of Service</em> serta skema lisensi masing-masing penyedia data di atas.
@@ -1253,7 +1443,13 @@
     const ts = new Date().toLocaleTimeString('id-ID', { hour12: false });
     const row = document.createElement('div');
     const cls = lvl === 'ok' ? 'log-ok' : lvl === 'warn' ? 'log-warn' : 'log-err';
-    row.innerHTML = `<span style="opacity:.6">[${esc(ts)}]</span> <span class="${esc(cls)}">${esc(lvl.toUpperCase())}</span> ${esc(msg)}`;
+    const spTs = document.createElement('span');
+    spTs.style.opacity = '0.6';
+    spTs.textContent = `[${ts}] `;
+    const spLvl = document.createElement('span');
+    spLvl.className = cls;
+    spLvl.textContent = `${lvl.toUpperCase()} `;
+    row.append(spTs, spLvl, document.createTextNode(String(msg)));
     el.prepend(row);
     while (el.children.length > 30) el.removeChild(el.lastChild);
   }
@@ -1589,12 +1785,16 @@
   function applyChartTheme() {
     if (!hasChart) return;
     const isLight = prefs.theme === 'light';
-    const txt = isLight ? '#4c4740' : '#b0a99e';
-    const grid = isLight ? 'rgba(20,20,20,0.08)' : 'rgba(247,147,26,0.08)';
-    const accent = isLight ? '#c96f04' : '#f7931a';
+    const cs = getComputedStyle(document.documentElement);
+    const holoG = cs.getPropertyValue('--g').trim() || '#00ffaa';
+    const holoRgb = cs.getPropertyValue('--g-rgb').trim() || '0,255,170';
+    const holoO = cs.getPropertyValue('--o').trim() || '#f7931a';
+    const txt = isLight ? '#4c4740' : '#b6d0d6';
+    const grid = isLight ? 'rgba(20,20,20,0.08)' : `rgba(${holoRgb},0.09)`;
+    const accent = isLight ? '#c96f04' : holoO;
     if (priceChart) {
       priceChart.data.datasets[0].borderColor = accent;
-      priceChart.data.datasets[1].borderColor = isLight ? '#161513' : '#ece8e1';
+      priceChart.data.datasets[1].borderColor = isLight ? '#161513' : holoG;
     }
     [priceChart, domChart, fngTrendChart, feeChart, emissionChart].forEach(c => {
       if (!c) return;
@@ -1705,12 +1905,33 @@
     ];
 
     let source = null;
-    for (const fn of providers) {
-      try {
-        source = await fn();
-        break;
-      } catch (_) {}
-    }
+    try {
+      source = await new Promise((resolve, reject) => {
+        let settled = false, failed = 0;
+        const total = providers.length;
+        let backupTimer = null;
+        const runProvider = (fn) => {
+          fn().then(srcName => {
+            if (!settled) { settled = true; clearTimeout(backupTimer); resolve(srcName); }
+          }).catch(() => {
+            failed++;
+            if (failed === total && !settled) { clearTimeout(backupTimer); reject(new Error('all-spot-failed')); }
+          });
+        };
+        const launchBackups = () => {
+          if (settled || launchBackups.started) return;
+          launchBackups.started = true;
+          for (let i = 1; i < total; i++) runProvider(providers[i]);
+        };
+        providers[0]().then(srcName => {
+          if (!settled) { settled = true; clearTimeout(backupTimer); resolve(srcName); }
+        }).catch(() => {
+          failed++;
+          launchBackups();
+        });
+        backupTimer = setTimeout(launchBackups, 1400);
+      });
+    } catch (_) {}
 
     if (source) {
       if (state.fxIdr && state.mcapUsd && !state.mcapIdr) state.mcapIdr = state.mcapUsd * state.fxIdr;
@@ -2157,9 +2378,9 @@
       hcb.className = 'hero-chg-badge';
     }
 
-    const srcSafe = esc(state.spotSource || 'API');
-    $('heroSub').innerHTML = price !== null
-      ? `${state.isCachedSpot ? `Cache lokal (${srcSafe})` : `Live • ${srcSafe}`} • Setara ${esc(fmtMoney(alt, isIdr ? 'usd' : 'idr'))}`
+    const srcTxt = String(state.spotSource || 'API');
+    $('heroSub').textContent = price !== null
+      ? `${state.isCachedSpot ? `Cache lokal (${srcTxt})` : `Live • ${srcTxt}`} • Setara ${fmtMoney(alt, isIdr ? 'usd' : 'idr')}`
       : (health.spot === 'err' ? 'Tidak dapat terhubung ke API harga saat ini.' : 'Menghubungkan ke sumber publik gratis...');
 
     $('heroMcap').textContent = mcap !== null ? fmtMoney(mcap, prefs.currency) : '—';
@@ -2205,14 +2426,20 @@
     }
     if (state.histLoading && !entry) {
       stEl.classList.remove('hidden');
-      stEl.innerHTML = '<div class="spinner"></div><div>Memuat data grafik historis...</div>';
+      const spn = document.createElement('div'); spn.className = 'spinner';
+      const lbl = document.createElement('div'); lbl.textContent = 'Memuat data grafik historis...';
+      stEl.replaceChildren(spn, lbl);
       return;
     }
     if (!entry || state.histError) {
       stEl.classList.remove('hidden');
-      stEl.innerHTML = `<div>${esc(state.histError || 'Grafik belum tersedia.')}</div><button type="button" class="btn sm active" id="btnRetryChart">↻ Coba Lagi</button>`;
-      const rb = $('btnRetryChart');
-      if (rb) rb.addEventListener('click', () => fetchHistory(prefs.days, true));
+      const msgDiv = document.createElement('div');
+      msgDiv.textContent = state.histError || 'Grafik belum tersedia.';
+      const rb = document.createElement('button');
+      rb.type = 'button'; rb.className = 'btn sm active'; rb.id = 'btnRetryChart';
+      rb.textContent = '↻ Coba Lagi';
+      rb.addEventListener('click', () => fetchHistory(prefs.days, true));
+      stEl.replaceChildren(msgDiv, rb);
       return;
     }
     const raw = isMcap && entry.marketCaps && entry.marketCaps.length ? entry.marketCaps : entry.prices;
@@ -2302,10 +2529,18 @@
       $('obBadge').textContent = health.depth === 'err' ? 'Gagal' : 'Memuat...';
       $('obBadge').className = `pill-badge ${health.depth === 'err' ? 'err' : ''}`;
       if (health.depth === 'err') {
-        $('obBids').innerHTML = '<div class="note">Semua jalur REST bursa tidak merespons.</div>';
-        $('obAsks').innerHTML = '<div class="note"><button type="button" class="btn sm active" id="btnRetryOb">↻ Coba Muat Ulang</button></div>';
-        const rb = $('btnRetryOb');
-        if (rb) rb.addEventListener('click', () => fetchOrderBook());
+        const obErr = document.createElement('div');
+        obErr.className = 'note';
+        obErr.textContent = 'Semua jalur REST bursa tidak merespons.';
+        $('obBids').replaceChildren(obErr);
+        const obAct = document.createElement('div');
+        obAct.className = 'note';
+        const rb = document.createElement('button');
+        rb.type = 'button'; rb.className = 'btn sm active'; rb.id = 'btnRetryOb';
+        rb.textContent = '↻ Coba Muat Ulang';
+        rb.addEventListener('click', () => fetchOrderBook());
+        obAct.appendChild(rb);
+        $('obAsks').replaceChildren(obAct);
       }
       return;
     }
@@ -2318,8 +2553,26 @@
     $('obBidPct').textContent = `Beli ${bp.toFixed(1)}% (${ob.bidVol.toFixed(2)} BTC)`;
     $('obAskPct').textContent = `Jual ${(100 - bp).toFixed(1)}% (${ob.askVol.toFixed(2)} BTC)`;
     const mb = Math.max(...ob.bids.map(x => x.q), 0.0001), ma = Math.max(...ob.asks.map(x => x.q), 0.0001);
-    $('obBids').innerHTML = ob.bids.map(r => `<div class="ob-row bid"><div class="ob-fill" style="width:${(r.q / mb * 100).toFixed(1)}%;"></div><span class="tk-up">$${r.p.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span><span>${r.q.toFixed(4)}</span></div>`).join('');
-    $('obAsks').innerHTML = ob.asks.map(r => `<div class="ob-row ask"><div class="ob-fill" style="width:${(r.q / ma * 100).toFixed(1)}%;"></div><span class="tk-dn">$${r.p.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span><span>${r.q.toFixed(4)}</span></div>`).join('');
+    const makeObFrag = (rows, side, maxQ, cls) => {
+      const frag = document.createDocumentFragment();
+      rows.forEach(r => {
+        const row = document.createElement('div');
+        row.className = `ob-row ${side}`;
+        const fill = document.createElement('div');
+        fill.className = 'ob-fill';
+        fill.style.width = `${(r.q / maxQ * 100).toFixed(1)}%`;
+        const pSpan = document.createElement('span');
+        pSpan.className = cls;
+        pSpan.textContent = `$${r.p.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
+        const qSpan = document.createElement('span');
+        qSpan.textContent = r.q.toFixed(4);
+        row.append(fill, pSpan, qSpan);
+        frag.appendChild(row);
+      });
+      return frag;
+    };
+    $('obBids').replaceChildren(makeObFrag(ob.bids, 'bid', mb, 'tk-up'));
+    $('obAsks').replaceChildren(makeObFrag(ob.asks, 'ask', ma, 'tk-dn'));
   }
 
   function renderOnChain() {
@@ -2357,7 +2610,16 @@
         { yr: '2016', ep: 2, rw: '12.5 BTC' }, { yr: '2020', ep: 3, rw: '6.25 BTC' },
         { yr: '2024', ep: 4, rw: '3.125 BTC' }, { yr: '2028', ep: 5, rw: '1.5625 BTC' }
       ];
-      $('epochEras').innerHTML = eras.map(e => `<div class="epoch-era ${e.ep < epIdx ? 'is-past' : e.ep === epIdx ? 'is-active' : ''}"><div class="er-yr">${e.yr}</div><div class="er-rw">${e.rw}</div></div>`).join('');
+      const eFrag = document.createDocumentFragment();
+      eras.forEach(e => {
+        const box = document.createElement('div');
+        box.className = `epoch-era ${e.ep < epIdx ? 'is-past' : e.ep === epIdx ? 'is-active' : ''}`;
+        const yr = document.createElement('div'); yr.className = 'er-yr'; yr.textContent = e.yr;
+        const rw = document.createElement('div'); rw.className = 'er-rw'; rw.textContent = e.rw;
+        box.append(yr, rw);
+        eFrag.appendChild(box);
+      });
+      $('epochEras').replaceChildren(eFrag);
     }
     $('ocHash').textContent = state.hashrateEh !== null ? `${state.hashrateEh.toFixed(1)} EH/s` : '—';
     $('ocLn').textContent = state.lnCapBtc !== null ? `${Math.round(state.lnCapBtc).toLocaleString('id-ID')} BTC` : '—';
@@ -2382,12 +2644,21 @@
     if (state.blocks.length) {
       $('blkBadge').textContent = state.memSource ? `Live • ${state.memSource}` : 'Live';
       $('blkBadge').className = 'pill-badge ok';
-      $('blocksBody').innerHTML = state.blocks.slice(0, 7).map(b => {
+      const bFrag = document.createDocumentFragment();
+      state.blocks.slice(0, 7).forEach(b => {
         const s = Math.max(0, Math.floor(Date.now() / 1000 - b.timestamp));
         const ago = s < 60 ? `${s} dtk lalu` : `${Math.floor(s / 60)} mnt lalu`;
         const med = b.extras && typeof b.extras.medianFee === 'number' ? `${b.extras.medianFee.toFixed(1)} sat/vB` : '—';
-        return `<tr><td style="color:var(--accent);font-weight:700;">#${Number(b.height).toLocaleString('id-ID')}</td><td>${Number(b.tx_count || 0).toLocaleString('id-ID')} tx</td><td>${((Number(b.size) || 0) / 1e6).toFixed(2)} MB</td><td>${esc(med)}</td><td style="color:var(--text-muted);">${esc(ago)}</td></tr>`;
-      }).join('');
+        const tr = document.createElement('tr');
+        const tdH = document.createElement('td'); tdH.style.color = 'var(--accent)'; tdH.style.fontWeight = '700'; tdH.textContent = `#${Number(b.height).toLocaleString('id-ID')}`;
+        const tdT = document.createElement('td'); tdT.textContent = `${Number(b.tx_count || 0).toLocaleString('id-ID')} tx`;
+        const tdS = document.createElement('td'); tdS.textContent = `${((Number(b.size) || 0) / 1e6).toFixed(2)} MB`;
+        const tdM = document.createElement('td'); tdM.textContent = med;
+        const tdA = document.createElement('td'); tdA.style.color = 'var(--text-muted)'; tdA.textContent = ago;
+        tr.append(tdH, tdT, tdS, tdM, tdA);
+        bFrag.appendChild(tr);
+      });
+      $('blocksBody').replaceChildren(bFrag);
     }
   }
 
@@ -2421,7 +2692,15 @@
     if (state.fees && state.fees.fastestFee) {
       const sats = state.fees.fastestFee * 140, bf = sats / 1e8;
       const fiat = state.priceUsd ? ` (${fmtMoney(prefs.currency === 'idr' && state.priceIdr ? bf * state.priceIdr : bf * state.priceUsd, prefs.currency)})` : '';
-      $('feeEstNote').innerHTML = `Estimasi biaya 1 transaksi standar (~140 vByte, tarif cepat <strong>${esc(state.fees.fastestFee)} sat/vB</strong>): <strong>${esc(sats.toLocaleString('id-ID'))} sats</strong>${esc(fiat)}.`;
+      const stRate = document.createElement('strong'); stRate.textContent = `${state.fees.fastestFee} sat/vB`;
+      const stSats = document.createElement('strong'); stSats.textContent = `${sats.toLocaleString('id-ID')} sats`;
+      $('feeEstNote').replaceChildren(
+        document.createTextNode('Estimasi biaya 1 transaksi standar (~140 vByte, tarif cepat '),
+        stRate,
+        document.createTextNode('): '),
+        stSats,
+        document.createTextNode(`${fiat}.`)
+      );
     }
   }
 
@@ -2503,7 +2782,12 @@
 
     const body = $('journalBody');
     if (!journal.length) {
-      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:14px;">Belum ada catatan transaksi.</td></tr>';
+      const trE = document.createElement('tr');
+      const tdE = document.createElement('td');
+      tdE.colSpan = 6; tdE.style.textAlign = 'center'; tdE.style.color = 'var(--text-muted)'; tdE.style.padding = '14px';
+      tdE.textContent = 'Belum ada catatan transaksi.';
+      trE.appendChild(tdE);
+      body.replaceChildren(trE);
       return;
     }
 
@@ -2512,41 +2796,66 @@
       return (b.createdAt || 0) - (a.createdAt || 0);
     });
 
-    body.innerHTML = displayList.map((tx) => `<tr>
-      <td>${esc(tx.date)}</td>
-      <td style="color:${tx.type === 'BUY' ? 'var(--accent)' : 'var(--red)'};font-weight:800;">${esc(tx.type)}</td>
-      <td>${tx.qty.toFixed(6)}</td>
-      <td>$${Math.round(tx.price).toLocaleString('en-US')}</td>
-      <td>$${Math.round(tx.qty * tx.price).toLocaleString('en-US')}</td>
-      <td><button type="button" class="btn sm" data-jdel="${esc(tx.id)}">Hapus</button></td>
-    </tr>`).join('');
-
-    body.querySelectorAll('[data-jdel]').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.jdel;
-      journal = journal.filter(item => item.id !== id);
-      saveJournal();
-      renderJournal();
-      showToast('Dihapus', 'Catatan jurnal dihapus.');
-    }));
+    const jFrag = document.createDocumentFragment();
+    displayList.forEach((tx) => {
+      const tr = document.createElement('tr');
+      const tdD = document.createElement('td'); tdD.textContent = tx.date;
+      const tdTy = document.createElement('td'); tdTy.style.color = tx.type === 'BUY' ? 'var(--accent)' : 'var(--red)'; tdTy.style.fontWeight = '800'; tdTy.textContent = tx.type;
+      const tdQ = document.createElement('td'); tdQ.textContent = tx.qty.toFixed(6);
+      const tdP = document.createElement('td'); tdP.textContent = `$${Math.round(tx.price).toLocaleString('en-US')}`;
+      const tdV = document.createElement('td'); tdV.textContent = `$${Math.round(tx.qty * tx.price).toLocaleString('en-US')}`;
+      const tdAct = document.createElement('td');
+      const btnDel = document.createElement('button'); btnDel.type = 'button'; btnDel.className = 'btn sm'; btnDel.dataset.jdel = tx.id; btnDel.textContent = 'Hapus';
+      btnDel.addEventListener('click', () => {
+        journal = journal.filter(item => item.id !== tx.id);
+        saveJournal();
+        renderJournal();
+        showToast('Dihapus', 'Catatan jurnal dihapus.');
+      });
+      tdAct.appendChild(btnDel);
+      tr.append(tdD, tdTy, tdQ, tdP, tdV, tdAct);
+      jFrag.appendChild(tr);
+    });
+    body.replaceChildren(jFrag);
   }
 
   function renderAlerts() {
     $('alertBadge').textContent = `${alerts.filter(a => !a.triggered).length} Aktif`;
     const list = $('alertList');
     if (!alerts.length) {
-      list.innerHTML = '<div class="note" style="text-align:center;">Belum ada alarm aktif.</div>';
+      const emptyNote = document.createElement('div');
+      emptyNote.className = 'note';
+      emptyNote.style.textAlign = 'center';
+      emptyNote.textContent = 'Belum ada alarm aktif.';
+      list.replaceChildren(emptyNote);
       return;
     }
-    list.innerHTML = alerts.map((a) => `<div class="list-row">
-      <span>${a.dir === 'above' ? '▲ ≥' : '▼ ≤'} <strong>$${Number(a.price).toLocaleString('en-US')}</strong> ${a.triggered ? '<span style="color:var(--green);">(Tercapai)</span>' : ''}</span>
-      <button type="button" class="btn sm" data-adel="${esc(a.id)}">Hapus</button>
-    </div>`).join('');
-    list.querySelectorAll('[data-adel]').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.adel;
-      alerts = alerts.filter(item => item.id !== id);
-      saveAlerts();
-      renderAlerts();
-    }));
+    const aFrag = document.createDocumentFragment();
+    alerts.forEach((a) => {
+      const row = document.createElement('div');
+      row.className = 'list-row';
+      const sp = document.createElement('span');
+      sp.appendChild(document.createTextNode(a.dir === 'above' ? '▲ ≥ ' : '▼ ≤ '));
+      const st = document.createElement('strong');
+      st.textContent = `$${Number(a.price).toLocaleString('en-US')}`;
+      sp.appendChild(st);
+      if (a.triggered) {
+        const spOk = document.createElement('span');
+        spOk.style.color = 'var(--green)';
+        spOk.textContent = ' (Tercapai)';
+        sp.appendChild(spOk);
+      }
+      const btnDel = document.createElement('button');
+      btnDel.type = 'button'; btnDel.className = 'btn sm'; btnDel.dataset.adel = a.id; btnDel.textContent = 'Hapus';
+      btnDel.addEventListener('click', () => {
+        alerts = alerts.filter(item => item.id !== a.id);
+        saveAlerts();
+        renderAlerts();
+      });
+      row.append(sp, btnDel);
+      aFrag.appendChild(row);
+    });
+    list.replaceChildren(aFrag);
   }
 
   function checkAlerts() {
@@ -2566,7 +2875,7 @@
      6. SUMMARY BUILDER + 1200×675 X SHARE CARD (PNG)
   ========================================================= */
   function buildTitle() {
-    const p = ['MasferdBTC MarketCap'];
+    const p = ['MasferdBTC HUB — Bitcoin'];
     if (state.priceUsd !== null) p.push(`BTC ${fmtMoney(state.priceUsd, 'usd')}${state.change24h !== null ? ` (${fmtPct(state.change24h)})` : ''}`);
     if (state.blockHeight !== null) p.push(`Blok #${state.blockHeight.toLocaleString('id-ID')}`);
     return p.join(' | ');
@@ -2579,7 +2888,7 @@
     const mtwIdr = getMoscowTimeIdr10k();
     const L = [];
     if (mode === 'short') {
-      L.push(`MasferdBTC MarketCap — ${ts}`, '');
+      L.push(`MasferdBTC HUB — Bitcoin • ${ts}`, '');
       L.push(`Harga: ${fmtMoney(state.priceUsd, 'usd')}${state.change24h !== null ? ` (${fmtPct(state.change24h)} 24j)` : ''}`);
       if (state.priceIdr !== null) L.push(`IDR: ${fmtMoney(state.priceIdr, 'idr')}`);
       if (mtwUsd !== null) L.push(`Moscow Time: ${mtwUsd.toLocaleString('en-US')} sats/$1${mtwIdr !== null ? ` | ${mtwIdr.toLocaleString('id-ID')} sats/Rp10rb` : ''}`);
@@ -2588,7 +2897,7 @@
       if (state.blockHeight !== null) L.push(`Blok: #${state.blockHeight.toLocaleString('id-ID')}`);
       L.push('', '#Bitcoin #BTC');
     } else {
-      L.push(`MasferdBTC MarketCap — ${ts}`, '');
+      L.push(`MasferdBTC HUB — Bitcoin • ${ts}`, '');
       L.push(`• BTC/USD: ${fmtMoney(state.priceUsd, 'usd')}${state.change24h !== null ? ` (${fmtPct(state.change24h)} 24j)` : ''}`);
       if (state.priceIdr !== null) L.push(`• BTC/IDR: ${fmtMoney(state.priceIdr, 'idr')}`);
       if (mtwUsd !== null) L.push(`• Moscow Time ($1 USD): ${mtwUsd.toLocaleString('en-US')} sats`);
@@ -2652,26 +2961,35 @@
 
   function getCardPalette() {
     const isLight = prefs.theme === 'light';
-    return isLight ? {
-      isLight: true,
-      bg: '#f5f1e8', card: '#fefcf8', subtle: '#ece7dc',
-      border: 'rgba(20, 20, 20, 0.16)', accent: '#c96f04',
-      text: '#161513', sub: '#4c4740', muted: '#6f695f',
-      green: '#236837', red: '#a22727', grid: 'rgba(201,111,4,0.06)',
-      badgeBg: 'rgba(201,111,4,0.12)', logoFg: '#fefcf8',
-      barBg: 'rgba(20,20,20,0.12)',
-      greenSoft: 'rgba(35,104,55,0.12)', redSoft: 'rgba(162,39,39,0.12)',
-      tagName: 'Parchment'
-    } : {
+    if (isLight) {
+      return {
+        isLight: true,
+        bg: '#f5f1e8', card: '#fefcf8', subtle: '#ece7dc',
+        border: 'rgba(20, 20, 20, 0.16)', accent: '#c96f04',
+        holo: '#236837', holoRgb: '35,104,55',
+        text: '#161513', sub: '#4c4740', muted: '#6f695f',
+        green: '#236837', red: '#a22727', grid: 'rgba(201,111,4,0.06)',
+        badgeBg: 'rgba(201,111,4,0.12)', logoFg: '#fefcf8',
+        barBg: 'rgba(20,20,20,0.12)',
+        greenSoft: 'rgba(35,104,55,0.12)', redSoft: 'rgba(162,39,39,0.12)',
+        tagName: 'Parchment'
+      };
+    }
+    const cs = getComputedStyle(document.documentElement);
+    const holoG = cs.getPropertyValue('--g').trim() || '#00ffaa';
+    const holoRgb = cs.getPropertyValue('--g-rgb').trim() || '0,255,170';
+    const holoO = cs.getPropertyValue('--o').trim() || '#f7931a';
+    return {
       isLight: false,
-      bg: '#070707', card: '#0e0e0e', subtle: '#151515',
-      border: 'rgba(247, 147, 26, 0.28)', accent: '#f7931a',
-      text: '#ece8e1', sub: '#b0a99e', muted: '#7a746c',
-      green: '#7bc47f', red: '#e57a7a', grid: 'rgba(247,147,26,0.05)',
-      badgeBg: 'rgba(247,147,26,0.14)', logoFg: '#070707',
-      barBg: 'rgba(255,255,255,0.09)',
-      greenSoft: 'rgba(123,196,127,0.15)', redSoft: 'rgba(229,122,122,0.15)',
-      tagName: 'Obsidian'
+      bg: '#020508', card: 'rgba(4, 12, 18, 0.86)', subtle: 'rgba(6, 17, 24, 0.78)',
+      border: `rgba(${holoRgb}, 0.34)`, accent: holoO,
+      holo: holoG, holoRgb: holoRgb,
+      text: '#f3fbff', sub: '#b6d0d6', muted: '#6b8a92',
+      green: holoG, red: '#ff6b7a', grid: `rgba(${holoRgb}, 0.055)`,
+      badgeBg: `rgba(${holoRgb}, 0.14)`, logoFg: '#020508',
+      barBg: `rgba(${holoRgb}, 0.14)`,
+      greenSoft: `rgba(${holoRgb}, 0.15)`, redSoft: 'rgba(255, 107, 122, 0.15)',
+      tagName: 'Hologram Matrix'
     };
   }
 
@@ -2686,41 +3004,73 @@
     for (let x = 0; x <= W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y <= H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
+    // Subtle holographic Matrix Rain backdrop (dark mode only)
+    if (!pal.isLight) {
+      ctx.save();
+      const glyphs = '0101101₿◈∑Ξ#/<>';
+      ctx.font = `600 14px ${mono}`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      for (let col = 0; col < 38; col++) {
+        const cx = 18 + col * 31;
+        const dropLen = 5 + ((col * 7) % 10);
+        const startY = ((col * 83) % 480) - 40;
+        for (let row = 0; row < dropLen; row++) {
+          const gy = startY + row * 22;
+          if (gy < 0 || gy > H - 20) continue;
+          const isHead = row === dropLen - 1;
+          ctx.fillStyle = isHead ? `rgba(${pal.holoRgb}, 0.28)` : `rgba(${pal.holoRgb}, ${(0.03 + (row / dropLen) * 0.11).toFixed(3)})`;
+          ctx.fillText(glyphs[(col * 3 + row * 5) % glyphs.length], cx, gy);
+        }
+      }
+      // Subtle radial glow
+      const rg = ctx.createRadialGradient(990, 225, 18, 990, 225, 360);
+      rg.addColorStop(0, `rgba(${pal.holoRgb}, 0.14)`);
+      rg.addColorStop(1, 'rgba(2, 5, 8, 0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
     // Decorative orbital rings (right)
     ctx.save();
-    ctx.strokeStyle = pal.isLight ? 'rgba(201,111,4,0.14)' : 'rgba(247,147,26,0.14)';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.6;
     [120, 185, 250].forEach((rx, idx) => {
+      ctx.strokeStyle = pal.isLight
+        ? 'rgba(201,111,4,0.14)'
+        : (idx === 1 ? 'rgba(247,147,26,0.22)' : `rgba(${pal.holoRgb},0.22)`);
       ctx.beginPath();
       ctx.ellipse(995, 225, rx, rx * 0.43, -0.22 + idx * 0.05, 0, Math.PI * 2);
       ctx.stroke();
     });
     ctx.fillStyle = pal.accent;
-    ctx.globalAlpha = 0.11;
+    ctx.globalAlpha = 0.13;
     ctx.beginPath(); ctx.arc(995, 225, 68, 0, Math.PI * 2); ctx.fill();
-    ctx.globalAlpha = 0.22;
+    ctx.globalAlpha = 0.26;
     ctx.font = `900 76px ${mono}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('₿', 995, 228);
     ctx.restore();
 
-    // Outer frame & corner brackets
+    // Outer frame & dual-color holographic L-brackets
     ctx.strokeStyle = pal.border;
     ctx.lineWidth = 2;
-    roundRectPath(ctx, 28, 28, W - 56, H - 56, 8);
+    roundRectPath(ctx, 28, 28, W - 56, H - 56, 4);
     ctx.stroke();
 
-    ctx.strokeStyle = pal.accent;
+    const bLen = 30;
     ctx.lineWidth = 4;
-    const bLen = 26;
+    ctx.strokeStyle = pal.isLight ? pal.accent : pal.holo;
     ctx.beginPath(); ctx.moveTo(28, 28 + bLen); ctx.lineTo(28, 28); ctx.lineTo(28 + bLen, 28); ctx.stroke();
+    ctx.strokeStyle = pal.accent;
     ctx.beginPath(); ctx.moveTo(W - 28 - bLen, H - 28); ctx.lineTo(W - 28, H - 28); ctx.lineTo(W - 28, H - 28 - bLen); ctx.stroke();
 
-    // Brand mark
-    ctx.fillStyle = pal.accent;
+    // Brand mark (hologram bordered octagon-feel badge)
+    ctx.fillStyle = pal.isLight ? pal.accent : `rgba(${pal.holoRgb}, 0.16)`;
+    ctx.strokeStyle = pal.isLight ? pal.accent : pal.holo;
+    ctx.lineWidth = 2;
     roundRectPath(ctx, 64, 58, 52, 52, 6);
-    ctx.fill();
-    ctx.fillStyle = pal.logoFg;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = pal.isLight ? pal.logoFg : pal.accent;
     ctx.font = `900 31px ${mono}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('₿', 90, 86);
@@ -2728,9 +3078,9 @@
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     ctx.fillStyle = pal.text;
     ctx.font = `800 27px ${mono}`;
-    ctx.fillText('MasferdBTC MarketCap', 132, 59);
+    ctx.fillText('MasferdBTC HUB', 132, 59);
 
-    ctx.fillStyle = pal.accent;
+    ctx.fillStyle = pal.isLight ? pal.accent : pal.holo;
     ctx.font = `700 13.5px ${mono}`;
     ctx.fillText(subtitle, 132, 94);
 
@@ -2738,11 +3088,11 @@
     ctx.font = `700 13.5px ${mono}`;
     const pillW = Math.max(150, ctx.measureText(rightTag).width + 34);
     ctx.fillStyle = pal.badgeBg;
-    ctx.strokeStyle = pal.accent;
+    ctx.strokeStyle = pal.isLight ? pal.accent : pal.holo;
     ctx.lineWidth = 1.5;
     roundRectPath(ctx, W - 64 - pillW, 65, pillW, 36, 4);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pal.accent;
+    ctx.fillStyle = pal.isLight ? pal.accent : pal.holo;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(rightTag, W - 64 - pillW / 2, 83);
 
@@ -3134,7 +3484,7 @@
       lastCardFilename = `masferdbtc_${meta.file}_${prefs.theme}_${new Date().toISOString().slice(0, 10)}.png`;
       $('xCardPreviewImg').src = dataUrl;
       $('xCardSub').textContent = `${meta.label} — ${meta.subtitle}`;
-      $('xCardMeta').textContent = `1200×675 px (16:9 PNG) • ${meta.label} • Tema: ${prefs.theme === 'light' ? 'Terang (Parchment)' : 'Gelap (Obsidian)'}`;
+      $('xCardMeta').textContent = `1200×675 px (16:9 PNG) • ${meta.label} • Tema: ${prefs.theme === 'light' ? 'Terang (Parchment)' : 'Gelap (Hologram Matrix)'}`;
       $('cardModal').classList.add('open');
       $('cardModal').setAttribute('aria-hidden', 'false');
       if (autoDownload) {
@@ -3173,7 +3523,7 @@
     prefs.theme = t;
     document.documentElement.setAttribute('data-theme', t);
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#070707' : '#f5f1e8');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#020508' : '#f5f1e8');
     $('btnTheme').textContent = t === 'dark' ? '☀ Terang' : '☾ Gelap';
     savePrefs();
     applyChartTheme();
@@ -3190,11 +3540,25 @@
     renderAll();
   }
 
-  function setView(v) {
-    document.querySelectorAll('#navBar .nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
-    document.querySelectorAll('[data-group]').forEach(c => c.classList.toggle('hidden', v !== 'all' && c.dataset.group !== v));
+  const VALID_VIEWS = ['all', 'market', 'onchain', 'portfolio'];
+  function setView(v, updateHash = true) {
+    const view = VALID_VIEWS.includes(v) ? v : 'all';
+    document.querySelectorAll('#navBar .nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+    document.querySelectorAll('[data-group]').forEach(c => c.classList.toggle('hidden', view !== 'all' && c.dataset.group !== view));
+    if (updateHash && typeof history !== 'undefined' && history.replaceState) {
+      const targetHash = '#' + view;
+      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+    }
     if (hasChart) setTimeout(() => [priceChart, domChart, fngTrendChart, feeChart, emissionChart].forEach(c => c && c.resize()), 50);
   }
+  window.addEventListener('hashchange', () => {
+    const h = (location.hash || '').replace('#', '').toLowerCase();
+    if (VALID_VIEWS.includes(h)) setView(h, false);
+  });
+  (function initViewFromHash() {
+    const h = (location.hash || '').replace('#', '').toLowerCase();
+    if (VALID_VIEWS.includes(h) && h !== 'all') setView(h, false);
+  })();
 
   function startPoller() {
     if (pollTimer) clearInterval(pollTimer);
@@ -3295,7 +3659,7 @@
   // Exports
   $('btnExportJson').addEventListener('click', () => {
     downloadFile(JSON.stringify({
-      app: 'MasferdBTC MarketCap',
+      app: 'MasferdBTC HUB — Bitcoin',
       exportedAt: new Date().toISOString(),
       status: state.isCachedSpot ? 'cache' : 'live',
       spotSource: state.spotSource,
@@ -3370,7 +3734,9 @@
       $('addrBalFiat').textContent = state.priceUsd ? fmtMoney(prefs.currency === 'idr' && state.priceIdr ? btc * state.priceIdr : btc * state.priceUsd, prefs.currency) : '—';
       $('addrTx').textContent = (Number(data.chain_stats.tx_count) || 0).toLocaleString('id-ID');
       $('addrMem').textContent = data.mempool_stats && data.mempool_stats.tx_count ? `+${data.mempool_stats.tx_count} mempool` : 'Confirmed';
-      $('addrNote').innerHTML = `<strong>Berhasil (${esc(src)}):</strong> Saldo live <code>${esc(addr.slice(0, 10))}...${esc(addr.slice(-6))}</code>.`;
+      const stSrc = document.createElement('strong'); stSrc.textContent = `Berhasil (${src}):`;
+      const cdAddr = document.createElement('code'); cdAddr.textContent = `${addr.slice(0, 10)}...${addr.slice(-6)}`;
+      $('addrNote').replaceChildren(stSrc, document.createTextNode(' Saldo live '), cdAddr, document.createTextNode('.'));
     } else {
       $('addrBalBtc').textContent = 'Gagal';
       $('addrNote').textContent = 'Gagal memuat saldo dari Mempool.space & Blockstream.info. Coba lagi nanti.';
@@ -3420,7 +3786,7 @@
   });
 
   $('btnVaultExport').addEventListener('click', () => {
-    downloadFile(JSON.stringify({ app: 'MasferdBTC MarketCap', version: 2, exportedAt: new Date().toISOString(), prefs, journal, alerts }, null, 2), `masferdbtc_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+    downloadFile(JSON.stringify({ app: 'MasferdBTC HUB — Bitcoin', version: 2, exportedAt: new Date().toISOString(), prefs, journal, alerts }, null, 2), `masferdbtc_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
     showToast('Backup Disimpan', 'File JSON berhasil diunduh.');
   });
 
@@ -3515,25 +3881,39 @@
     refreshAll(true);
   });
 
-  // Signature Satoshi Orbital Core Canvas
+  // Signature Satoshi Orbital Core Canvas (HiDPI/DPR scaled & visibility-paused)
   const orb = $('orbitalCanvas'), octx = orb.getContext('2d');
   const orbNodes = Array.from({ length: 12 }, (_, i) => ({ ring: (i % 3) + 1, a: (i / 12) * Math.PI * 2, sp: 0.004 + (i % 3) * 0.002, sz: i % 3 === 0 ? 4 : 2.5 }));
-  let ot = 0;
+  let ot = 0, orbW = 0, orbH = 0, orbRaf = null;
   function sizeOrb() {
     const r = orb.parentElement.getBoundingClientRect();
-    if (r.width > 10 && r.height > 10) { orb.width = Math.round(r.width); orb.height = Math.round(r.height); }
+    if (r.width > 10 && r.height > 10) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      orbW = r.width; orbH = r.height;
+      orb.width = Math.round(orbW * dpr); orb.height = Math.round(orbH * dpr);
+      orb.style.width = orbW + 'px'; orb.style.height = orbH + 'px';
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
   }
-  sizeOrb();
-  window.addEventListener('resize', sizeOrb);
+  function getHoloAccent() {
+    const cs = getComputedStyle(document.documentElement);
+    return {
+      g: cs.getPropertyValue('--g').trim() || '#00ffaa',
+      gRgb: cs.getPropertyValue('--g-rgb').trim() || '0,255,170',
+      o: cs.getPropertyValue('--o').trim() || '#f7931a'
+    };
+  }
   function drawOrb() {
-    if (orb.width > 10 && orb.height > 10 && !document.hidden) {
-      const w = orb.width, h = orb.height, cx = w * 0.5, cy = h * 0.5;
+    if (document.hidden) { orbRaf = null; return; }
+    if (orbW > 10 && orbH > 10) {
+      const w = orbW, h = orbH, cx = w * 0.5, cy = h * 0.5;
       const isLight = prefs.theme === 'light', br = Math.min(w, h) * 0.17;
+      const holo = getHoloAccent();
       octx.clearRect(0, 0, w, h);
       [1.2, 2.0, 2.8].forEach((m, i) => {
         octx.beginPath();
         octx.ellipse(cx, cy, br * m * 1.15, br * m * 0.5, -0.18 + i * 0.06, 0, Math.PI * 2);
-        octx.strokeStyle = isLight ? 'rgba(201,111,4,0.28)' : 'rgba(247,147,26,0.26)';
+        octx.strokeStyle = isLight ? 'rgba(201,111,4,0.28)' : (i === 1 ? 'rgba(247,147,26,0.34)' : `rgba(${holo.gRgb},0.34)`);
         octx.lineWidth = i === 1 ? 1.4 : 1; octx.stroke();
       });
       orbNodes.forEach(n => {
@@ -3542,22 +3922,32 @@
         const lx = Math.cos(n.a) * br * m * 1.15, ly = Math.sin(n.a) * br * m * 0.5;
         const px = cx + lx * Math.cos(rot) - ly * Math.sin(rot), py = cy + lx * Math.sin(rot) + ly * Math.cos(rot);
         octx.beginPath(); octx.arc(px, py, n.sz, 0, Math.PI * 2);
-        octx.fillStyle = n.ring === 2 ? (isLight ? '#c96f04' : '#f7931a') : (isLight ? '#161513' : '#ece8e1');
+        octx.fillStyle = n.ring === 2 ? (isLight ? '#c96f04' : holo.o) : (isLight ? '#161513' : holo.g);
         octx.fill();
       });
       const pulse = 1 + Math.sin(ot * 0.06) * 0.06;
       octx.beginPath(); octx.arc(cx, cy, br * 0.72 * pulse, 0, Math.PI * 2);
       octx.fillStyle = isLight ? 'rgba(201,111,4,0.14)' : 'rgba(247,147,26,0.14)'; octx.fill();
       octx.beginPath(); octx.arc(cx, cy, br * 0.5, 0, Math.PI * 2);
-      octx.fillStyle = isLight ? '#c96f04' : '#f7931a'; octx.fill();
-      octx.fillStyle = isLight ? '#fefcf8' : '#070707';
+      octx.fillStyle = isLight ? '#c96f04' : holo.o; octx.fill();
+      octx.fillStyle = isLight ? '#fefcf8' : '#020508';
       octx.font = `900 ${Math.max(15, Math.round(br * 0.56))}px ui-monospace, monospace`;
       octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillText('₿', cx, cy + 1);
       ot++;
     }
-    requestAnimationFrame(drawOrb);
+    orbRaf = requestAnimationFrame(drawOrb);
   }
-  requestAnimationFrame(drawOrb);
+  function syncOrbLoop() {
+    if (document.hidden) {
+      if (orbRaf) { cancelAnimationFrame(orbRaf); orbRaf = null; }
+    } else if (!orbRaf) {
+      orbRaf = requestAnimationFrame(drawOrb);
+    }
+  }
+  sizeOrb();
+  window.addEventListener('resize', sizeOrb, { passive: true });
+  document.addEventListener('visibilitychange', syncOrbLoop);
+  syncOrbLoop();
 
   /* =========================================================
      8. BOOT & HYDRATE CACHE
@@ -3606,10 +3996,185 @@
   initCharts();
   applyChartTheme();
   renderAll();
-  logTerm('[BOOT] MasferdBTC MarketCap v2.0 — Rumah Bitcoin siap (nol data buatan).', 'ok');
+  logTerm('[BOOT] MasferdBTC HUB — Bitcoin v2.0 siap (nol data buatan).', 'ok');
   freshnessTimer = setInterval(updateFreshnessUI, 10000);
   startPoller();
   refreshAll(false);
+})();
+</script>
+
+<script>
+(() => {
+  const mc = document.getElementById('matrixCanvas');
+  const btnFx = document.getElementById('btnFx');
+  const holoSel = document.getElementById('holoThemeSel');
+  const HOLO_THEMES = {
+    matrix: { main: '#00ffaa', rgb: '0,255,170', head: '#e8fff7', o: '#f7931a', c: '#38f6ff' },
+    orange: { main: '#f7931a', rgb: '247,147,26', head: '#fff3df', o: '#ffbd66', c: '#00ffaa' },
+    cyan:   { main: '#38f6ff', rgb: '56,246,255', head: '#ebfeff', o: '#f7931a', c: '#00ffaa' },
+    blue:   { main: '#3b82f6', rgb: '59,130,246', head: '#edf4ff', o: '#ffb84d', c: '#38f6ff' },
+    purple: { main: '#c06bff', rgb: '192,107,255', head: '#f7eeff', o: '#ffb45e', c: '#38f6ff' },
+    red:    { main: '#ff4757', rgb: '255,71,87', head: '#ffedf0', o: '#ffb16b', c: '#ff9aa2' },
+    green:  { main: '#a5b9ad', rgb: '165,185,173', head: '#f1f6f3', o: '#e0a96d', c: '#8be0d1' },
+    white:  { main: '#f3fbff', rgb: '243,251,255', head: '#ffffff', o: '#f7931a', c: '#9eeeff' }
+  };
+  let activeHolo = 'matrix';
+  function applyHoloTheme(k, persist = true) {
+    if (!Object.prototype.hasOwnProperty.call(HOLO_THEMES, k)) return;
+    activeHolo = k;
+    if (holoSel && holoSel.value !== k) holoSel.value = k;
+    const t = HOLO_THEMES[k];
+    const r = document.documentElement.style;
+    if (!isLightMode()) {
+      r.setProperty('--g', t.main);
+      r.setProperty('--g-rgb', t.rgb);
+      r.setProperty('--g-head', t.head);
+      r.setProperty('--o', t.o);
+      r.setProperty('--c', t.c);
+      r.setProperty('--border', 'rgba(' + t.rgb + ',0.24)');
+      r.setProperty('--border-strong', 'rgba(' + t.rgb + ',0.65)');
+      r.setProperty('--g-soft', 'rgba(' + t.rgb + ',0.11)');
+      r.setProperty('--green', t.main);
+      r.setProperty('--green-soft', 'rgba(' + t.rgb + ',0.13)');
+      r.setProperty('--focus-ring', '0 0 0 2px rgba(' + t.rgb + ',0.55)');
+    } else {
+      ['--g','--g-rgb','--g-head','--o','--c','--border','--border-strong','--g-soft','--green','--green-soft','--focus-ring'].forEach(p => r.removeProperty(p));
+    }
+    if (persist) {
+      try { localStorage.setItem('mfb_theme_v7', k); } catch (_) {}
+    }
+  }
+  try {
+    const saved = localStorage.getItem('mfb_theme_v7') || localStorage.getItem('mfb_theme_v6') || localStorage.getItem('mfb_theme_v5');
+    if (saved && Object.prototype.hasOwnProperty.call(HOLO_THEMES, saved)) activeHolo = saved;
+  } catch (_) {}
+  if (holoSel) {
+    holoSel.value = activeHolo;
+    holoSel.addEventListener('change', (e) => {
+      applyHoloTheme(e.target.value, true);
+      if (typeof document.getElementById('btnRegenCard') === 'object' && document.getElementById('cardModal') && document.getElementById('cardModal').classList.contains('open')) {
+        document.getElementById('btnRegenCard').click();
+      }
+    });
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'mfb_theme_v7' && e.newValue && Object.prototype.hasOwnProperty.call(HOLO_THEMES, e.newValue)) {
+      applyHoloTheme(e.newValue, false);
+    }
+  });
+  if (!mc || !mc.getContext) return;
+  const ctx = mc.getContext('2d', { alpha: false });
+  const GLYPHS = '0101101₿◈∑Ξ#/<>{}[]';
+  const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fxOn = !RM, raf = null, lastTs = 0, mw = 0, mh = 0, dpr = 1;
+  let drops = [], px = -999, py = -999;
+
+  function isLightMode() {
+    return document.documentElement.getAttribute('data-theme') === 'light';
+  }
+
+  function initMatrix() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    mw = window.innerWidth; mh = window.innerHeight;
+    mc.width = Math.floor(mw * dpr); mc.height = Math.floor(mh * dpr);
+    mc.style.width = mw + 'px'; mc.style.height = mh + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#020508';
+    ctx.fillRect(0, 0, mw, mh);
+
+    drops = [];
+    const layers = [
+      { size: 11, step: 28, speed: 0.42, alpha: 0.22 },
+      { size: 15, step: 26, speed: 0.72, alpha: 0.48 },
+      { size: 19, step: 44, speed: 1.02, alpha: 0.80 }
+    ];
+    layers.forEach((L, li) => {
+      const cols = Math.ceil(mw / L.step);
+      for (let i = 0; i < cols; i++) {
+        drops.push({
+          x: i * L.step + (li * 7),
+          y: Math.random() * mh,
+          size: L.size,
+          speed: L.speed * (0.7 + Math.random() * 0.6),
+          alpha: L.alpha,
+          front: li === 2
+        });
+      }
+    });
+  }
+
+  function drawMatrix(ts) {
+    if (!fxOn || RM || document.hidden || isLightMode()) { raf = null; return; }
+    if (ts - lastTs >= 34) {
+      lastTs = ts;
+      ctx.fillStyle = 'rgba(2,5,8,0.095)';
+      ctx.fillRect(0, 0, mw, mh);
+      ctx.textBaseline = 'top';
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        const ch = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        const dx = d.x - px, dy = d.y - py;
+        const near = (dx * dx + dy * dy) < 15000;
+        ctx.font = (d.front ? '700 ' : '500 ') + d.size + 'px ui-monospace,monospace';
+        const curT = HOLO_THEMES[activeHolo] || HOLO_THEMES.matrix;
+        if (near) {
+          ctx.fillStyle = curT.o;
+        } else if (d.front && Math.random() > 0.62) {
+          ctx.fillStyle = curT.head;
+        } else {
+          ctx.fillStyle = 'rgba(' + curT.rgb + ',' + d.alpha + ')';
+        }
+        ctx.fillText(ch, d.x, d.y);
+        d.y += d.size * d.speed * 0.66;
+        if (d.y > mh + 20 && Math.random() > 0.94) d.y = -d.size * (1 + Math.random() * 6);
+      }
+    }
+    raf = requestAnimationFrame(drawMatrix);
+  }
+
+  function syncState() {
+    document.body.classList.toggle('fx-off', !fxOn);
+    if (btnFx) {
+      btnFx.classList.toggle('fx-on', fxOn);
+      btnFx.setAttribute('aria-pressed', String(fxOn));
+    }
+    if (fxOn && !RM && !document.hidden && !isLightMode()) {
+      if (!raf) raf = requestAnimationFrame(drawMatrix);
+    } else if (raf) {
+      cancelAnimationFrame(raf);
+      raf = null;
+    }
+  }
+
+  if (btnFx) {
+    btnFx.addEventListener('click', () => {
+      fxOn = !fxOn;
+      if (fxOn) initMatrix();
+      syncState();
+    });
+  }
+
+  // Observe light/dark theme toggle from existing script
+  const mo = new MutationObserver(() => {
+    applyHoloTheme(activeHolo, false);
+    if (!isLightMode() && fxOn) initMatrix();
+    syncState();
+  });
+  applyHoloTheme(activeHolo, false);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  document.addEventListener('visibilitychange', syncState);
+  window.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
+  window.addEventListener('pointerleave', () => { px = -999; py = -999; }, { passive: true });
+
+  let rzT = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzT);
+    rzT = setTimeout(() => { if (fxOn && !isLightMode()) initMatrix(); }, 160);
+  }, { passive: true });
+
+  initMatrix();
+  syncState();
 })();
 </script>
 </body>
